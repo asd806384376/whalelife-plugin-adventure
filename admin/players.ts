@@ -10,6 +10,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { storyRel, pathKeyOf } from "../scriptfiles.ts";
 import { worldOf, initWorldState, stageOfDay, stageLabel, meterDefs, meterValue, COUNTERS } from "../world.ts";
+import { bundleVersion } from "../manifest.ts";
 
 export type PlayerContext = {
   pluginDir: string;
@@ -83,13 +84,11 @@ function themeOf(ctx: PlayerContext, script: any): any | null {
   try { return readJson(path.join(ctx.themesDir, storyRel(script.path))); } catch { return null; }
 }
 
-function versionOf(text: string): string {
-  return crypto.createHash("sha256").update(text).digest("hex").slice(0, 16);
-}
-
+/* 与引擎同源：用 manifest.ts 的 bundleVersion（story + 四份设定的 mtime+size 指纹），
+ * 这样存档里的版本和面板算出来的才是同一把尺子，不会永远误报「这条线改过了」。 */
 function scriptVersion(ctx: PlayerContext, script: any): string {
   try {
-    return versionOf(fs.readFileSync(path.join(ctx.themesDir, storyRel(script.path)), "utf8"));
+    return bundleVersion(ctx.themesDir, script.path);
   } catch { return ""; }
 }
 
