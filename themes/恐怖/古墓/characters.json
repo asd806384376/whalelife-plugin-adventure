@@ -1,0 +1,38 @@
+{
+  "id": "horror-tomb",
+  "kind": "characters",
+  "entries": [
+    {
+      "id": "prof-shen",
+      "name": "沈教授",
+      "oneLine": "考古队负责人，声称第一次进入古墓。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "cen",
+      "name": "阿岑",
+      "oneLine": "摄影记录员，拍到尚未走过的墓道。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "qiu",
+      "name": "老邱",
+      "oneLine": "向导，拒绝跨过水纹门槛。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "luo",
+      "name": "小罗",
+      "oneLine": "拓片整理员，发现文字逐渐变成同一个名字。",
+      "tags": [
+        "人物"
+      ]
+    }
+  ]
+}

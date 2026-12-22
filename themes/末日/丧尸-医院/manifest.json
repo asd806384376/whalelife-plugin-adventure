@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "storyId": "doomsday-zombie-hospital",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "the-city",
+          "name": "这座城",
+          "oneLine": "沿海的中等城市，震前有八百万人，震后没有一盏街灯亮着。"
+        },
+        {
+          "id": "no-signal",
+          "name": "没有信号的日子",
+          "oneLine": "手机还能亮，但打不出去，也接不进来。"
+        },
+        {
+          "id": "rule-quiet",
+          "name": "走廊里别出声",
+          "oneLine": "医院里活下来的人自己总结的第一条规矩：别在走廊里说话。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "shen-qing",
+          "name": "沈青",
+          "oneLine": "夜班护士，地震后躲在治疗室，手上还攥着留观区的钥匙。"
+        },
+        {
+          "id": "liu-yisheng",
+          "name": "刘医生",
+          "oneLine": "外科值班，把病人推回病房后自己锁在手术间里。"
+        },
+        {
+          "id": "menwei",
+          "name": "老吴",
+          "oneLine": "后门门卫，守了七年，知道那辆报废救护车的钥匙在哪。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "triage-hall",
+          "name": "分诊大厅",
+          "oneLine": "一层正对大门的大厅，分诊台后面是挂号和两扇推拉门。"
+        },
+        {
+          "id": "er-corridor",
+          "name": "急诊走廊",
+          "oneLine": "两百米的直廊，两侧隔帘全拉着，尽头通往留观区和消防通道。"
+        },
+        {
+          "id": "observation",
+          "name": "留观区",
+          "oneLine": "走廊尽头的大通间，二十几张留观床围着一台旧电视。"
+        },
+        {
+          "id": "treatment-room",
+          "name": "治疗室",
+          "oneLine": "走廊中段的小间，一张治疗床、一辆器械车、一柜纱布。"
+        },
+        {
+          "id": "or-2f",
+          "name": "二楼手术室",
+          "oneLine": "三间并排的手术间，最里面那间的无影灯还亮着。"
+        },
+        {
+          "id": "supply-room",
+          "name": "处置室",
+          "oneLine": "堆着没来得及清理的推车和成箱耗材，窗朝医院后门。"
+        },
+        {
+          "id": "fire-stair",
+          "name": "消防通道",
+          "oneLine": "贴着外墙的铁梯，没有窗，每半层一个应急指示灯。"
+        },
+        {
+          "id": "mortuary",
+          "name": "地下停尸间",
+          "oneLine": "消防通道最底下，铁门半开，冷气还没停。"
+        },
+        {
+          "id": "roof",
+          "name": "天台",
+          "oneLine": "医院最高的平面，停着一辆报废的救护车，往下能看见整片城区。"
+        },
+        {
+          "id": "rear-gate",
+          "name": "医院后门",
+          "oneLine": "下坡尽头的铁栅栏门，门外是一条没路灯的巷子。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "quake-night",
+          "name": "地震那一夜",
+          "oneLine": "凌晨的强震把城区电网打断，医院只剩应急灯还亮着。"
+        },
+        {
+          "id": "ward-outbreak",
+          "name": "留观区怎么变成那样",
+          "oneLine": "留观区最先出事，帘子没拉开，谁也没看清是哪一床先动的手。"
+        },
+        {
+          "id": "ambulance-rule",
+          "name": "后门那辆救护车",
+          "oneLine": "报废三个月没来得及拖走，油箱里的柴油还够跑出城。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "storyId": "horror-school",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "after-school-rules",
+          "name": "放学后规则",
+          "oneLine": "关于多出来的3-7班教室的校内传闻。"
+        },
+        {
+          "id": "missing-student",
+          "name": "失踪学生",
+          "oneLine": "十年前晚自习后失踪、又从学校记录中被抹去的学生。"
+        },
+        {
+          "id": "classroom-loop",
+          "name": "重复教室",
+          "oneLine": "放学后出现的额外教室及其循环空间。"
+        },
+        {
+          "id": "attendance-rule",
+          "name": "点名规则",
+          "oneLine": "点名声会要求在场者确认身份。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "guard",
+          "name": "老门卫",
+          "oneLine": "守着教学楼的老门卫。"
+        },
+        {
+          "id": "homeroom-teacher",
+          "name": "当年班主任",
+          "oneLine": "十年前负责晚自习的教师。"
+        },
+        {
+          "id": "missing-student",
+          "name": "失踪学生",
+          "oneLine": "从3-7班点名册上被删除的学生。"
+        },
+        {
+          "id": "old-classmate",
+          "name": "旧同学",
+          "oneLine": "通过同学群提供十年前的记忆。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "school-corridor",
+          "name": "三楼走廊",
+          "oneLine": "放学后多出一段的教学楼走廊。"
+        },
+        {
+          "id": "classroom-37",
+          "name": "3-7班教室",
+          "oneLine": "学校档案中不存在的教室。"
+        },
+        {
+          "id": "guard-room",
+          "name": "门卫室",
+          "oneLine": "教学楼入口旁的值班室。"
+        },
+        {
+          "id": "notice-board",
+          "name": "楼层公告栏",
+          "oneLine": "张贴楼层平面图和活动通知的地方。"
+        },
+        {
+          "id": "teacher-office",
+          "name": "教师办公室",
+          "oneLine": "三楼教师办公区。"
+        },
+        {
+          "id": "stairwell",
+          "name": "楼梯间",
+          "oneLine": "连接教学楼各层的安全通道。"
+        },
+        {
+          "id": "phone-room",
+          "name": "手机联络界面",
+          "oneLine": "旧同学群与陌生短信的交流渠道。"
+        },
+        {
+          "id": "archive-room",
+          "name": "学校档案室",
+          "oneLine": "保存学籍卡、点名册和旧照片的房间。"
+        },
+        {
+          "id": "school-gate",
+          "name": "学校正门",
+          "oneLine": "通往街道的校门。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "extra-classroom",
+          "name": "额外教室出现",
+          "oneLine": "教学楼走廊尽头出现3-7班。"
+        },
+        {
+          "id": "photo-future",
+          "name": "照片中的自己",
+          "oneLine": "手机照片显示尚未发生或已经被抹去的画面。"
+        },
+        {
+          "id": "roll-call",
+          "name": "夜间点名",
+          "oneLine": "教室里传来老师点名和学生应答。"
+        },
+        {
+          "id": "class-list",
+          "name": "缺失点名册",
+          "oneLine": "十年前3-7班名单被撕毁或涂黑。"
+        }
+      ]
+    }
+  }
+}

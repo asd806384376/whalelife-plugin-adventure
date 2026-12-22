@@ -1,0 +1,54 @@
+{
+  "id": "horror-old-house",
+  "kind": "locations",
+  "entries": [
+    {
+      "id": "front-yard",
+      "name": "老宅前院",
+      "oneLine": "杂草长到膝盖，门锁却很新。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "parlor",
+      "name": "客厅",
+      "oneLine": "家具盖着白布，挂钟停在凌晨两点。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "oneLine": "灶台下有一道被钉死的窄门。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "study",
+      "name": "一楼书房",
+      "oneLine": "家谱缺失整整一页。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "upstairs-hall",
+      "name": "二楼走廊",
+      "oneLine": "尽头房门没有门牌，门缝透出暖光。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "sealed-room",
+      "name": "封闭房间",
+      "oneLine": "房间没有灰尘，像刚有人打扫过。",
+      "tags": [
+        "地点"
+      ]
+    }
+  ]
+}

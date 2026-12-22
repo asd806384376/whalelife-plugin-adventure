@@ -1,0 +1,54 @@
+{
+  "id": "scifi-alien-arrival",
+  "kind": "locations",
+  "entries": [
+    {
+      "id": "contact-center",
+      "name": "临时接触中心",
+      "oneLine": "旧机场改建的全球观测协调中心。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "signal-lab",
+      "name": "信号分析室",
+      "oneLine": "巨型屏幕显示结构变化序列。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "council-hall",
+      "name": "联合会议厅",
+      "oneLine": "不同机构代表争论接触方案。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "city-post",
+      "name": "城市观测点",
+      "oneLine": "市民可以直接看见天空中的结构。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "projection-yard",
+      "name": "结构投影场",
+      "oneLine": "来客允许人类进行有限交流。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "archive-vault",
+      "name": "地下档案库",
+      "oneLine": "保存早期异常信号记录。",
+      "tags": [
+        "地点"
+      ]
+    }
+  ]
+}

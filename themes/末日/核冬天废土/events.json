@@ -1,0 +1,38 @@
+{
+  "id": "doomsday-nuclear-winter",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "event-1",
+      "name": "坐标偏移",
+      "oneLine": "入口坐标与旧地图偏移数百米。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-2",
+      "name": "配给超支",
+      "oneLine": "配给记录显示食物消耗量高于登记人口。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-3",
+      "name": "过滤限流",
+      "oneLine": "过滤器被人为限流。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-4",
+      "name": "旧欢迎词",
+      "oneLine": "控制层广播重复播放三年前的欢迎词。",
+      "tags": [
+        "异常"
+      ]
+    }
+  ]
+}

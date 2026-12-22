@@ -1,0 +1,54 @@
+{
+  "id": "doomsday-nuclear-winter",
+  "kind": "locations",
+  "entries": [
+    {
+      "id": "ash-entrance",
+      "name": "灰雪站入口",
+      "oneLine": "被积雪掩埋的避难所外门。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "ration-hall",
+      "name": "配给大厅",
+      "oneLine": "居民领取食物与净水的地方。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "old-quarters",
+      "name": "旧居住层",
+      "oneLine": "封闭前居民留下的记录。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "filter-room",
+      "name": "过滤机房",
+      "oneLine": "空气循环与过滤系统核心。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "med-bay",
+      "name": "医疗舱",
+      "oneLine": "药品不足的隔离区。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "control-floor",
+      "name": "控制层",
+      "oneLine": "广播、门禁与外门控制中枢。",
+      "tags": [
+        "地点"
+      ]
+    }
+  ]
+}

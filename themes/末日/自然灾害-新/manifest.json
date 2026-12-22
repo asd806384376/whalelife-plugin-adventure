@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "storyId": "doomsday-natural-disaster-2",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "disaster-background",
+          "name": "灾难背景",
+          "oneLine": "一场大规模地震摧毁城市基础设施，灾后社会迅速陷入混乱。"
+        },
+        {
+          "id": "secondary-disasters",
+          "name": "继发性灾害",
+          "oneLine": "地震破坏河堤和城市排水系统，随后出现洪水及大范围积水。"
+        },
+        {
+          "id": "cold-wave",
+          "name": "异常寒潮",
+          "oneLine": "灾后气候出现异常变化，持续降温和强风使生存难度进一步提高。"
+        },
+        {
+          "id": "survival-situation",
+          "name": "灾后社会状态",
+          "oneLine": "原有社会秩序逐渐瓦解，幸存者开始建立自己的生存组织。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "chen-wei",
+          "name": "陈伟",
+          "oneLine": "临时救援队的组织者，灾难发生前是一名社区工作人员。"
+        },
+        {
+          "id": "lin-xia",
+          "name": "林夏",
+          "oneLine": "学校的校医，掌握基础医疗知识，正在尽力照顾伤员。"
+        },
+        {
+          "id": "zhou-ming",
+          "name": "周明",
+          "oneLine": "维修工人，熟悉工具、车辆和简单的电力设备。"
+        },
+        {
+          "id": "gao-yuan",
+          "name": "高远",
+          "oneLine": "独自生活的户外爱好者，熟悉郊外地形和野外生存技巧。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "residential-district",
+          "name": "旧城区住宅区",
+          "oneLine": "人口密集的老旧住宅区，地震后出现大面积建筑损坏。"
+        },
+        {
+          "id": "commercial-street",
+          "name": "商业街",
+          "oneLine": "连接多个城区的主要商业道路，地震后交通完全瘫痪。"
+        },
+        {
+          "id": "temporary-camp",
+          "name": "临时救援集合点",
+          "oneLine": "由原有公共广场改造的临时救援站，聚集着大量幸存者。"
+        },
+        {
+          "id": "school-shelter",
+          "name": "第二中学",
+          "oneLine": "被临时改造为避难所的学校，拥有操场、医务室和广播室。"
+        },
+        {
+          "id": "northern-highland",
+          "name": "北部高地",
+          "oneLine": "远离主要河道的丘陵区域，可能成为长期避难和迁移的目的地。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "first-earthquake",
+          "name": "第一次大地震",
+          "oneLine": "城市遭遇毁灭性地震，大量建筑和公共设施受到破坏。"
+        },
+        {
+          "id": "emergency-broadcast",
+          "name": "紧急撤离通知",
+          "oneLine": "广播要求居民远离老旧建筑和河道，前往指定临时避难区域。"
+        },
+        {
+          "id": "river-warning",
+          "name": "河道危险预警",
+          "oneLine": "河堤出现异常，低洼城区可能遭遇洪水，随后气温也将明显下降。"
+        }
+      ]
+    }
+  }
+}

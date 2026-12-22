@@ -1,0 +1,38 @@
+{
+  "id": "horror-old-house",
+  "kind": "characters",
+  "entries": [
+    {
+      "id": "lin-shen",
+      "name": "林婶",
+      "oneLine": "隔壁邻居，认识你的祖辈，却总把年份说错。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "father-tape",
+      "name": "父亲的录音",
+      "oneLine": "老式录音机里留下断续语音。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "old-wu",
+      "name": "老吴",
+      "oneLine": "曾在老宅工作，知道封房原因。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "girl-child",
+      "name": "小女孩",
+      "oneLine": "旧照片边缘出现的孩子。",
+      "tags": [
+        "人物"
+      ]
+    }
+  ]
+}

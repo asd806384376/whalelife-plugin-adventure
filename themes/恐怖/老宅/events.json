@@ -1,0 +1,38 @@
+{
+  "id": "horror-old-house",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "event-1",
+      "name": "挂钟自走",
+      "oneLine": "挂钟在无人触碰时恢复走动。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-2",
+      "name": "照片移位",
+      "oneLine": "老宅照片里的人物位置发生变化。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-3",
+      "name": "门锁内转",
+      "oneLine": "二楼房间门锁从内侧转动。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-4",
+      "name": "家谱缺代",
+      "oneLine": "家谱中有一代人的名字被整页撕去。",
+      "tags": [
+        "异常"
+      ]
+    }
+  ]
+}

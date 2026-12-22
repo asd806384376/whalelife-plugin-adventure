@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "storyId": "scifi-alien-arrival",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "world-1",
+          "name": "接触现场",
+          "oneLine": "它们没有入侵，只是来了。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "shen-yao",
+          "name": "沈遥",
+          "oneLine": "信号分析员，发现信号会随观察者理解改变。"
+        },
+        {
+          "id": "martin",
+          "name": "马丁",
+          "oneLine": "安全负责人，担心误判引发冲突。"
+        },
+        {
+          "id": "a-li",
+          "name": "阿梨",
+          "oneLine": "数学家，认为来客在等待人类内部达成一致。"
+        },
+        {
+          "id": "echo-guest",
+          "name": "来客回声",
+          "oneLine": "非语言信息，有时回答，有时反问。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "contact-center",
+          "name": "临时接触中心",
+          "oneLine": "旧机场改建的全球观测协调中心。"
+        },
+        {
+          "id": "signal-lab",
+          "name": "信号分析室",
+          "oneLine": "巨型屏幕显示结构变化序列。"
+        },
+        {
+          "id": "council-hall",
+          "name": "联合会议厅",
+          "oneLine": "不同机构代表争论接触方案。"
+        },
+        {
+          "id": "city-post",
+          "name": "城市观测点",
+          "oneLine": "市民可以直接看见天空中的结构。"
+        },
+        {
+          "id": "projection-yard",
+          "name": "结构投影场",
+          "oneLine": "来客允许人类进行有限交流。"
+        },
+        {
+          "id": "archive-vault",
+          "name": "地下档案库",
+          "oneLine": "保存早期异常信号记录。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "event-1",
+          "name": "形态随语言",
+          "oneLine": "结构会根据不同语言产生不同形态。"
+        },
+        {
+          "id": "event-2",
+          "name": "全球空白",
+          "oneLine": "全球观测记录中出现相同空白时段。"
+        },
+        {
+          "id": "event-3",
+          "name": "拒绝独占",
+          "oneLine": "来客信号拒绝被单一机构独占。"
+        },
+        {
+          "id": "event-4",
+          "name": "复制城市",
+          "oneLine": "结构开始复制人类城市轮廓。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "horror-hospital",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "auto-record",
+      "name": "自动生成病历",
+      "oneLine": "系统在凌晨一点生成一份新的407床病历。",
+      "detail": "病历的入院日期晚于当前时间，照片可能显示夜班人员本人。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "floor-lights",
+      "name": "走廊熄灯",
+      "oneLine": "三号楼走廊灯按固定顺序熄灭。",
+      "detail": "灯光全灭时，走廊空间可能发生变化。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "ward-closure",
+      "name": "整层停用",
+      "oneLine": "旧病区发生事故后被整体封闭。",
+      "detail": "官方文件未说明事故原因，值班人员名单存在缺失。",
+      "tags": [
+        "背景"
+      ]
+    },
+    {
+      "id": "handover-exchange",
+      "name": "交接交换",
+      "oneLine": "夜班交接时出现床位与人员身份交换。",
+      "detail": "完成交接手续可能稳定病区，也可能让异常获得新的身份。",
+      "tags": [
+        "关键事件"
+      ]
+    }
+  ]
+}

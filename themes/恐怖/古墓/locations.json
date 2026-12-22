@@ -1,0 +1,54 @@
+{
+  "id": "horror-tomb",
+  "kind": "locations",
+  "entries": [
+    {
+      "id": "sealed-chamber",
+      "name": "封门石室",
+      "oneLine": "墓门刚被打开，空气潮湿阴冷。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "antechamber",
+      "name": "前室",
+      "oneLine": "四盏熄灭的石灯围着石案。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "loop-corridor",
+      "name": "回字墓道",
+      "oneLine": "通道环绕墓室，方向感逐渐失效。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "mural-hall",
+      "name": "壁画长廊",
+      "oneLine": "壁画描绘没有影子的送葬队伍。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "water-gate",
+      "name": "水纹门",
+      "oneLine": "门槛刻着水纹，门后传来滴水声。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "main-chamber",
+      "name": "主墓室",
+      "oneLine": "棺椁空着，内壁刻满名字。",
+      "tags": [
+        "地点"
+      ]
+    }
+  ]
+}

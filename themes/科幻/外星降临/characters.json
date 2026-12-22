@@ -1,0 +1,38 @@
+{
+  "id": "scifi-alien-arrival",
+  "kind": "characters",
+  "entries": [
+    {
+      "id": "shen-yao",
+      "name": "沈遥",
+      "oneLine": "信号分析员，发现信号会随观察者理解改变。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "martin",
+      "name": "马丁",
+      "oneLine": "安全负责人，担心误判引发冲突。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "a-li",
+      "name": "阿梨",
+      "oneLine": "数学家，认为来客在等待人类内部达成一致。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "echo-guest",
+      "name": "来客回声",
+      "oneLine": "非语言信息，有时回答，有时反问。",
+      "tags": [
+        "人物"
+      ]
+    }
+  ]
+}

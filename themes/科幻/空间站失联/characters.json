@@ -1,0 +1,38 @@
+{
+  "id": "scifi-station-lost",
+  "kind": "characters",
+  "entries": [
+    {
+      "id": "zhou-lan",
+      "name": "周岚",
+      "oneLine": "任务指挥官，最后定位在外部维护区。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "ethan",
+      "name": "伊森",
+      "oneLine": "系统工程师，隐瞒了关闭地面通讯的操作。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "mira",
+      "name": "MIRA",
+      "oneLine": "辅助智能，日志有七分钟空白。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "hatch-guest",
+      "name": "舱外来客",
+      "oneLine": "出现在舷窗外，外形与站内成员相似。",
+      "tags": [
+        "人物"
+      ]
+    }
+  ]
+}

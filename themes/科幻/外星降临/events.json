@@ -1,0 +1,38 @@
+{
+  "id": "scifi-alien-arrival",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "event-1",
+      "name": "形态随语言",
+      "oneLine": "结构会根据不同语言产生不同形态。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-2",
+      "name": "全球空白",
+      "oneLine": "全球观测记录中出现相同空白时段。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-3",
+      "name": "拒绝独占",
+      "oneLine": "来客信号拒绝被单一机构独占。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-4",
+      "name": "复制城市",
+      "oneLine": "结构开始复制人类城市轮廓。",
+      "tags": [
+        "异常"
+      ]
+    }
+  ]
+}

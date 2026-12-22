@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "storyId": "doomsday-zombie-county",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "infection",
+          "name": "感染与丧尸",
+          "oneLine": "感染者会被声音和明显动静吸引。"
+        },
+        {
+          "id": "communications",
+          "name": "通讯状况",
+          "oneLine": "手机信号和公共广播时断时续。"
+        },
+        {
+          "id": "power",
+          "name": "供电状况",
+          "oneLine": "城市电力正在分区中断。"
+        },
+        {
+          "id": "medical-supplies",
+          "name": "医疗物资",
+          "oneLine": "医院和药店的常用物资已被大量消耗。"
+        },
+        {
+          "id": "evacuation",
+          "name": "撤离秩序",
+          "oneLine": "救援力量正在建立临时集合点。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "cen",
+          "name": "阿岑",
+          "oneLine": "与你一同寻找物资、在混乱中失散的同伴。"
+        },
+        {
+          "id": "neighbor",
+          "name": "住户男人",
+          "oneLine": "躲在居民楼二层的持刀幸存者。"
+        },
+        {
+          "id": "injured-resident",
+          "name": "受伤住户",
+          "oneLine": "与住户男人躲在同一间屋里的伤者。"
+        },
+        {
+          "id": "delivery-worker",
+          "name": "送货员",
+          "oneLine": "被困在便利店仓库里的送货员。"
+        },
+        {
+          "id": "security-guard",
+          "name": "医院保安",
+          "oneLine": "值班室记录和对讲机里留下痕迹的保安。"
+        },
+        {
+          "id": "nurse-zhou",
+          "name": "周岚",
+          "oneLine": "留在县医院住院部的护士。"
+        },
+        {
+          "id": "intern-nurse",
+          "name": "实习护士",
+          "oneLine": "躲在药房货架后的年轻护士。"
+        },
+        {
+          "id": "ward-family",
+          "name": "病房家属",
+          "oneLine": "在住院部病房里保护病人的家属。"
+        },
+        {
+          "id": "rescue-leader",
+          "name": "救援队长",
+          "oneLine": "临时集合点负责组织转运的救援人员。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "apartment-stairwell",
+          "name": "居民楼楼梯间",
+          "oneLine": "你醒来的地方，也是最初的逃生通道。"
+        },
+        {
+          "id": "apartment-unit",
+          "name": "居民住宅",
+          "oneLine": "一间被匆忙翻找过的普通住户家。"
+        },
+        {
+          "id": "residential-street",
+          "name": "居民街道",
+          "oneLine": "连接居民楼、便利店和县医院的街区道路。"
+        },
+        {
+          "id": "convenience-store",
+          "name": "便利店",
+          "oneLine": "卷帘门半开、仓库门被顶住的小店。"
+        },
+        {
+          "id": "hospital-alley",
+          "name": "医院后巷",
+          "oneLine": "绕开正街、通往医院停车场的狭窄小路。"
+        },
+        {
+          "id": "hospital-ambulance-bay",
+          "name": "救护车停靠区",
+          "oneLine": "停着一辆无人看守救护车的路边区域。"
+        },
+        {
+          "id": "hospital-side-entrance",
+          "name": "县医院侧门",
+          "oneLine": "没有上锁、仍亮着门禁灯的医院入口。"
+        },
+        {
+          "id": "hospital-guard-room",
+          "name": "医院值班室",
+          "oneLine": "保留钥匙、对讲机和监控设备的小房间。"
+        },
+        {
+          "id": "hospital-triage",
+          "name": "急诊分诊大厅",
+          "oneLine": "医院最初接诊和分流病人的区域。"
+        },
+        {
+          "id": "hospital-pharmacy",
+          "name": "医院药房",
+          "oneLine": "存有少量药品和医疗耗材的区域。"
+        },
+        {
+          "id": "hospital-ward",
+          "name": "住院部三楼",
+          "oneLine": "病房和护士站仍有幸存者活动的楼层。"
+        },
+        {
+          "id": "hospital-fire-escape",
+          "name": "住院部消防梯",
+          "oneLine": "连接病房楼层和医院后院的外侧楼梯。"
+        },
+        {
+          "id": "hospital-yard",
+          "name": "医院后院",
+          "oneLine": "被围墙和铁门围住的医院后侧空地。"
+        },
+        {
+          "id": "hospital-basement",
+          "name": "医院负一层通道",
+          "oneLine": "通往观察区和设备间的地下走廊。"
+        },
+        {
+          "id": "hospital-service-room",
+          "name": "地下设备间",
+          "oneLine": "堆放备用电缆和清洁设备的狭窄房间。"
+        },
+        {
+          "id": "hospital-observation",
+          "name": "负一层观察区",
+          "oneLine": "被临时改造成隔离区的地下病区。"
+        },
+        {
+          "id": "hospital-roof",
+          "name": "医院屋顶停机坪",
+          "oneLine": "留有转运指示和备用信号灯的屋顶区域。"
+        },
+        {
+          "id": "evacuation-checkpoint",
+          "name": "临时集合点",
+          "oneLine": "救援人员组织幸存者检查和转运的空地。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "first-silence",
+          "name": "街区失声",
+          "oneLine": "城市在短时间内失去正常生活的声音。"
+        },
+        {
+          "id": "unanswered-message",
+          "name": "未发送的消息",
+          "oneLine": "阿岑在失散前留下了不完整的求救信息。"
+        },
+        {
+          "id": "hospital-clue",
+          "name": "医院转运线索",
+          "oneLine": "居民和送货员都提到医院侧门仍有人活动。"
+        },
+        {
+          "id": "street-silence",
+          "name": "街道静默",
+          "oneLine": "街区暂时安静，但危险并未消失。"
+        },
+        {
+          "id": "evacuation-broadcast",
+          "name": "撤离广播",
+          "oneLine": "公共广播通知幸存者前往东侧临时集合点。"
+        },
+        {
+          "id": "underground-transfer",
+          "name": "地下转运记录",
+          "oneLine": "部分病人和观察对象被临时转移到负一层。"
+        },
+        {
+          "id": "hospital-triage",
+          "name": "急诊分流",
+          "oneLine": "县医院曾在短时间内集中接收大量伤病人员。"
+        },
+        {
+          "id": "pharmacy-shortage",
+          "name": "药房短缺",
+          "oneLine": "医院药房的常用药品和医疗耗材已被取走大半。"
+        },
+        {
+          "id": "ward-signal",
+          "name": "住院部信号",
+          "oneLine": "住院部三楼曾有人使用灯光向外示意。"
+        },
+        {
+          "id": "ward-breach",
+          "name": "病房失守",
+          "oneLine": "住院部部分病房的临时封锁正在失效。"
+        },
+        {
+          "id": "isolation-lockdown",
+          "name": "隔离区封锁",
+          "oneLine": "负一层观察区被切换为手动门禁并停止部分通风。"
+        },
+        {
+          "id": "roof-evacuation",
+          "name": "屋顶转运计划",
+          "oneLine": "医院曾计划将部分人员转移至屋顶停机坪。"
+        }
+      ]
+    }
+  }
+}

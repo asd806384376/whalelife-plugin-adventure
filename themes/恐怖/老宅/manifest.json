@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "storyId": "horror-old-house",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "world-1",
+          "name": "老宅的现状",
+          "oneLine": "二楼的房间，从来没人住过。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "lin-shen",
+          "name": "林婶",
+          "oneLine": "隔壁邻居，认识你的祖辈，却总把年份说错。"
+        },
+        {
+          "id": "father-tape",
+          "name": "父亲的录音",
+          "oneLine": "老式录音机里留下断续语音。"
+        },
+        {
+          "id": "old-wu",
+          "name": "老吴",
+          "oneLine": "曾在老宅工作，知道封房原因。"
+        },
+        {
+          "id": "girl-child",
+          "name": "小女孩",
+          "oneLine": "旧照片边缘出现的孩子。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "front-yard",
+          "name": "老宅前院",
+          "oneLine": "杂草长到膝盖，门锁却很新。"
+        },
+        {
+          "id": "parlor",
+          "name": "客厅",
+          "oneLine": "家具盖着白布，挂钟停在凌晨两点。"
+        },
+        {
+          "id": "kitchen",
+          "name": "厨房",
+          "oneLine": "灶台下有一道被钉死的窄门。"
+        },
+        {
+          "id": "study",
+          "name": "一楼书房",
+          "oneLine": "家谱缺失整整一页。"
+        },
+        {
+          "id": "upstairs-hall",
+          "name": "二楼走廊",
+          "oneLine": "尽头房门没有门牌，门缝透出暖光。"
+        },
+        {
+          "id": "sealed-room",
+          "name": "封闭房间",
+          "oneLine": "房间没有灰尘，像刚有人打扫过。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "event-1",
+          "name": "挂钟自走",
+          "oneLine": "挂钟在无人触碰时恢复走动。"
+        },
+        {
+          "id": "event-2",
+          "name": "照片移位",
+          "oneLine": "老宅照片里的人物位置发生变化。"
+        },
+        {
+          "id": "event-3",
+          "name": "门锁内转",
+          "oneLine": "二楼房间门锁从内侧转动。"
+        },
+        {
+          "id": "event-4",
+          "name": "家谱缺代",
+          "oneLine": "家谱中有一代人的名字被整页撕去。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "id": "horror-hospital",
+  "title": "恐怖·医院",
+  "summary": "夜班走廊的灯，一盏一盏灭。",
+  "intro": "你接下一份临时夜班工作，却发现交接本上记录着一名不存在的病人。凌晨一点后，医院的楼层、病历和监控开始彼此矛盾。你必须弄清407床是谁，并在早班到来前完成一次真正的交接。",
+  "draft": false,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "title": "夜班交接",
+      "text": "你临时接替一名请假的护工，在旧城区的安宁医院值夜班。交接本上只有三条手写提醒：三号楼没有四层；凌晨一点后不要回应护士站的内线；如果走廊尽头的灯全部熄灭，留在原地，不要寻找出口。护士长把钥匙交给你后，便匆匆离开。",
+      "place": "nurse-station",
+      "lookup": [
+        "world:night-shift-rules"
+      ],
+      "choices": [
+        {
+          "text": "先检查交接本和楼层图",
+          "to": "handover"
+        },
+        {
+          "text": "去三号楼确认病房情况",
+          "to": "corridor"
+        },
+        {
+          "text": "接听刚刚响起的内线电话",
+          "to": "phone"
+        }
+      ],
+      "cast": [
+        "head-nurse"
+      ]
+    },
+    "handover": {
+      "title": "交接本",
+      "text": "交接本上记录着一名不存在于系统里的病人：407床，姓名空白，入院时间是明天。护理记录却已经写到出院，最后一行是“不要让他看见自己的脸”。",
+      "place": "nurse-station",
+      "choices": [
+        {
+          "text": "查询医院电脑中的床位记录",
+          "to": "records"
+        },
+        {
+          "text": "找值班护士核对407床",
+          "to": "phone"
+        },
+        {
+          "text": "把交接本带去三号楼",
+          "to": "corridor"
+        }
+      ],
+      "cast": [
+        "patient-407"
+      ]
+    },
+    "corridor": {
+      "title": "三号楼走廊",
+      "text": "三号楼的走廊比主楼窄，墙上没有楼层指示。你经过一扇标着“设备间”的门时，里面传来推床轮子滚动的声音。走廊尽头的灯闪了一下，远处似乎有人站在窗边。",
+      "place": "building-three",
+      "choices": [
+        {
+          "text": "查看设备间",
+          "to": "equipment"
+        },
+        {
+          "text": "沿走廊寻找病房",
+          "to": "ward"
+        },
+        {
+          "text": "观察走廊灯光变化并记录顺序",
+          "check": {
+            "difficulty": 50,
+            "to": "stairwell",
+            "failTo": "phone"
+          }
+        }
+      ]
+    },
+    "phone": {
+      "title": "护士站内线",
+      "text": "电话那头有人用你的声音说：“我已经交完班了，你可以回去了。”随后背景里传来护士长的声音，要求你马上去地下二层。护士站墙上的钟显示凌晨零点五十九分。",
+      "place": "nurse-station",
+      "choices": [
+        {
+          "text": "挂断电话，查询来电分机",
+          "to": "records"
+        },
+        {
+          "text": "用外线联系护士长",
+          "to": "outside_call"
+        },
+        {
+          "text": "按交接本提醒，不再回应内线",
+          "to": "corridor"
+        }
+      ]
+    },
+    "records": {
+      "title": "病历系统",
+      "text": "电脑里查不到407床，但系统日志显示过去一周每天凌晨一点都会自动生成一份病历。病人照片栏是一张走廊监控截图，画面中的人穿着与你相同的制服。",
+      "place": "records-room",
+      "lookup": [
+        "events:auto-record"
+      ],
+      "choices": [
+        {
+          "text": "打印系统日志和病历",
+          "to": "archive"
+        },
+        {
+          "text": "查找监控截图原始时间",
+          "to": "security"
+        },
+        {
+          "text": "关闭电脑，前往地下二层",
+          "to": "basement"
+        }
+      ]
+    },
+    "equipment": {
+      "title": "设备间",
+      "text": "设备间里堆着旧输液架和一台停用的呼叫器。呼叫器屏幕显示407，按键却没有反应。墙角有一只刚换过的氧气瓶，瓶身标签写着“地下二层”。",
+      "place": "equipment-room",
+      "choices": [
+        {
+          "text": "检查呼叫器内部记录",
+          "to": "archive"
+        },
+        {
+          "text": "沿氧气管线寻找地下入口",
+          "to": "basement"
+        },
+        {
+          "text": "拿上手电返回病房区",
+          "to": "ward"
+        }
+      ]
+    },
+    "ward": {
+      "title": "空病房",
+      "text": "病房门牌从401跳到403，中间没有402。每张床都铺着干净床单，只有靠窗那张床压出一个人的轮廓。床头卡上写着你的名字，入院日期是明天。",
+      "place": "ward-four",
+      "choices": [
+        {
+          "text": "检查床头卡背面和床垫下方",
+          "check": {
+            "difficulty": 55,
+            "to": "archive",
+            "failTo": "mirror_room"
+          }
+        },
+        {
+          "text": "退出病房，前往楼梯间",
+          "to": "stairwell"
+        },
+        {
+          "text": "拉开窗帘观察窗外",
+          "to": "ending_missing"
+        }
+      ]
+    },
+    "outside_call": {
+      "title": "外线忙音",
+      "text": "外线始终占线。拨打医院总机时，接线员说护士长已经在三号楼值班室等你，但你刚才明明看见她离开了医院。总机随后问你：“要转接给哪一个你？”",
+      "place": "nurse-station",
+      "choices": [
+        {
+          "text": "要求总机确认护士长工号",
+          "to": "security"
+        },
+        {
+          "text": "停止通话，寻找值班保安",
+          "to": "security"
+        },
+        {
+          "text": "返回走廊，不再使用电话",
+          "to": "corridor"
+        }
+      ]
+    },
+    "stairwell": {
+      "title": "楼梯间",
+      "text": "楼梯间的应急灯只照亮向上的台阶。你试着向下走，脚步声却从头顶传来。墙上贴着一张旧楼层图，三号楼的四层被整块涂黑，背面有铅笔写的“负二层不是地下室”。",
+      "place": "stairwell",
+      "choices": [
+        {
+          "text": "沿楼梯向上寻找天台出口",
+          "to": "roof"
+        },
+        {
+          "text": "找到被封住的地下门",
+          "to": "basement"
+        },
+        {
+          "text": "根据脚步声判断是否有人跟随",
+          "check": {
+            "difficulty": 65,
+            "to": "security",
+            "failTo": "mirror_room"
+          }
+        }
+      ]
+    },
+    "security": {
+      "title": "保安监控室",
+      "text": "监控屏幕显示三号楼走廊空无一人，但其中一台摄像头拍到你正站在监控室门外。画面里的你没有影子，手里拿着一张病历。保安说那台摄像头已经拆除三年。",
+      "place": "security-room",
+      "cast": [
+        "guard"
+      ],
+      "choices": [
+        {
+          "text": "调取监控原始录像",
+          "to": "archive"
+        },
+        {
+          "text": "询问保安地下二层的情况",
+          "to": "basement"
+        },
+        {
+          "text": "从监控室后门离开",
+          "to": "roof"
+        }
+      ]
+    },
+    "archive": {
+      "title": "旧档案室",
+      "text": "纸质档案里有一份三号楼停用通知。多年前，医院曾把一处旧病区改成隔离观察区，之后发生过一次整层病人和医护同时失踪的事故。事故报告没有签名，附页却列出一张与你相同的工牌编号。",
+      "place": "archive-room",
+      "lookup": [
+        "world:old-ward-incident",
+        "events:ward-closure"
+      ],
+      "choices": [
+        {
+          "text": "带走事故报告，去地下二层",
+          "to": "basement"
+        },
+        {
+          "text": "找出事故当晚的值班人员名单",
+          "to": "records"
+        },
+        {
+          "text": "烧毁或撕掉自己的病历",
+          "to": "mirror_room"
+        }
+      ]
+    },
+    "basement": {
+      "title": "地下二层",
+      "text": "电梯门打开后，显示屏没有楼层数字，只有一个缓慢跳动的心率。地下走廊尽头亮着一盏手术灯，门牌写着“407”。门外的呼叫器响起，里面传来一个病人平静的声音：“护士，你终于来交班了。”",
+      "place": "basement-two",
+      "choices": [
+        {
+          "text": "先查看门边的病历夹",
+          "to": "mirror_room"
+        },
+        {
+          "text": "使用保安给的机械钥匙打开侧门",
+          "check": {
+            "difficulty": 60,
+            "to": "isolation",
+            "failTo": "ending_missing"
+          }
+        },
+        {
+          "text": "关闭电梯门，尝试返回地面",
+          "to": "roof"
+        }
+      ],
+      "cast": [
+        "patient-407"
+      ]
+    },
+    "mirror_room": {
+      "title": "镜面病房",
+      "text": "病房四周没有窗户，只有一面覆盖整面墙的镜子。镜中的病床上躺着一个与你长相相同的人，胸口贴着心电监护电极。镜中人睁开眼睛，嘴唇却没有动，声音直接从呼叫器里传出。",
+      "place": "mirror-ward",
+      "choices": [
+        {
+          "text": "遮住镜面，检查病床旁的记录",
+          "to": "isolation"
+        },
+        {
+          "text": "对照自己的工牌和镜中病历",
+          "check": {
+            "difficulty": 70,
+            "to": "isolation",
+            "failTo": "ending_missing"
+          }
+        },
+        {
+          "text": "立刻离开病房",
+          "to": "ending_roof"
+        }
+      ]
+    },
+    "isolation": {
+      "title": "隔离观察区",
+      "text": "隔离区里有三张病床，床头卡分别写着“已离院”“待交接”和你的名字。墙上贴着事故报告的补充页：观察对象会在夜班交接时交换位置。记录末尾写着，只有完成真实交接的人才能离开。",
+      "place": "isolation-ward",
+      "lookup": [
+        "events:handover-exchange"
+      ],
+      "choices": [
+        {
+          "text": "按记录核对病人、床位和交接时间",
+          "check": {
+            "difficulty": 65,
+            "to": "ending_release",
+            "failTo": "ending_missing"
+          }
+        },
+        {
+          "text": "拔掉呼叫器和监护设备电源",
+          "to": "ending_roof"
+        },
+        {
+          "text": "替病床上的人签署出院单",
+          "to": "ending_missing"
+        }
+      ]
+    },
+    "roof": {
+      "title": "天台出口",
+      "text": "你终于推开通往天台的门。外面天色仍是深夜，城市灯光却像停电一样一片片熄灭。楼下传来早班广播，播报的日期是明天。你看见消防梯旁有一扇通往地面的门，门牌上写着“员工出口”。",
+      "place": "roof",
+      "choices": [
+        {
+          "text": "沿消防梯离开医院",
+          "to": "ending_roof"
+        },
+        {
+          "text": "回到护士站完成交接",
+          "to": "ending_release"
+        }
+      ]
+    },
+    "ending_release": {
+      "title": "结局·完成交接",
+      "text": "你按照记录核对床位、工牌和时间，将407床的病历放回档案夹，并在交接本上写下“已完成”。走廊的灯一盏接一盏亮起，护士站的时钟终于跳到早上六点。早班护士接过钥匙，问你昨晚是不是一直在这里。交接本上，你的名字已经消失。",
+      "place": "nurse-station",
+      "ending": "完成交接",
+      "choices": []
+    },
+    "ending_roof": {
+      "title": "结局·天亮以后",
+      "text": "你从员工出口离开医院。街道上已经有早班公交经过，手机时间恢复正常。你回头看向三号楼，所有窗户都漆黑，只有一扇窗后站着一个穿着你制服的人。医院发来短信：请于今晚准时返岗。",
+      "place": "hospital-gate",
+      "ending": "天亮以后",
+      "choices": []
+    },
+    "ending_missing": {
+      "title": "结局·未登记患者",
+      "text": "天亮后，医院值班表显示昨夜没有安排你的班次。保安监控里只有一名护工在走廊里来回走动，始终没有拍到正脸。病房系统新增一条记录：407床，姓名待补，状态待交接。",
+      "place": "ward-four",
+      "ending": "未登记患者",
+      "choices": []
+    }
+  }
+}

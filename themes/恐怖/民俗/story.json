@@ -1,0 +1,313 @@
+{
+  "id": "horror-folklore",
+  "title": "恐怖·民俗",
+  "summary": "村口的井，七月半的门。",
+  "intro": "七月半将近，你被一通电话叫回槐溪村。村里流传的禁忌似乎正在变成现实：井底有人敲门，夜里有人用亲人的声音呼唤你。你需要在天亮前查清名册上的名字，并找到离开村庄的方法。",
+  "draft": false,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "title": "七月半回村",
+      "text": "你接到舅舅的电话，说外婆病重，让你赶在七月半前回一趟槐溪村。电话快挂断时，他忽然补了一句：“晚上听见有人敲门，别问是谁。井边挂的红灯笼也别碰。”你到村口时，天色刚暗，路边的井台上已经点起一盏红灯。",
+      "place": "village-entrance",
+      "lookup": [
+        "world:midyear-rules",
+        "events:lantern"
+      ],
+      "choices": [
+        {
+          "text": "先去舅舅家",
+          "to": "uncle_house"
+        },
+        {
+          "text": "到村口井边查看红灯笼",
+          "to": "old_well"
+        },
+        {
+          "text": "去村委会找值班的人问清情况",
+          "to": "village_office"
+        }
+      ]
+    },
+    "uncle_house": {
+      "title": "舅舅家的门",
+      "text": "舅舅家的门从里面插着木闩。屋里有人走动，却没有回应你的敲门声。门缝下塞出一张折纸，写着：今晚不要替任何人开门。纸背还有一行更小的字：如果听见外婆叫你，也不要答应。",
+      "place": "uncle-house",
+      "choices": [
+        {
+          "text": "绕到后窗查看屋内",
+          "to": "back_window"
+        },
+        {
+          "text": "去村委会找钥匙或其他村民",
+          "to": "village_office"
+        },
+        {
+          "text": "留在门外等舅舅回应",
+          "to": "night_door"
+        }
+      ]
+    },
+    "old_well": {
+      "title": "井边红灯",
+      "text": "井台边挂着一盏旧红灯笼，灯芯没有火，却映出水面一圈微弱的红光。井绳被人重新系过，绳结打的是你小时候见过的样式。井底传来三声轻响，像有人用指节敲木板。",
+      "place": "old-well",
+      "choices": [
+        {
+          "text": "检查井绳和绳结，不探身向下",
+          "check": {
+            "difficulty": 55,
+            "to": "well_rope",
+            "failTo": "night_door"
+          }
+        },
+        {
+          "text": "拍下井台和灯笼，先离开",
+          "to": "village_office"
+        },
+        {
+          "text": "沿井边寻找最近的住户",
+          "to": "ancestral_hall"
+        }
+      ]
+    },
+    "village_office": {
+      "title": "村委会值班室",
+      "text": "村委会的灯亮着，桌上摆着一册旧户籍簿和一张祭祀名单。值班的村干部说今年村里取消了夜祭，但名单上仍有你的名字，旁边标注着“归门”。他看到你盯着名单，立刻把册子合上。",
+      "place": "village-office",
+      "choices": [
+        {
+          "text": "要求查看完整名单",
+          "to": "register"
+        },
+        {
+          "text": "询问“归门”是什么意思",
+          "to": "ancestral_hall"
+        },
+        {
+          "text": "借手电和村道地图去舅舅家",
+          "to": "back_window"
+        }
+      ],
+      "cast": [
+        "village-official"
+      ]
+    },
+    "back_window": {
+      "title": "后窗",
+      "text": "后窗没有锁，窗台上放着一碗已经冷掉的米饭。屋内的日历停在十年前七月十四日。你看见一个背影坐在桌旁，肩膀微微颤动。那人没有转身，却用舅舅的声音问：“你怎么才回来？”",
+      "place": "uncle-house",
+      "choices": [
+        {
+          "text": "隔着窗户确认屋内人的身份",
+          "check": {
+            "difficulty": 60,
+            "to": "register",
+            "failTo": "night_door"
+          }
+        },
+        {
+          "text": "不回应，退到院外",
+          "to": "ancestral_hall"
+        }
+      ]
+    },
+    "night_door": {
+      "title": "夜敲门",
+      "text": "天完全黑了。院门外响起三短一长的敲门声，接着是外婆的声音：“小孩，开门。”你记得外婆已经去世很多年。门外的人开始轻轻数你的名字，每数一次，门闩就抖一下。",
+      "place": "uncle-house",
+      "choices": [
+        {
+          "text": "躲进屋内，不发出声音",
+          "to": "ancestral_hall"
+        },
+        {
+          "text": "从门缝观察来者脚下的影子",
+          "check": {
+            "difficulty": 65,
+            "to": "well_rope",
+            "failTo": "ending_taken"
+          }
+        },
+        {
+          "text": "点亮屋内所有灯，呼叫邻居",
+          "to": "ending_dawn"
+        }
+      ]
+    },
+    "well_rope": {
+      "title": "井绳旧结",
+      "text": "井绳上绑着一块木牌，背面刻着“只放空桶，不收回声”。你想起小时候村里人说，七月半前后井里会“借声音”，有人应声，井就记住那个人。绳结下还挂着一枚舅舅的钥匙。",
+      "place": "old-well",
+      "lookup": [
+        "world:midyear-rules"
+      ],
+      "choices": [
+        {
+          "text": "拿钥匙去开舅舅家的侧门",
+          "to": "ancestral_hall"
+        },
+        {
+          "text": "把木牌带去村委会比对旧记录",
+          "to": "register"
+        },
+        {
+          "text": "顺着井绳检查是否有人藏在井壁夹层",
+          "check": {
+            "difficulty": 70,
+            "to": "underwell",
+            "failTo": "ending_taken"
+          }
+        }
+      ]
+    },
+    "ancestral_hall": {
+      "title": "祠堂前院",
+      "text": "祠堂前院摆着七只空碗，碗口都朝向村口。墙上挂着一张褪色合影，其中有一个人的脸被墨涂掉。你认出照片里的人正是舅舅，但他当年明明说自己从没参加过祭祀。",
+      "place": "ancestral-hall",
+      "choices": [
+        {
+          "text": "进入祠堂查看祭祀记录",
+          "to": "register"
+        },
+        {
+          "text": "去后院找舅舅",
+          "to": "back_window"
+        },
+        {
+          "text": "沿侧巷寻找村中老人",
+          "to": "old_house"
+        }
+      ]
+    },
+    "register": {
+      "title": "被涂改的名册",
+      "text": "名册记录了多年来七月半的祭祀名单。每隔十二年，都会多出一个“归门”名字；对应的人后来都从村里消失。最新一页上写着你的名字，日期却是三天之后。",
+      "place": "ancestral-hall",
+      "lookup": [
+        "events:namebook"
+      ],
+      "choices": [
+        {
+          "text": "找村干部对质",
+          "to": "village_office"
+        },
+        {
+          "text": "去找知道旧规矩的老人",
+          "to": "old_house"
+        },
+        {
+          "text": "撕下名单带去井边",
+          "to": "old_well"
+        }
+      ]
+    },
+    "old_house": {
+      "title": "守灯老人",
+      "text": "村西头的老人坐在门槛上修灯罩。他说红灯不是给亡者照路，而是提醒活人不要走错门。真正的祭祀地点不在祠堂，而在老井下方的旧水道。老人递给你一把铜铃，叮嘱只在听见第二种敲门声时摇响。",
+      "place": "old-house",
+      "cast": [
+        "old-keeper"
+      ],
+      "choices": [
+        {
+          "text": "拿铜铃去找井下入口",
+          "to": "underwell"
+        },
+        {
+          "text": "请老人陪你去祠堂",
+          "to": "ancestral_hall"
+        },
+        {
+          "text": "带老人一起离村",
+          "to": "ending_dawn"
+        }
+      ]
+    },
+    "underwell": {
+      "title": "井下旧水道",
+      "text": "井壁夹层后是一条干燥的石砌水道。墙上刻着许多名字，最靠近出口的一行还是新刻的。水道尽头有一扇木门，门后传来舅舅和外婆同时说话的声音。",
+      "place": "underwell",
+      "choices": [
+        {
+          "text": "摇响铜铃，辨认哪一个声音会停下",
+          "check": {
+            "difficulty": 55,
+            "to": "true_uncle",
+            "failTo": "ending_taken"
+          }
+        },
+        {
+          "text": "沿墙上的旧刻字寻找出口",
+          "to": "ending_dawn"
+        },
+        {
+          "text": "推开木门",
+          "to": "inner_chamber"
+        }
+      ]
+    },
+    "inner_chamber": {
+      "title": "门后的供桌",
+      "text": "供桌上摆着两只空碗，一只写着你的名字，另一只写着舅舅的名字。桌后的人影没有脸，手里握着一册尚未写完的名册。它用你自己的声音说：“只要留下一个名字，其他人就能回家。”",
+      "place": "underwell",
+      "choices": [
+        {
+          "text": "拒绝交换，寻找石门后的出口",
+          "to": "ending_dawn"
+        },
+        {
+          "text": "把旧名册与井边木牌放在一起",
+          "check": {
+            "difficulty": 70,
+            "to": "ending_release",
+            "failTo": "ending_taken"
+          }
+        },
+        {
+          "text": "答应留下自己的名字",
+          "to": "ending_taken"
+        }
+      ]
+    },
+    "true_uncle": {
+      "title": "真正的舅舅",
+      "text": "铜铃响过后，门后的声音只剩下一种。舅舅从水道侧门出来，手腕上有一道新伤。他说自己一直被困在旧水道里，村里有人想用你的名字完成祭祀。他知道离开的路，但需要你先熄掉井边红灯。",
+      "place": "underwell",
+      "cast": [
+        "uncle"
+      ],
+      "choices": [
+        {
+          "text": "和舅舅一起返回井台",
+          "to": "old_well"
+        },
+        {
+          "text": "沿水道直接去村口",
+          "to": "ending_dawn"
+        }
+      ]
+    },
+    "ending_release": {
+      "title": "结局·井灯熄灭",
+      "text": "你把名册和木牌压在供桌上，铜铃声沿着水道传开。墙上的名字逐个褪去，井口的红光也随之熄灭。村里的人在天亮后陆续醒来，没人记得昨夜发生了什么。舅舅把那本名册交给你，最后一页已经空白。",
+      "place": "village-entrance",
+      "ending": "井灯熄灭",
+      "choices": []
+    },
+    "ending_dawn": {
+      "title": "结局·鸡鸣之后",
+      "text": "你带着舅舅或守灯老人离开村子。身后的村道在晨雾里恢复了熟悉的样子，村口井台空空荡荡。手机重新有了信号，新闻里没有任何关于槐溪村的消息。你们没有找到所有答案，但至少没有留下名字。",
+      "place": "village-entrance",
+      "ending": "鸡鸣之后",
+      "choices": []
+    },
+    "ending_taken": {
+      "title": "结局·名册上的人",
+      "text": "天亮时，村里人说你昨晚已经回家。舅舅家的门仍然从里面插着木闩，桌上多了一碗冷饭。村委会名册的最后一行终于写完了你的名字，日期正是七月半。井边的红灯没有再亮过。",
+      "place": "old-well",
+      "ending": "名册上的人",
+      "choices": []
+    }
+  }
+}

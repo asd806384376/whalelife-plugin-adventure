@@ -1,0 +1,38 @@
+{
+  "id": "scifi-station-lost",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "event-1",
+      "name": "舱外人影",
+      "oneLine": "舷窗外出现不可能保持相对静止的人影。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-2",
+      "name": "两套轨道",
+      "oneLine": "空间站轨道数据出现两套矛盾预测。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-3",
+      "name": "日志被删",
+      "oneLine": "MIRA删除了一段关键日志。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-4",
+      "name": "未来时间戳",
+      "oneLine": "地面通讯收到未来时间戳的短讯。",
+      "tags": [
+        "异常"
+      ]
+    }
+  ]
+}

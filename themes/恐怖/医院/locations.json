@@ -1,0 +1,123 @@
+{
+  "id": "horror-hospital",
+  "kind": "locations",
+  "entries": [
+    {
+      "id": "nurse-station",
+      "name": "护士站",
+      "oneLine": "夜班交接和内线电话所在处。",
+      "detail": "有交接本、电话、钥匙柜和楼层图。",
+      "tags": [
+        "起点"
+      ]
+    },
+    {
+      "id": "building-three",
+      "name": "三号楼走廊",
+      "oneLine": "旧病区所在的狭长走廊。",
+      "detail": "楼层标识残缺，灯光会按固定顺序闪烁。",
+      "tags": [
+        "走廊"
+      ]
+    },
+    {
+      "id": "records-room",
+      "name": "病历室",
+      "oneLine": "保存电子病历和系统日志的房间。",
+      "detail": "电脑会自动生成异常病历，纸质记录可能更可靠。",
+      "tags": [
+        "档案"
+      ]
+    },
+    {
+      "id": "equipment-room",
+      "name": "设备间",
+      "oneLine": "存放旧呼叫器和医疗设备。",
+      "detail": "设备间连接部分地下管线。",
+      "tags": [
+        "设施"
+      ]
+    },
+    {
+      "id": "ward-four",
+      "name": "四号病区",
+      "oneLine": "门牌从401跳过402的空病区。",
+      "detail": "床头卡可能出现未来日期和访客姓名。",
+      "tags": [
+        "病房"
+      ]
+    },
+    {
+      "id": "stairwell",
+      "name": "三号楼楼梯间",
+      "oneLine": "连接各层的封闭楼梯。",
+      "detail": "楼层图被涂改，向下的台阶可能通往非正常楼层。",
+      "tags": [
+        "通道"
+      ]
+    },
+    {
+      "id": "security-room",
+      "name": "保安监控室",
+      "oneLine": "查看医院监控的值班室。",
+      "detail": "部分摄像头已拆除，但仍有画面传入。",
+      "tags": [
+        "监控"
+      ]
+    },
+    {
+      "id": "archive-room",
+      "name": "旧档案室",
+      "oneLine": "存放三号楼停用事故资料。",
+      "detail": "纸质档案与电子系统存在冲突。",
+      "tags": [
+        "档案"
+      ]
+    },
+    {
+      "id": "basement-two",
+      "name": "地下二层",
+      "oneLine": "电梯显示屏无法正常标注的地下走廊。",
+      "detail": "通往旧隔离观察区，门牌和心率显示会发生变化。",
+      "tags": [
+        "地下"
+      ]
+    },
+    {
+      "id": "mirror-ward",
+      "name": "镜面病房",
+      "oneLine": "墙面覆盖整面镜子的封闭病房。",
+      "detail": "镜面中的人物可能与现实中的身份错位。",
+      "tags": [
+        "异常地点"
+      ]
+    },
+    {
+      "id": "isolation-ward",
+      "name": "隔离观察区",
+      "oneLine": "旧事故发生前使用的观察病区。",
+      "detail": "保留三张病床和交接记录。",
+      "tags": [
+        "核心地点"
+      ]
+    },
+    {
+      "id": "roof",
+      "name": "天台",
+      "oneLine": "三号楼的消防出口。",
+      "detail": "可通过消防梯离开，也可能回到护士站的异常路径。",
+      "tags": [
+        "出口"
+      ]
+    },
+    {
+      "id": "hospital-gate",
+      "name": "医院正门",
+      "oneLine": "通往城市街道的出口。",
+      "detail": "清晨后恢复正常，但医院记录仍可能保留异常。",
+      "tags": [
+        "出口"
+      ]
+    }
+  ]
+}

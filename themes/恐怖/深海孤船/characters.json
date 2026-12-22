@@ -1,0 +1,38 @@
+{
+  "id": "horror-deep-sea",
+  "kind": "characters",
+  "entries": [
+    {
+      "id": "xu-yao",
+      "name": "许遥",
+      "oneLine": "声学研究员，发现回声有提前出现的规律。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "han-zhou",
+      "name": "韩舟",
+      "oneLine": "轮机长，拒绝进入下层压载舱。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "tang-doctor",
+      "name": "唐医生",
+      "oneLine": "随船医生，曾给船员统一使用镇静药。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "radio-you",
+      "name": "无线电里的你",
+      "oneLine": "不断模仿你并提前说出你的选择。",
+      "tags": [
+        "人物"
+      ]
+    }
+  ]
+}

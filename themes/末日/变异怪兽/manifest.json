@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "storyId": "doomsday-mutant",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "forest-quarantine",
+          "name": "林场封锁区",
+          "oneLine": "因不明野生动物袭击而临时封闭的山地林场。"
+        },
+        {
+          "id": "mimicry",
+          "name": "回声模仿机制",
+          "oneLine": "未知生物能够学习并重组听到的声音。"
+        },
+        {
+          "id": "mutant-specimen",
+          "name": "变异个体",
+          "oneLine": "体型庞大、喉部结构异常的未知生物。"
+        },
+        {
+          "id": "sound-protocol",
+          "name": "声学诱捕方案",
+          "oneLine": "利用定向声源将异常个体引至隔音观察室。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "zhou",
+          "name": "老周",
+          "oneLine": "熟悉林场地形的资深巡护员。"
+        },
+        {
+          "id": "operator",
+          "name": "值班接线员",
+          "oneLine": "留守林场值班室的工作人员。"
+        },
+        {
+          "id": "patrol-wounded",
+          "name": "受伤巡护员",
+          "oneLine": "在蓄水池附近找到的年轻巡护员。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "rescue-station",
+          "name": "临时救援站",
+          "oneLine": "林场外的应急联络点。"
+        },
+        {
+          "id": "forest-road",
+          "name": "林场公路",
+          "oneLine": "通往封锁林区的主路。"
+        },
+        {
+          "id": "watch-room",
+          "name": "值班室",
+          "oneLine": "林场通信和巡护记录的集中处。"
+        },
+        {
+          "id": "map-room",
+          "name": "资料室",
+          "oneLine": "存放林区地图和旧项目资料。"
+        },
+        {
+          "id": "logging-track",
+          "name": "旧采伐道",
+          "oneLine": "绕开主路的山间小道。"
+        },
+        {
+          "id": "north-gate",
+          "name": "北门",
+          "oneLine": "林场北侧的主要出入口。"
+        },
+        {
+          "id": "truck",
+          "name": "巡护车",
+          "oneLine": "停在路障旁的工作车辆。"
+        },
+        {
+          "id": "drainage-ditch",
+          "name": "排水沟",
+          "oneLine": "沿林场道路延伸的排水设施。"
+        },
+        {
+          "id": "observation-tower",
+          "name": "观测塔",
+          "oneLine": "俯瞰实验林区的监控设施。"
+        },
+        {
+          "id": "tool-shed",
+          "name": "旧工具棚",
+          "oneLine": "巡护员存放工具的木棚。"
+        },
+        {
+          "id": "water-tank",
+          "name": "蓄水池",
+          "oneLine": "林场中部的供水设施。"
+        },
+        {
+          "id": "research-fence",
+          "name": "实验林区围栏",
+          "oneLine": "封闭旧实验区的外围铁网。"
+        },
+        {
+          "id": "sound-room",
+          "name": "隔音观察室",
+          "oneLine": "旧项目留下的声学实验设施。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "mimic-call",
+          "name": "模仿呼叫",
+          "oneLine": "无线电和电话中出现熟人的声音。"
+        },
+        {
+          "id": "recording",
+          "name": "录音残片",
+          "oneLine": "巡护车录音机保存的旧实验记录。"
+        },
+        {
+          "id": "tower-footage",
+          "name": "观测影像",
+          "oneLine": "监控记录拍到林缘的巨大生物。"
+        },
+        {
+          "id": "lure-device",
+          "name": "诱捕装置",
+          "oneLine": "隔音观察室内的定向声源设备。"
+        }
+      ]
+    }
+  }
+}

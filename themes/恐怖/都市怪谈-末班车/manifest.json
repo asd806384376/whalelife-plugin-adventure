@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "storyId": "horror-urban-last-bus",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "world-bus-rules",
+          "name": "末班车乘车规则",
+          "oneLine": "关于零路末班车的零散规则，来源不明。"
+        },
+        {
+          "id": "world-route-zero",
+          "name": "零路传闻",
+          "oneLine": "一条在城市公交线路表中不存在的夜间线路。"
+        },
+        {
+          "id": "world-time-0217",
+          "name": "02:17",
+          "oneLine": "多起末班车异常记录中反复出现的时间。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "char-driver",
+          "name": "末班车司机",
+          "oneLine": "驾驶零路末班车的神秘司机。"
+        },
+        {
+          "id": "char-girl",
+          "name": "校服女孩",
+          "oneLine": "总坐在末班车最后一排的女孩。"
+        },
+        {
+          "id": "char-old-woman",
+          "name": "提菜篮的老妇人",
+          "oneLine": "反复乘坐末班车的年长乘客。"
+        },
+        {
+          "id": "char-clerk",
+          "name": "便利店收银员",
+          "oneLine": "在重复街道尽头营业的收银员。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "loc-huaiyin-stop",
+          "name": "槐荫路站",
+          "oneLine": "一座公交软件里查不到的深夜站台。"
+        },
+        {
+          "id": "loc-loop-street",
+          "name": "重复街道",
+          "oneLine": "无论向前走多久都会回到原处的街道。"
+        },
+        {
+          "id": "loc-store",
+          "name": "深夜便利店",
+          "oneLine": "重复街道中唯一营业的便利店。"
+        },
+        {
+          "id": "loc-bus",
+          "name": "零路末班车",
+          "oneLine": "一辆没有线路编号、没有固定终点的旧公交车。"
+        },
+        {
+          "id": "loc-old-market",
+          "name": "旧市场",
+          "oneLine": "早已拆除，却会出现在公交车窗外的市场。"
+        },
+        {
+          "id": "loc-tunnel",
+          "name": "无灯隧道",
+          "oneLine": "末班车唯一会减速的隧道。"
+        },
+        {
+          "id": "loc-dispatch",
+          "name": "旧调度室",
+          "oneLine": "藏在隧道窄门后的公交调度室。"
+        },
+        {
+          "id": "loc-depot",
+          "name": "灰白车场",
+          "oneLine": "末班车最终可能抵达的终点车场。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "evt-last-bus",
+          "name": "零路末班车出现",
+          "oneLine": "无编号公交车在停运后的站台出现。"
+        },
+        {
+          "id": "evt-photo",
+          "name": "未来照片",
+          "oneLine": "手机照片显示尚未发生的画面。"
+        },
+        {
+          "id": "evt-route-map",
+          "name": "不存在的线路图",
+          "oneLine": "车内线路图出现乘客熟悉的私人地点。"
+        },
+        {
+          "id": "evt-old-ticket",
+          "name": "二十年前的车票",
+          "oneLine": "老妇人持有日期矛盾的旧车票。"
+        },
+        {
+          "id": "evt-key",
+          "name": "生锈的车门钥匙",
+          "oneLine": "校服女孩交给乘客的旧钥匙。"
+        },
+        {
+          "id": "evt-market",
+          "name": "旧市场站",
+          "oneLine": "公交车停靠已经拆除的旧市场。"
+        },
+        {
+          "id": "evt-tunnel",
+          "name": "无灯隧道停车",
+          "oneLine": "末班车在广播要求不停站时减速。"
+        },
+        {
+          "id": "evt-dispatch",
+          "name": "调度室记录",
+          "oneLine": "旧调度室记录乘客尚未完成交接。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1244 @@
+{
+  "id": "doomsday-zombie-county",
+  "title": "末日·丧尸",
+  "summary": "楼里还有活人，也有别的东西。",
+  "intro": "你在楼道里醒来。窗外没有车声，只有拖拖拉拉的脚步。",
+  "draft": false,
+  "start": "awake",
+  "items": {
+    "car_key": {
+      "name": "车钥匙",
+      "load": 0
+    }
+  },
+  "rerollCost": {
+    "stamina": 12
+  },
+  "initial": {
+    "stamina": 70,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "awake": {
+      "id": "awake",
+      "title": "楼道里的醒来",
+      "text": "你在楼道里醒来。窗外没有车声，只有拖拖拉拉的脚步。后脑一阵钝痛，手机还剩一点电。你记得自己和同伴阿岑进楼寻找物资，之后便失去了意识。",
+      "place": "apartment-stairwell",
+      "cast": [
+        "cen"
+      ],
+      "lookup": [
+        "events:first-silence",
+        "world:infection"
+      ],
+      "choices": [
+        {
+          "text": "检查手机里的未读消息",
+          "to": "phone"
+        },
+        {
+          "text": "沿楼梯向下查看",
+          "to": "stairs"
+        },
+        {
+          "text": "躲进最近的住户家",
+          "to": "apartment"
+        }
+      ]
+    },
+    "phone": {
+      "id": "phone",
+      "text": "阿岑留下两条未读消息：第一条是“别走正门”，第二条附着一张模糊照片，背景像县医院侧门。最后一条消息没有发送成功。",
+      "place": "apartment-stairwell",
+      "cast": [
+        "cen"
+      ],
+      "lookup": [
+        "events:unanswered-message",
+        "world:communications"
+      ],
+      "choices": [
+        {
+          "text": "记下医院位置，继续下楼",
+          "to": "stairs"
+        },
+        {
+          "text": "尝试回拨阿岑的电话",
+          "check": {
+            "difficulty": 55,
+            "to": "call-ok",
+            "failTo": "call-fail"
+          }
+        },
+        {
+          "text": "先搜寻屋内物资",
+          "to": "apartment"
+        }
+      ]
+    },
+    "call-ok": {
+      "id": "call-ok",
+      "text": "电话接通了半秒。杂音里有急促的呼吸声和广播回声，你只听清“医院”和“地下”两个词，通话便中断了。",
+      "place": "apartment-stairwell",
+      "cast": [
+        "cen"
+      ],
+      "choices": [
+        {
+          "text": "前往医院方向",
+          "to": "street"
+        },
+        {
+          "text": "先找一件趁手工具",
+          "to": "apartment"
+        }
+      ]
+    },
+    "call-fail": {
+      "id": "call-fail",
+      "text": "电话没有接通。楼下的刮擦声突然停了，紧接着楼梯深处传来沉闷撞击。你最好尽快离开。",
+      "place": "apartment-stairwell",
+      "choices": [
+        {
+          "text": "从楼梯下去",
+          "to": "stairs"
+        },
+        {
+          "text": "退回住户家",
+          "to": "apartment"
+        }
+      ]
+    },
+    "apartment": {
+      "id": "apartment",
+      "title": "没有主人的房间",
+      "text": "屋里翻得乱七八糟，桌上有半瓶水和一卷纱布。卧室门后传来轻微撞击声，像有人用肩膀一下下顶着门板。",
+      "place": "apartment-unit",
+      "choices": [
+        {
+          "text": "拿走水和纱布，悄悄离开",
+          "to": "stairs"
+        },
+        {
+          "text": "靠近卧室门查看",
+          "check": {
+            "difficulty": 65,
+            "to": "bedroom-clear",
+            "failTo": "bedroom-breach"
+          }
+        },
+        {
+          "text": "从厨房窗户观察街道",
+          "to": "street-view"
+        }
+      ]
+    },
+    "bedroom-clear": {
+      "id": "bedroom-clear",
+      "text": "门后的人已经没有呼吸。你没有找到活人，只在床头柜发现一张县医院缴费单。",
+      "place": "apartment-unit",
+      "lookup": [
+        "events:hospital-clue"
+      ],
+      "choices": [
+        {
+          "text": "拿上物资，下楼离开",
+          "to": "stairs"
+        },
+        {
+          "text": "从窗边观察街道",
+          "to": "street-view"
+        }
+      ]
+    },
+    "bedroom-breach": {
+      "id": "bedroom-breach",
+      "text": "门板突然向外弹开，一只手从门缝里抓住你的衣袖。你挣脱时撞翻椅子，巨响在整栋楼里回荡。",
+      "place": "apartment-unit",
+      "choices": [
+        {
+          "text": "冲出房门，沿楼梯逃走",
+          "to": "stairs"
+        },
+        {
+          "text": "从厨房窗户离开",
+          "to": "street-view"
+        }
+      ]
+    },
+    "street-view": {
+      "id": "street-view",
+      "title": "窗外的街道",
+      "text": "街道上横着两辆车，路口便利店的卷帘门只拉下一半。更远处有辆救护车停在县医院方向，车顶灯还在闪。",
+      "place": "residential-street",
+      "lookup": [
+        "events:street-silence"
+      ],
+      "choices": [
+        {
+          "text": "从楼后绕到街上",
+          "to": "street"
+        },
+        {
+          "text": "冒险穿过正街靠近救护车",
+          "check": {
+            "difficulty": 70,
+            "to": "ambulance",
+            "failTo": "chase"
+          }
+        },
+        {
+          "text": "先去便利店找补给",
+          "to": "store"
+        }
+      ]
+    },
+    "stairs": {
+      "id": "stairs",
+      "title": "向下",
+      "text": "楼梯间堆着垃圾，扶手上有干涸血迹。二楼防火门虚掩着，门后似乎有人压低声音说话；楼下则传来拖行的脚步声。",
+      "place": "apartment-stairwell",
+      "choices": [
+        {
+          "text": "敲门，尝试和里面的人沟通",
+          "to": "neighbor"
+        },
+        {
+          "text": "从一楼后门离开",
+          "to": "street"
+        },
+        {
+          "text": "从高处观察门厅",
+          "check": {
+            "difficulty": 50,
+            "to": "stairs-seen",
+            "failTo": "stairs-found"
+          }
+        }
+      ]
+    },
+    "neighbor": {
+      "id": "neighbor",
+      "title": "门后的人",
+      "text": "门只开了一条缝。一个男人握着菜刀，身后有名受伤女人。他们不愿放陌生人进屋，但男人说医院侧门附近曾有人组织转移。",
+      "place": "apartment-stairwell",
+      "cast": [
+        "neighbor",
+        "injured-resident"
+      ],
+      "choices": [
+        {
+          "text": "询问医院路线",
+          "to": "street"
+        },
+        {
+          "text": "请求他们一起离开",
+          "check": {
+            "difficulty": 60,
+            "to": "neighbor-join",
+            "failTo": "neighbor-no"
+          }
+        },
+        {
+          "text": "独自离开",
+          "to": "street"
+        }
+      ]
+    },
+    "neighbor-join": {
+      "id": "neighbor-join",
+      "text": "男人最终点头，但女人走不快。他们愿意跟你走到街口。",
+      "place": "apartment-stairwell",
+      "cast": [
+        "neighbor",
+        "injured-resident"
+      ],
+      "choices": [
+        {
+          "text": "带他们从后巷前往医院",
+          "to": "street"
+        },
+        {
+          "text": "先去便利店找补给",
+          "to": "store"
+        }
+      ]
+    },
+    "neighbor-no": {
+      "id": "neighbor-no",
+      "text": "男人重新关上门。你只能自己想办法。",
+      "place": "apartment-stairwell",
+      "choices": [
+        {
+          "text": "离开居民楼",
+          "to": "street"
+        },
+        {
+          "text": "去便利店找补给",
+          "to": "store"
+        }
+      ]
+    },
+    "stairs-seen": {
+      "id": "stairs-seen",
+      "text": "你看见一只丧尸卡在一楼玻璃门后，正反复撞击。后门通向小巷，暂时没有动静。",
+      "place": "apartment-stairwell",
+      "choices": [
+        {
+          "text": "趁它被玻璃门吸引，从后门离开",
+          "to": "street"
+        },
+        {
+          "text": "返回二楼找门后的人",
+          "to": "neighbor"
+        }
+      ]
+    },
+    "stairs-found": {
+      "id": "stairs-found",
+      "text": "鞋底碰落一块碎砖。门厅里的丧尸抬起头，撞击玻璃门的频率骤然加快。",
+      "place": "apartment-stairwell",
+      "choices": [
+        {
+          "text": "冲向后门",
+          "to": "street"
+        },
+        {
+          "text": "退回二楼",
+          "to": "neighbor"
+        }
+      ]
+    },
+    "store": {
+      "id": "store",
+      "title": "半开的便利店",
+      "text": "便利店里一片狼藉，收银台后有具尸体。货架上还剩水、罐头和止痛药。仓库门被什么东西从里面顶住，门缝渗出暗色液体。",
+      "place": "convenience-store",
+      "choices": [
+        {
+          "text": "只拿货架补给，马上离开",
+          "to": "street"
+        },
+        {
+          "text": "推开仓库门查看",
+          "check": {
+            "difficulty": 70,
+            "to": "store-person",
+            "failTo": "store-attack"
+          }
+        },
+        {
+          "text": "从后门绕去医院方向",
+          "to": "street"
+        }
+      ]
+    },
+    "store-person": {
+      "id": "store-person",
+      "text": "仓库里躲着一名送货员。他腿部受伤，手里攥着车钥匙。他说医院急诊入口已经失守，但侧门附近曾有人组织转移。",
+      "place": "convenience-store",
+      "cast": [
+        "delivery-worker"
+      ],
+      "lookup": [
+        "events:hospital-clue"
+      ],
+      "choices": [
+        {
+          "text": "带送货员一起走",
+          "to": "street"
+        },
+        {
+          "text": "记下路线，拿走车钥匙",
+          "to": "street",
+          "setFlag": [
+            "has_car_key"
+          ]
+        }
+      ]
+    },
+    "store-attack": {
+      "id": "store-attack",
+      "text": "仓库门后猛地撞出一只丧尸。货架倒下，玻璃瓶接连碎裂。你只能从前门逃出去。",
+      "place": "convenience-store",
+      "choices": [
+        {
+          "text": "冲出便利店，往医院跑",
+          "to": "street"
+        },
+        {
+          "text": "绕进旁边小巷",
+          "to": "alley"
+        }
+      ]
+    },
+    "chase": {
+      "id": "chase",
+      "text": "你被街上的动静惊动了丧尸。脚步声从身后逼近，你只能改变路线。",
+      "place": "residential-street",
+      "choices": [
+        {
+          "text": "钻进后巷",
+          "to": "alley"
+        },
+        {
+          "text": "冲向医院侧门",
+          "to": "hospital-side"
+        }
+      ]
+    },
+    "street": {
+      "id": "street",
+      "title": "去县医院",
+      "text": "县医院方向升起一股烟。路边广播断断续续重复撤离通知。阿岑最后一条消息里的侧门，就在前方两条街外。",
+      "place": "residential-street",
+      "lookup": [
+        "events:evacuation-broadcast"
+      ],
+      "choices": [
+        {
+          "text": "沿背街靠近医院侧门",
+          "to": "hospital-side"
+        },
+        {
+          "text": "先去救护车旁找线索",
+          "to": "ambulance"
+        },
+        {
+          "text": "跟随广播前往集合点",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "alley": {
+      "id": "alley",
+      "title": "后巷",
+      "text": "后巷狭窄，尽头有一道通往医院停车场的铁门，门锁已经被剪断。铁门另一侧传来金属碰撞声。",
+      "place": "hospital-alley",
+      "choices": [
+        {
+          "text": "推门进入停车场",
+          "to": "hospital-side"
+        },
+        {
+          "text": "继续绕行前往集合点",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "ambulance": {
+      "id": "ambulance",
+      "title": "废弃救护车",
+      "text": "救护车侧门半开，车厢地板散着急救包和手写交接单。最后一行写着“转运人员暂留地下通道”。远处有东西正在撞击车身。",
+      "place": "hospital-ambulance-bay",
+      "lookup": [
+        "events:underground-transfer"
+      ],
+      "choices": [
+        {
+          "text": "取走急救包，进入医院侧门",
+          "to": "hospital-side"
+        },
+        {
+          "text": "尝试启动车辆",
+          "check": {
+            "difficulty": 75,
+            "to": "ambulance-drive",
+            "failTo": "ambulance-fail"
+          }
+        },
+        {
+          "text": "沿街道前往集合点",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "ambulance-drive": {
+      "id": "ambulance-drive",
+      "text": "发动机终于启动。车灯照亮停车场，也照出几道正在靠近的身影。引擎声会引来更多感染者。",
+      "place": "hospital-ambulance-bay",
+      "choices": [
+        {
+          "text": "开车冲向医院侧门",
+          "to": "hospital-side"
+        },
+        {
+          "text": "直接驶向临时集合点",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "ambulance-fail": {
+      "id": "ambulance-fail",
+      "text": "启动失败，警报却响了起来。停车场里的脚步声越来越近。你只能放弃车辆。",
+      "place": "hospital-ambulance-bay",
+      "choices": [
+        {
+          "text": "冲进医院侧门",
+          "to": "hospital-side"
+        },
+        {
+          "text": "沿围墙逃向集合点",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "hospital-side": {
+      "id": "hospital-side",
+      "title": "县医院侧门",
+      "text": "侧门没有上锁。大厅空着，挂号窗口后的叫号屏停在最后一号。空气里有消毒水味，也有一点铁锈味。走廊深处传来广播电流声。",
+      "place": "hospital-side-entrance",
+      "lookup": [
+        "events:hospital-triage"
+      ],
+      "choices": [
+        {
+          "text": "进入急诊分诊大厅",
+          "to": "triage"
+        },
+        {
+          "text": "检查侧门旁的值班室",
+          "to": "guard-room"
+        },
+        {
+          "text": "不深入医院，沿原路撤离",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "guard-room": {
+      "id": "guard-room",
+      "title": "值班室",
+      "text": "值班室桌上有钥匙、对讲机和手写楼层图。对讲机偶尔响起呼叫，提到药房、住院部和地下通道。",
+      "place": "hospital-guard-room",
+      "cast": [
+        "security-guard"
+      ],
+      "lookup": [
+        "events:underground-transfer",
+        "world:power"
+      ],
+      "choices": [
+        {
+          "text": "拿上楼层图和对讲机，前往分诊大厅",
+          "to": "triage"
+        },
+        {
+          "text": "查看住院部监控",
+          "check": {
+            "difficulty": 55,
+            "to": "monitor-ok",
+            "failTo": "monitor-fail"
+          }
+        },
+        {
+          "text": "从侧门撤离",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "monitor-ok": {
+      "id": "monitor-ok",
+      "text": "监控闪烁几下。住院部三楼有灯光移动，像有人用手电打信号；地下通道的防火门则正在缓慢晃动。",
+      "place": "hospital-guard-room",
+      "lookup": [
+        "events:ward-signal",
+        "events:underground-transfer"
+      ],
+      "choices": [
+        {
+          "text": "去分诊大厅寻找更多信息",
+          "to": "triage"
+        },
+        {
+          "text": "记下位置，之后前往住院部",
+          "to": "triage"
+        }
+      ]
+    },
+    "monitor-fail": {
+      "id": "monitor-fail",
+      "text": "监控屏突然全黑，对讲机发出刺耳啸叫。门外响起脚步声，你必须离开。",
+      "place": "hospital-guard-room",
+      "choices": [
+        {
+          "text": "退入分诊大厅",
+          "to": "triage"
+        },
+        {
+          "text": "从侧门撤出医院",
+          "to": "checkpoint"
+        }
+      ]
+    },
+    "triage": {
+      "id": "triage",
+      "title": "急诊分诊大厅",
+      "text": "你和同伴走散，从县医院的侧门摸了进来。大厅空着，挂号窗口后的叫号屏还卡在最后一号。空气里有消毒水味，也有一点铁锈味。分诊台上摊着值班表，旁边纸杯里还有半杯冷水。",
+      "place": "hospital-triage",
+      "cast": [
+        "nurse-zhou"
+      ],
+      "lookup": [
+        "events:hospital-triage"
+      ],
+      "choices": [
+        {
+          "text": "查看分诊台和病历登记",
+          "to": "register"
+        },
+        {
+          "text": "先去药房寻找急救用品",
+          "to": "pharmacy"
+        },
+        {
+          "text": "沿走廊前往住院部",
+          "to": "ward"
+        },
+        {
+          "text": "跟随广播寻找地下通道",
+          "to": "basement"
+        }
+      ]
+    },
+    "register": {
+      "id": "register",
+      "title": "最后一号",
+      "text": "登记本最后几页被水浸过。你辨认出阿岑的名字，后面写着“转运观察区，负一层”。另一张纸记录着护士周岚带病人去了住院部三楼。",
+      "place": "hospital-triage",
+      "cast": [
+        "nurse-zhou",
+        "cen"
+      ],
+      "lookup": [
+        "events:underground-transfer",
+        "events:ward-signal"
+      ],
+      "choices": [
+        {
+          "text": "先去药房准备物资",
+          "to": "pharmacy"
+        },
+        {
+          "text": "前往住院部三楼",
+          "to": "ward"
+        },
+        {
+          "text": "直接寻找负一层通道",
+          "to": "basement"
+        }
+      ]
+    },
+    "pharmacy": {
+      "id": "pharmacy",
+      "title": "药房",
+      "text": "药房卷帘门卡在半腰。柜台后散落着药盒，冷藏柜已经停止工作。门边贴着紧急领药记录，最后一笔写着“负一层观察区”。货架间传来轻微碰撞声。",
+      "place": "hospital-pharmacy",
+      "cast": [
+        "nurse-zhou"
+      ],
+      "lookup": [
+        "events:pharmacy-shortage",
+        "world:medical-supplies"
+      ],
+      "choices": [
+        {
+          "text": "搜集柜台和开放货架上的药品",
+          "to": "pharmacy-supplies"
+        },
+        {
+          "text": "检查货架间的声音来源",
+          "check": {
+            "difficulty": 65,
+            "to": "pharmacy-nurse",
+            "failTo": "pharmacy-breach"
+          }
+        },
+        {
+          "text": "离开药房，前往住院部",
+          "to": "ward"
+        }
+      ]
+    },
+    "pharmacy-supplies": {
+      "id": "pharmacy-supplies",
+      "text": "你找到纱布、碘伏、止痛药和少量医疗耗材。药品并不齐全，但足够处理简单外伤。走廊另一端传来急促脚步。",
+      "place": "hospital-pharmacy",
+      "choices": [
+        {
+          "text": "带着药品去住院部",
+          "to": "ward"
+        },
+        {
+          "text": "去负一层寻找阿岑",
+          "to": "basement"
+        },
+        {
+          "text": "返回分诊大厅",
+          "to": "triage"
+        }
+      ]
+    },
+    "pharmacy-nurse": {
+      "id": "pharmacy-nurse",
+      "text": "货架后躲着一名实习护士。她告诉你，周岚带病人去了三楼，负一层观察区则发生过一次封锁。",
+      "place": "hospital-pharmacy",
+      "cast": [
+        "intern-nurse",
+        "nurse-zhou"
+      ],
+      "lookup": [
+        "events:ward-signal",
+        "events:underground-transfer"
+      ],
+      "choices": [
+        {
+          "text": "带她前往住院部",
+          "to": "ward"
+        },
+        {
+          "text": "让她留在安全处，自己去负一层",
+          "to": "basement"
+        }
+      ]
+    },
+    "pharmacy-breach": {
+      "id": "pharmacy-breach",
+      "text": "货架后的人影猛地扑出。你撞倒一排药架，玻璃瓶碎裂声在走廊回荡，只能先逃出药房。",
+      "place": "hospital-pharmacy",
+      "choices": [
+        {
+          "text": "逃向住院部走廊",
+          "to": "ward"
+        },
+        {
+          "text": "退回分诊大厅",
+          "to": "triage"
+        }
+      ]
+    },
+    "ward": {
+      "id": "ward",
+      "title": "住院部三楼",
+      "text": "三楼比急诊安静得多。几间病房的门被病床抵住，墙上有拖拽留下的血痕。走廊尽头护士站亮着台灯，桌面压着一张“不要开门”的纸条。",
+      "place": "hospital-ward",
+      "cast": [
+        "nurse-zhou"
+      ],
+      "lookup": [
+        "events:ward-signal"
+      ],
+      "choices": [
+        {
+          "text": "敲护士站的门，寻找周岚",
+          "to": "nurse-station"
+        },
+        {
+          "text": "查看有灯光的病房",
+          "check": {
+            "difficulty": 55,
+            "to": "ward-people",
+            "failTo": "ward-breach"
+          }
+        },
+        {
+          "text": "从楼梯间下到负一层",
+          "to": "basement"
+        }
+      ]
+    },
+    "nurse-station": {
+      "id": "nurse-station",
+      "title": "护士站",
+      "text": "周岚从里面打开一道门缝。她的袖口沾着血，但伤口已经包扎。她确认阿岑曾被送往负一层观察区，手里还有地下通道门禁卡。",
+      "place": "hospital-ward",
+      "cast": [
+        "nurse-zhou"
+      ],
+      "lookup": [
+        "events:underground-transfer"
+      ],
+      "choices": [
+        {
+          "text": "请周岚带路去负一层",
+          "to": "basement"
+        },
+        {
+          "text": "先帮助她转移病房幸存者",
+          "to": "ward-people"
+        },
+        {
+          "text": "拿到门禁卡后独自前往负一层",
+          "to": "basement"
+        }
+      ]
+    },
+    "ward-people": {
+      "id": "ward-people",
+      "title": "病房里的幸存者",
+      "text": "病房里有两名病人和一名家属。家属用柜子堵住门，手里握着输液架。病人需要药物和安静环境，楼下却传来沉重撞门声。",
+      "place": "hospital-ward",
+      "cast": [
+        "nurse-zhou",
+        "ward-family"
+      ],
+      "lookup": [
+        "events:ward-breach"
+      ],
+      "choices": [
+        {
+          "text": "帮助他们转移到护士站",
+          "to": "nurse-station"
+        },
+        {
+          "text": "留下药品和水，自己去负一层",
+          "to": "basement"
+        },
+        {
+          "text": "尝试从消防梯撤离",
+          "check": {
+            "difficulty": 70,
+            "to": "fire-escape",
+            "failTo": "ward-breach"
+          }
+        }
+      ]
+    },
+    "ward-breach": {
+      "id": "ward-breach",
+      "text": "病房门被撞开，走廊响起玻璃破碎声。你退到楼梯间，身后有东西追出来，不能再停留。",
+      "place": "hospital-ward",
+      "choices": [
+        {
+          "text": "冲下楼，前往负一层",
+          "to": "basement"
+        },
+        {
+          "text": "退回分诊大厅",
+          "to": "triage"
+        },
+        {
+          "text": "从消防梯离开医院",
+          "to": "fire-escape"
+        }
+      ]
+    },
+    "fire-escape": {
+      "id": "fire-escape",
+      "title": "消防梯",
+      "text": "消防梯外侧锈迹斑斑，几级台阶已经变形。下方是医院后院，围墙边有一扇半开的铁门。",
+      "place": "hospital-fire-escape",
+      "choices": [
+        {
+          "text": "沿消防梯下到后院",
+          "to": "yard"
+        },
+        {
+          "text": "返回楼内，继续寻找阿岑",
+          "to": "basement"
+        }
+      ]
+    },
+    "yard": {
+      "id": "yard",
+      "title": "医院后院",
+      "text": "后院停着几辆落灰的车。铁门外的呼救声很快变成拍门声。围墙另一边是通往临时集合点的小路。",
+      "place": "hospital-yard",
+      "choices": [
+        {
+          "text": "翻过矮墙，前往集合点",
+          "to": "checkpoint"
+        },
+        {
+          "text": "绕回侧门，再寻找地下通道",
+          "to": "hospital-side"
+        }
+      ]
+    },
+    "basement": {
+      "id": "basement",
+      "title": "负一层通道",
+      "text": "楼梯通向负一层，空气变得潮湿，墙上的应急灯每隔几秒闪烁一次。防火门贴着封锁通知，门后传来断断续续的敲击声。门禁读卡器仍亮着。",
+      "place": "hospital-basement",
+      "cast": [
+        "cen"
+      ],
+      "lookup": [
+        "events:underground-transfer"
+      ],
+      "choices": [
+        {
+          "text": "使用门禁卡打开防火门",
+          "to": "observation"
+        },
+        {
+          "text": "从设备间寻找备用通道",
+          "check": {
+            "difficulty": 60,
+            "to": "service-tunnel",
+            "failTo": "basement-breach"
+          }
+        },
+        {
+          "text": "沿楼梯返回分诊大厅",
+          "to": "triage"
+        }
+      ]
+    },
+    "basement-breach": {
+      "id": "basement-breach",
+      "text": "你刚碰到门把手，门后便传来连续撞击。门锁开始松动，应急灯熄灭了几秒，黑暗里有东西擦过你的鞋面。",
+      "place": "hospital-basement",
+      "choices": [
+        {
+          "text": "冲进设备间寻找另一条路",
+          "to": "service-tunnel"
+        },
+        {
+          "text": "沿楼梯逃回分诊大厅",
+          "to": "triage"
+        }
+      ]
+    },
+    "service-tunnel": {
+      "id": "service-tunnel",
+      "title": "设备间",
+      "text": "设备间堆着备用电缆和清洁车。墙角检修门后是通往旧住院楼的狭窄通道。地上有新鲜鞋印，旁边掉着一张写有阿岑名字的腕带。",
+      "place": "hospital-service-room",
+      "cast": [
+        "cen"
+      ],
+      "lookup": [
+        "events:underground-transfer"
+      ],
+      "choices": [
+        {
+          "text": "沿检修通道寻找腕带主人",
+          "to": "observation"
+        },
+        {
+          "text": "顺通道前往医院后院",
+          "to": "yard"
+        },
+        {
+          "text": "返回分诊大厅",
+          "to": "triage"
+        }
+      ]
+    },
+    "observation": {
+      "id": "observation",
+      "title": "观察区",
+      "text": "负一层观察区被临时改成隔离区。几张病床横在走廊里，玻璃隔断上有从里面拍出的血手印。最里面一间观察室亮着灯，门牌下挂着阿岑的腕带。",
+      "place": "hospital-observation",
+      "cast": [
+        "cen"
+      ],
+      "lookup": [
+        "events:isolation-lockdown"
+      ],
+      "choices": [
+        {
+          "text": "靠近观察室，轻声呼唤阿岑",
+          "check": {
+            "difficulty": 55,
+            "to": "cen-found",
+            "failTo": "isolation-alert"
+          }
+        },
+        {
+          "text": "先检查隔离区控制台",
+          "to": "control"
+        },
+        {
+          "text": "寻找通往后院的出口",
+          "to": "yard"
+        }
+      ]
+    },
+    "control": {
+      "id": "control",
+      "title": "隔离区控制台",
+      "text": "控制台还留有电力。屏幕显示观察室门锁处于手动模式，通风系统已经停止。记录里有一条未完成转运指令，目的地是屋顶停机坪。",
+      "place": "hospital-observation",
+      "lookup": [
+        "events:isolation-lockdown",
+        "events:roof-evacuation"
+      ],
+      "choices": [
+        {
+          "text": "解除观察室门锁",
+          "to": "cen-found"
+        },
+        {
+          "text": "尝试恢复备用照明",
+          "check": {
+            "difficulty": 65,
+            "to": "power-back",
+            "failTo": "isolation-alert"
+          }
+        },
+        {
+          "text": "放弃控制台，前往屋顶",
+          "to": "roof"
+        }
+      ]
+    },
+    "power-back": {
+      "id": "power-back",
+      "text": "备用电源短暂恢复，隔离区的灯一盏接一盏亮起。你看清观察室里的身影，也看清走廊尽头有几只丧尸正在转头。",
+      "place": "hospital-observation",
+      "cast": [
+        "cen"
+      ],
+      "choices": [
+        {
+          "text": "打开观察室，寻找阿岑",
+          "to": "cen-found"
+        },
+        {
+          "text": "趁灯光吸引它们，绕向屋顶通道",
+          "to": "roof"
+        }
+      ]
+    },
+    "isolation-alert": {
+      "id": "isolation-alert",
+      "text": "控制台发出刺耳警报。隔离区门锁没有解除，走廊另一头却有几扇门开始晃动。",
+      "place": "hospital-observation",
+      "choices": [
+        {
+          "text": "强行打开观察室",
+          "check": {
+            "difficulty": 75,
+            "to": "cen-found",
+            "failTo": "isolation-escape"
+          }
+        },
+        {
+          "text": "沿设备通道撤离",
+          "to": "service-tunnel"
+        },
+        {
+          "text": "从楼梯前往屋顶",
+          "to": "roof"
+        },
+        {
+          "text": "拿起控制台旁的对讲机，反复呼叫救援",
+          "to": "ending-lost"
+        }
+      ]
+    },
+    "isolation-escape": {
+      "id": "isolation-escape",
+      "text": "门锁卡死了。撞击声越来越近，你只能放弃观察室。玻璃隔断后似乎有人影移动，却无法确认是不是阿岑。",
+      "place": "hospital-observation",
+      "choices": [
+        {
+          "text": "逃向设备间",
+          "to": "service-tunnel"
+        },
+        {
+          "text": "冲上屋顶",
+          "to": "roof"
+        }
+      ]
+    },
+    "cen-found": {
+      "id": "cen-found",
+      "title": "隔着一道门",
+      "text": "观察室里传来三下敲击。你听见阿岑叫了你的名字。门打开后，他靠着床沿坐着，手臂有一道包扎过的伤口。他说医院已失去统一管理，屋顶可能还有转运人员。",
+      "place": "hospital-observation",
+      "cast": [
+        "cen"
+      ],
+      "lookup": [
+        "events:roof-evacuation"
+      ],
+      "choices": [
+        {
+          "text": "带阿岑前往屋顶寻找撤离机会",
+          "to": "roof"
+        },
+        {
+          "text": "带阿岑经设备通道去后院",
+          "to": "yard"
+        },
+        {
+          "text": "先回药房寻找更多药品",
+          "to": "pharmacy"
+        }
+      ]
+    },
+    "roof": {
+      "id": "roof",
+      "title": "屋顶停机坪",
+      "text": "屋顶风很大，停机坪上没有直升机，只有一盏旋转警示灯。广播通知所有幸存者向医院东侧集合点撤离。屋顶另一端有通往旧楼的连廊。",
+      "place": "hospital-roof",
+      "cast": [
+        "cen",
+        "nurse-zhou"
+      ],
+      "lookup": [
+        "events:roof-evacuation",
+        "events:evacuation-broadcast"
+      ],
+      "choices": [
+        {
+          "text": "沿连廊前往东侧集合点",
+          "to": "checkpoint"
+        },
+        {
+          "text": "尝试启动备用信号灯",
+          "check": {
+            "difficulty": 60,
+            "to": "roof-signal",
+            "failTo": "roof-overrun"
+          }
+        },
+        {
+          "text": "从消防梯返回后院",
+          "to": "yard"
+        }
+      ]
+    },
+    "roof-signal": {
+      "id": "roof-signal",
+      "text": "信号灯重新亮起。远处传来两声短促喇叭回应，像是有人看见了这里。楼梯间却传来撞门声，屋顶不能久留。",
+      "place": "hospital-roof",
+      "choices": [
+        {
+          "text": "沿连廊赶往集合点",
+          "to": "checkpoint"
+        },
+        {
+          "text": "从消防梯撤到后院",
+          "to": "yard"
+        }
+      ]
+    },
+    "roof-overrun": {
+      "id": "roof-overrun",
+      "text": "备用信号灯没有启动，屋顶门却被从里面撞开。你只能避开门口，沿连廊向东侧跑去。",
+      "place": "hospital-roof",
+      "choices": [
+        {
+          "text": "冲向集合点",
+          "to": "checkpoint"
+        },
+        {
+          "text": "折返消防梯，撤往后院",
+          "to": "yard"
+        }
+      ]
+    },
+    "checkpoint": {
+      "id": "checkpoint",
+      "title": "临时集合点",
+      "text": "东侧空地停着一辆装甲救援车，几名武装人员正在清点幸存者。广播要求所有人排队接受检查。有人说过了检查线就能离开县城，也有人坚持要等失散的家人。",
+      "place": "evacuation-checkpoint",
+      "cast": [
+        "rescue-leader",
+        "nurse-zhou",
+        "cen"
+      ],
+      "lookup": [
+        "events:evacuation-broadcast",
+        "world:evacuation"
+      ],
+      "choices": [
+        {
+          "text": "带着阿岑和找到的幸存者接受检查",
+          "require": {
+            "flag": "has_car_key"
+          },
+          "to": "ending-rescue"
+        },
+        {
+          "text": "请求救援队回医院接应其他人",
+          "require": {
+            "flag": "has_car_key"
+          },
+          "check": {
+            "difficulty": 70,
+            "to": "rescue-return",
+            "failTo": "ending-escape"
+          }
+        },
+        {
+          "text": "不等待救援，趁混乱独自离开",
+          "require": {
+            "flag": "has_car_key"
+          },
+          "to": "ending-escape"
+        },
+        {
+          "text": "没有车，只能带着人步行穿过尸群，追不上撤离车队",
+          "require": {
+            "notFlag": "has_car_key"
+          },
+          "to": "ending-onfoot"
+        }
+      ]
+    },
+    "rescue-return": {
+      "id": "rescue-return",
+      "text": "救援队长看了你带来的记录和药品，最终同意派小队回医院。你们必须在天黑前完成接应，不能保证每个人都能出来。",
+      "place": "evacuation-checkpoint",
+      "cast": [
+        "rescue-leader",
+        "nurse-zhou",
+        "cen"
+      ],
+      "choices": [
+        {
+          "text": "跟随救援队返回医院",
+          "to": "ending-rescue"
+        },
+        {
+          "text": "交出路线线索，自己先撤离",
+          "to": "ending-escape"
+        }
+      ]
+    },
+    "ending-escape": {
+      "id": "ending-escape",
+      "title": "结局·离开县城",
+      "text": "你没有等到所有人的消息。救援车驶离时，县医院的应急灯仍在远处闪烁。你不知道留在楼里的人最终会怎样，只能把手里的线索收好，跟着车队驶向城外。至少现在，你还活着。",
+      "place": "evacuation-checkpoint",
+      "ending": "离开县城",
+      "choices": []
+    },
+    "ending-rescue": {
+      "id": "ending-rescue",
+      "title": "结局·最后一班转运",
+      "text": "救援队重新进入医院。有人被从病房里抬出来，有人从地下观察区走出。天色发白时，最后一辆车终于装满。你和阿岑坐在车厢靠门的位置，身后是逐渐远去的县医院。",
+      "place": "evacuation-checkpoint",
+      "cast": [
+        "cen",
+        "rescue-leader"
+      ],
+      "ending": "最后一班转运",
+      "choices": []
+    },
+    "ending-lost": {
+      "id": "ending-lost",
+      "title": "结局·没有回应",
+      "text": "医院的广播停了。你在黑暗中听见走廊尽头传来熟悉的敲击声，却再也分不清那是求救，还是有什么东西在模仿活人的声音。应急灯重新亮起时，通道里只剩散落的腕带和一扇没有关严的门。",
+      "place": "hospital-observation",
+      "ending": "没有回应",
+      "choices": []
+    },
+    "ending-onfoot": {
+      "id": "ending-onfoot",
+      "title": "结局·没能出城",
+      "text": "你们沿着围墙外的土路往东走。天亮前，脚步声从两侧的楼群里围了过来。阿岑攥着你的袖子，你只剩下一个答案：车。可车钥匙还在便利店的仓库里，落在那个受伤的送货员手中。",
+      "tags": [
+        "结局"
+      ],
+      "ending": true,
+      "choices": []
+    }
+  }
+}

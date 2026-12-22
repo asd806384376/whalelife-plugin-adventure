@@ -1,0 +1,451 @@
+{
+  "id": "horror-school",
+  "title": "恐怖·校园怪谈",
+  "summary": "放学后的教学楼，多了一间教室。",
+  "intro": "你回母校取资料，却在放学后的教学楼里发现一间不存在的3-7班教室。旧同学记忆、点名册和监控记录互相矛盾。你需要找出十年前失踪学生的名字，并决定是否回应那场迟到多年的点名。",
+  "draft": false,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "title": "多出来的教室",
+      "text": "你回到母校取落下的资料。放学铃已经响过，教学楼里空无一人。经过三楼时，你发现原本到头的走廊又延长了一截，尽头多出一间教室，门牌写着“3-7”。你记得学校只有六个班。门内传来粉笔划过黑板的声音。",
+      "place": "school-corridor",
+      "lookup": [
+        "world:after-school-rules"
+      ],
+      "choices": [
+        {
+          "text": "从门上的玻璃向里看",
+          "to": "door_window"
+        },
+        {
+          "text": "去门卫室查教学楼钥匙记录",
+          "to": "guard_room"
+        },
+        {
+          "text": "查看楼层平面图",
+          "to": "floor_plan"
+        }
+      ]
+    },
+    "door_window": {
+      "title": "玻璃后的教室",
+      "text": "教室里坐着十几名学生，所有人都面朝黑板。讲台上没有老师，黑板却写着今天的日期和你的名字。最后一排空着一个座位，桌面上刻着你的学号。",
+      "place": "classroom-37",
+      "choices": [
+        {
+          "text": "敲门，询问里面的学生",
+          "to": "classroom_door"
+        },
+        {
+          "text": "拍下黑板内容",
+          "to": "phone_photo"
+        },
+        {
+          "text": "离开走廊去找门卫",
+          "to": "guard_room"
+        }
+      ]
+    },
+    "guard_room": {
+      "title": "门卫室",
+      "text": "门卫室的值班表显示，今天教学楼在下午五点已经清场。钥匙柜里却多了一把旧钥匙，标签写着“3-7”。门卫说这把钥匙每年都会出现一次，但学校从来没有承认过这间教室。",
+      "place": "guard-room",
+      "cast": [
+        "guard"
+      ],
+      "choices": [
+        {
+          "text": "查看旧值班日志",
+          "to": "old_log"
+        },
+        {
+          "text": "拿钥匙返回三楼",
+          "to": "classroom_door"
+        },
+        {
+          "text": "询问学校是否发生过学生失踪",
+          "to": "teacher_office"
+        }
+      ]
+    },
+    "floor_plan": {
+      "title": "楼层平面图",
+      "text": "平面图上三楼只有六间教室。你用手机拍下图纸后，屏幕里的图纸却多出第七间，位置正好对应走廊尽头。图纸背面有一行铅笔字：不要在点名时答到。",
+      "place": "notice-board",
+      "choices": [
+        {
+          "text": "去公告栏寻找旧班级名单",
+          "to": "old_log"
+        },
+        {
+          "text": "带着图纸去教师办公室",
+          "to": "teacher_office"
+        },
+        {
+          "text": "返回走廊，等待教室里的声音",
+          "to": "classroom_door"
+        }
+      ]
+    },
+    "classroom_door": {
+      "title": "门内点名",
+      "text": "门后传来点名声。念到一个名字，里面就响起一声“到”。念到你的名字时，教室里没有回答，门把手却缓慢转动。你想起小时候老师说过，放学后听到点名不要答到。",
+      "place": "classroom-37",
+      "choices": [
+        {
+          "text": "屏住呼吸，听清点名顺序",
+          "check": {
+            "difficulty": 55,
+            "to": "attendance_book",
+            "failTo": "phone_photo"
+          }
+        },
+        {
+          "text": "后退到楼梯口",
+          "to": "stairwell"
+        },
+        {
+          "text": "用钥匙打开教室门",
+          "to": "blackboard"
+        }
+      ]
+    },
+    "phone_photo": {
+      "title": "照片里的同学",
+      "text": "手机照片里，每张课桌都坐着一个模糊的人影。放大最后一排时，你看见一个与你穿着相同校服的人，正低头写字。照片时间显示为十年前的毕业日。",
+      "place": "school-corridor",
+      "lookup": [
+        "events:photo-future"
+      ],
+      "choices": [
+        {
+          "text": "把照片发给以前的同学",
+          "to": "alumni_chat"
+        },
+        {
+          "text": "去档案室查毕业班名单",
+          "to": "archive_room"
+        },
+        {
+          "text": "删除照片并离开教学楼",
+          "to": "ending_escape"
+        },
+        {
+          "text": "把照片直接发给那个同学",
+          "to": "classmate_call"
+        }
+      ]
+    },
+    "old_log": {
+      "title": "旧值班日志",
+      "text": "日志记录了十年前一次晚自习临时调班。当天有一间教室没有登记，第二天点名册上少了一个学生。此后每年同一天，门卫都会收到一把没有编号的教室钥匙。",
+      "place": "guard-room",
+      "choices": [
+        {
+          "text": "查找当天的教师值班名单",
+          "to": "teacher_office"
+        },
+        {
+          "text": "寻找失踪学生的姓名",
+          "to": "attendance_book"
+        },
+        {
+          "text": "带日志去档案室核对",
+          "to": "archive_room"
+        }
+      ]
+    },
+    "teacher_office": {
+      "title": "教师办公室",
+      "text": "办公室已经锁门，门缝里露出一叠未批改的作业。最上面一份作文题目是“如果放学后多出一间教室”，落款是十年前的日期，署名却是你的名字。",
+      "place": "teacher-office",
+      "choices": [
+        {
+          "text": "寻找当年班主任的联系方式",
+          "to": "alumni_chat"
+        },
+        {
+          "text": "翻找旧班级花名册",
+          "to": "attendance_book"
+        },
+        {
+          "text": "从窗户进入办公室寻找档案",
+          "check": {
+            "difficulty": 60,
+            "to": "archive_room",
+            "failTo": "stairwell"
+          }
+        },
+        {
+          "text": "捡起门缝里那叠没发下去的作业",
+          "to": "teacher_record"
+        }
+      ]
+    },
+    "stairwell": {
+      "title": "楼梯间",
+      "text": "你沿楼梯向下走，却再次回到三楼。楼梯墙上的安全出口指示牌不断变换方向。手机收到一条陌生短信：不要让他们知道你已经毕业。",
+      "place": "stairwell",
+      "choices": [
+        {
+          "text": "返回走廊，寻找另一条出口",
+          "to": "classroom_door"
+        },
+        {
+          "text": "打开短信发送号码详情",
+          "to": "alumni_chat"
+        },
+        {
+          "text": "根据楼梯间窗外景物判断真实楼层",
+          "check": {
+            "difficulty": 65,
+            "to": "archive_room",
+            "failTo": "ending_loop"
+          }
+        }
+      ]
+    },
+    "alumni_chat": {
+      "title": "旧同学群",
+      "text": "群里有人回复说，十年前确实有同学在一次晚自习后失踪，但学校把他的名字从所有名单里删掉了。另一个人发来一张毕业合照，照片里你站在最后一排，身边还有一个本应不存在的人。",
+      "place": "phone-room",
+      "choices": [
+        {
+          "text": "向同学索要失踪学生姓名",
+          "to": "attendance_book"
+        },
+        {
+          "text": "询问当年班主任的下落",
+          "to": "teacher_office"
+        },
+        {
+          "text": "把照片和日志交给门卫",
+          "to": "guard_room"
+        },
+        {
+          "text": "私聊那个当年坐你后排的同学",
+          "to": "classmate_call"
+        }
+      ]
+    },
+    "archive_room": {
+      "title": "档案室",
+      "text": "档案室里保存着旧学籍卡和班级点名册。十年前的3-7班名单被整页撕走，但纸张压痕仍能辨认出一个名字。学籍卡上写着“转出”，日期却在毕业典礼之后。",
+      "place": "archive-room",
+      "lookup": [
+        "world:missing-student"
+      ],
+      "choices": [
+        {
+          "text": "按压痕复原失踪学生姓名",
+          "to": "attendance_book"
+        },
+        {
+          "text": "查找3-7班教室的旧照片",
+          "to": "blackboard"
+        },
+        {
+          "text": "带着档案去教室核对",
+          "to": "classroom_door"
+        },
+        {
+          "text": "翻找被退回的教师材料",
+          "to": "teacher_record"
+        }
+      ]
+    },
+    "attendance_book": {
+      "title": "点名册",
+      "text": "你找到一本被夹在旧课本里的点名册。3-7班最后一页有两个名字被涂黑，其中一个是你。旁边的批注写着：补点名时，缺席的人不能回答；如果有人替他回答，名单就会继续往下写。",
+      "place": "archive-room",
+      "choices": [
+        {
+          "text": "用旧学籍卡核对两个名字",
+          "check": {
+            "difficulty": 65,
+            "to": "blackboard",
+            "failTo": "ending_loop"
+          }
+        },
+        {
+          "text": "把点名册带去门卫室",
+          "to": "guard_room"
+        },
+        {
+          "text": "撕下写着自己名字的那一页",
+          "to": "ending_release"
+        }
+      ]
+    },
+    "blackboard": {
+      "title": "黑板后的夹层",
+      "text": "教室黑板可以向侧面推开，后面藏着一排旧课桌和一台录音机。录音里是十年前的晚自习点名声。老师念到失踪学生名字时，录音里出现了第二个声音，替他回答“到”。",
+      "place": "classroom-37",
+      "choices": [
+        {
+          "text": "停止录音，找到录音机里的磁带标签",
+          "to": "attendance_book"
+        },
+        {
+          "text": "播放录音最后一段并辨认第二个声音",
+          "check": {
+            "difficulty": 70,
+            "to": "ending_release",
+            "failTo": "ending_loop"
+          }
+        },
+        {
+          "text": "从教室后门离开",
+          "to": "stairwell"
+        }
+      ],
+      "cast": [
+        "missing-student"
+      ]
+    },
+    "ending_release": {
+      "title": "结局·最后一次点名",
+      "text": "你没有替任何人回答。你把失踪学生的名字写回点名册，又将自己的学籍卡放在讲台上。录音机里的点名声停在最后一个名字，走廊尽头的门牌变回普通墙面。第二天学校照常上课，档案里多了一名被补回的毕业生。",
+      "place": "school-gate",
+      "ending": "最后一次点名",
+      "choices": []
+    },
+    "ending_escape": {
+      "title": "结局·提前放学",
+      "text": "你趁走廊灯光恢复时从侧门离开。门卫没有阻拦，只提醒你以后不要在放学后独自回来。校门外的手机时间正常了，照片里的教室却仍然存在。你把照片保存下来，再也没有打开过。",
+      "place": "school-gate",
+      "ending": "提前放学",
+      "choices": []
+    },
+    "ending_loop": {
+      "title": "结局·留堂",
+      "text": "楼梯间的灯全部熄灭。再次亮起时，你坐在3-7班最后一排，桌上摊着一张空白试卷。讲台上有人开始点名，念到你的名字时，全班整齐地回答：“到。”窗外的天色始终停在放学前。",
+      "place": "classroom-37",
+      "ending": "留堂",
+      "choices": []
+    },
+    "teacher_record": {
+      "title": "没寄出去的批注",
+      "text": "办公室最里侧的抽屉卡着半截。你把它拉开，里面是一叠没有发下去的作业本，每一页边角都有同一种笔迹写的批注。批注不在讲评作文，在写规矩：被涂黑的名字不是缺席，是被顶替；念到被顶替的名字，谁答“到”，名单就把谁往后再记一行。最后一页写到一半断了，笔迹拖出一道长线，底下压着一封没寄出的辞职信，收件地址被划掉，改成学校。",
+      "place": "teacher-office",
+      "cast": [
+        "homeroom-teacher"
+      ],
+      "lookup": [
+        "world:attendance-rule",
+        "world:missing-student"
+      ],
+      "choices": [
+        {
+          "text": "把批注里那几条规矩抄下来",
+          "to": "attendance_book"
+        },
+        {
+          "text": "翻到批注断掉的那本作业的封底",
+          "to": "teacher_last_page"
+        },
+        {
+          "text": "合上抽屉，回走廊",
+          "to": "classroom_door"
+        }
+      ]
+    },
+    "teacher_last_page": {
+      "title": "批注的最后一页",
+      "text": "封底内侧粘着最后一页，只写了半句：“黑板后面还能把它压住，只要有人肯站着念完。”纸角沾着干掉的粉笔灰，像写完就被人叫走了。你把纸揭下来时，抽屉深处有一颗十年没响过的门铃轻轻震了一下。",
+      "place": "teacher-office",
+      "cast": [
+        "homeroom-teacher"
+      ],
+      "choices": [
+        {
+          "text": "去教室，看看黑板后面有什么",
+          "to": "blackboard"
+        },
+        {
+          "text": "带着这半句话回点名册对照",
+          "to": "attendance_book"
+        },
+        {
+          "text": "绕去门卫室问问她后来的下落",
+          "to": "guard_room"
+        }
+      ]
+    },
+    "classmate_call": {
+      "title": "打了三次的电话",
+      "text": "群里那个当年坐你后排的同学单独发来消息，说他记起来一点：那天晚自习最后一排坐的是谁，他有印象，可名字一到嘴边就断。他打来电话，背景里有很远的铃声，每隔几句就问一次“现在几点了”。",
+      "place": "phone-room",
+      "cast": [
+        "old-classmate"
+      ],
+      "lookup": [
+        "events:photo-future"
+      ],
+      "choices": [
+        {
+          "text": "不催他，让他自己把记得的部分说完",
+          "check": {
+            "difficulty": 50,
+            "attr": "perception",
+            "to": "classmate_ok",
+            "failTo": "classmate_gap"
+          }
+        },
+        {
+          "text": "直接逼他报出那个名字",
+          "to": "classmate_gap"
+        },
+        {
+          "text": "挂掉电话，自己去档案室找",
+          "to": "archive_room"
+        }
+      ]
+    },
+    "classmate_ok": {
+      "title": "他记起来的那一格",
+      "text": "他慢慢说完：那天有人替失踪的学生答了到，不是老师，也不是同班的人，是名单上更早被涂掉的那一个。他说那个声音很轻，轻得像怕被听见。挂电话前他补了一句，别让名字再被涂掉一次——说这句时，背景里的铃声停了。",
+      "place": "phone-room",
+      "cast": [
+        "old-classmate"
+      ],
+      "choices": [
+        {
+          "text": "带着这条去听录音最后一段",
+          "to": "blackboard"
+        },
+        {
+          "text": "回点名册核对被涂黑的两处",
+          "to": "attendance_book"
+        },
+        {
+          "text": "把他的话转给门卫",
+          "to": "guard_room"
+        }
+      ]
+    },
+    "classmate_gap": {
+      "title": "断在名字上",
+      "text": "他说到最后一个字，电话那头突然换成一段点名声，然后断了。回拨是空号。他确实记得，但记忆里正正好好漏了最要紧的那一格——名字没了，只剩下他反复问的那句“现在几点了”。",
+      "place": "phone-room",
+      "cast": [
+        "old-classmate"
+      ],
+      "choices": [
+        {
+          "text": "用他漏下的时间去比对录音",
+          "to": "blackboard"
+        },
+        {
+          "text": "回群里问还有谁记得",
+          "to": "alumni_chat"
+        },
+        {
+          "text": "自己去档案室翻点名册",
+          "to": "archive_room"
+        }
+      ]
+    }
+  }
+}

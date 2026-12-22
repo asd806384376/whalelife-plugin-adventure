@@ -1,0 +1,396 @@
+{
+  "id": "doomsday-mutant",
+  "title": "末日·变异怪兽",
+  "summary": "林场里的东西开始学人说话。",
+  "intro": "林场封锁后的第四天，巡护员发来一通求救电话。你需要确认失踪人员的下落，弄清林中异常生物的行为，并决定是否冒险进入旧实验区。声音可能是线索，也可能是陷阱。",
+  "draft": false,
+  "start": "start",
+  "nodes": {
+    "start": {
+      "title": "林场来电",
+      "text": "凌晨四点十七分，你接到林场巡护员老周的电话。听筒里先是风声，接着传来三声敲击。老周压低声音说：“别开林场北门。外面那个东西，刚才用我的声音叫我。”通话随即中断。你所在的临时救援站距离林场只有二十分钟车程。",
+      "place": "rescue-station",
+      "lookup": [
+        "world:forest-quarantine",
+        "events:mimic-call"
+      ],
+      "choices": [
+        {
+          "text": "带上手电、急救包和无线电，赶往林场",
+          "to": "road"
+        },
+        {
+          "text": "先联系林场值班室，确认还有谁在里面",
+          "to": "radio"
+        },
+        {
+          "text": "查看林场周边的巡护记录和地形图",
+          "to": "records"
+        }
+      ],
+      "cast": [
+        "zhou",
+        "patrol-wounded"
+      ]
+    },
+    "road": {
+      "title": "封锁路口",
+      "text": "通往林场的公路被临时路障截断。路边停着一辆巡护车，车门敞开，车载电台仍在工作。远处林子里传来短促的哨声，节奏与你刚才听见的电话敲击完全相同。",
+      "place": "forest-road",
+      "choices": [
+        {
+          "text": "检查巡护车和遗留物资",
+          "to": "truck"
+        },
+        {
+          "text": "绕过路障，从旧采伐道进入",
+          "to": "logging_track"
+        },
+        {
+          "text": "打开车载电台呼叫老周",
+          "to": "radio"
+        }
+      ]
+    },
+    "radio": {
+      "title": "值班室回声",
+      "text": "值班室接线员回答了你的呼叫，但每句话末尾都有一段细微的延迟回声。她说林场里只剩两名巡护员，却在你追问姓名时，报出了三个人的名字。",
+      "place": "watch-room",
+      "choices": [
+        {
+          "text": "要求她逐一报出巡护员的身份暗号",
+          "to": "codes"
+        },
+        {
+          "text": "让她待在值班室，不要开门",
+          "to": "records"
+        },
+        {
+          "text": "追问第三个人在哪里",
+          "to": "watch_window"
+        }
+      ],
+      "cast": [
+        "operator",
+        "patrol-wounded"
+      ]
+    },
+    "records": {
+      "title": "巡护记录",
+      "text": "桌上的巡护日志被水浸过。最近三天的记录反复出现“树线移动”“夜间呼叫”“同伴在不该出现的地方”等字样。最后一页写着：声音会记住回应它的人。",
+      "place": "watch-room",
+      "lookup": [
+        "world:mimicry"
+      ],
+      "choices": [
+        {
+          "text": "带走记录，前往观测塔",
+          "to": "tower"
+        },
+        {
+          "text": "检查林场地图，找出异常集中区域",
+          "to": "map"
+        },
+        {
+          "text": "直接前往北门",
+          "to": "north_gate"
+        }
+      ]
+    },
+    "truck": {
+      "title": "巡护车",
+      "text": "车里有一件沾着泥土的外套、半盒弹药和一台损坏的录音机。录音机自动播放一段巡护员的求救声，背景里却夹着你刚刚在电话里说过的话。",
+      "place": "forest-road",
+      "choices": [
+        {
+          "text": "拆开录音机，尝试恢复原始录音",
+          "check": {
+            "difficulty": 55,
+            "to": "tape",
+            "failTo": "injury"
+          }
+        },
+        {
+          "text": "拿走急救包和电池，离开车辆",
+          "to": "logging_track"
+        }
+      ]
+    },
+    "logging_track": {
+      "title": "旧采伐道",
+      "text": "旧采伐道两侧的树木像是被什么东西从内部撑裂。泥地上有一串脚印，前半段像人的靴印，后半段却逐渐变成宽大的分趾痕。脚印在一棵树前突然消失。",
+      "place": "logging-track",
+      "choices": [
+        {
+          "text": "沿脚印消失的方向寻找",
+          "to": "shed"
+        },
+        {
+          "text": "爬上坡地观察林场全貌",
+          "to": "tower"
+        },
+        {
+          "text": "返回公路，寻找另一条入口",
+          "to": "north_gate"
+        }
+      ]
+    },
+    "codes": {
+      "title": "巡护暗号",
+      "text": "接线员说出暗号时，先答对了前半句，后半句却用了老周的声音。她似乎意识到不对，突然改口说自己从未学过这套暗号。",
+      "place": "watch-room",
+      "choices": [
+        {
+          "text": "让她从后门撤到蓄水池旁",
+          "to": "water_tank"
+        },
+        {
+          "text": "切断通话，前往值班室",
+          "to": "watch_window"
+        }
+      ]
+    },
+    "watch_window": {
+      "title": "窗外的人影",
+      "text": "值班室窗外站着一个穿巡护制服的人。雨衣帽檐遮住了脸，他抬手敲了三下玻璃。室内的接线员没有回头，只盯着你问：“你刚才是不是答应它了？”",
+      "place": "watch-room",
+      "choices": [
+        {
+          "text": "拉上窗帘，带接线员撤离",
+          "to": "water_tank"
+        },
+        {
+          "text": "从侧窗观察人影的细节",
+          "check": {
+            "difficulty": 60,
+            "to": "shed",
+            "failTo": "injury"
+          }
+        }
+      ]
+    },
+    "map": {
+      "title": "林区地图",
+      "text": "地图上有一片被红笔反复圈出的旧实验林区。那里曾进行野生动物声学监测，项目在一次山火后停止。通往实验林区的道路已经封闭，但观测塔仍有供电。",
+      "place": "map-room",
+      "choices": [
+        {
+          "text": "前往观测塔寻找监控记录",
+          "to": "tower"
+        },
+        {
+          "text": "走近实验林区外围",
+          "to": "research_fence"
+        },
+        {
+          "text": "先去蓄水池寻找其他幸存者",
+          "to": "water_tank"
+        }
+      ]
+    },
+    "north_gate": {
+      "title": "北门",
+      "text": "北门外的雾气贴着地面流动。门禁摄像头里没有人，现场扬声器却传出老周的声音：“我在门外，快放我进去。”同一时间，无线电里也传来老周的声音：“千万别开门。”",
+      "place": "north-gate",
+      "choices": [
+        {
+          "text": "检查摄像头的实时画面",
+          "to": "tower"
+        },
+        {
+          "text": "不碰门锁，转去寻找侧门",
+          "to": "research_fence"
+        },
+        {
+          "text": "隔着门询问只有老周知道的问题",
+          "check": {
+            "difficulty": 70,
+            "to": "shed",
+            "failTo": "injury"
+          }
+        }
+      ],
+      "cast": [
+        "zhou"
+      ]
+    },
+    "tape": {
+      "title": "录音残片",
+      "text": "恢复出的录音显示，林场曾捕获一种能模仿鸟鸣和人声的未知生物。它并非简单复述，而是会把听到的声音拆分、重组，逐渐拼出熟人的语气。录音最后出现一段低沉的喘息。",
+      "place": "truck",
+      "lookup": [
+        "events:recording"
+      ],
+      "choices": [
+        {
+          "text": "带着录音去观测塔比对声纹",
+          "to": "tower"
+        },
+        {
+          "text": "将录音通过无线电发送给值班室",
+          "to": "water_tank"
+        }
+      ]
+    },
+    "injury": {
+      "title": "林中追逐",
+      "text": "你判断失误，林间的回应声突然从四面八方响起。树影间有东西快速掠过，枝条抽打在你的肩背上。你跌进排水沟，设备摔坏了一部分。远处传来真正的人声，似乎有人在呼救。",
+      "place": "drainage-ditch",
+      "choices": [
+        {
+          "text": "忍痛爬向蓄水池",
+          "to": "water_tank"
+        },
+        {
+          "text": "躲进排水涵洞等待动静",
+          "to": "ending_alone"
+        }
+      ]
+    },
+    "tower": {
+      "title": "观测塔",
+      "text": "观测塔的监控还存着昨夜录像。画面里，一只体型接近黑熊的生物站在林缘，胸腔随着呼吸起伏，喉部却像鸟类一样鼓动。它没有追逐巡护员，只在远处反复模仿他们的呼叫。",
+      "place": "observation-tower",
+      "lookup": [
+        "world:mutant-specimen",
+        "events:tower-footage"
+      ],
+      "choices": [
+        {
+          "text": "下载影像，前往实验林区外围",
+          "to": "research_fence"
+        },
+        {
+          "text": "用扩音器播放反向声波干扰它",
+          "to": "sound_room"
+        },
+        {
+          "text": "通过塔顶无线电呼叫救援队",
+          "to": "water_tank"
+        }
+      ]
+    },
+    "shed": {
+      "title": "旧工具棚",
+      "text": "工具棚里有一道新鲜抓痕，墙上挂着老周的巡护证。柜子后面传来轻微呼吸声。你叫出他的名字，里面的人立刻回答：“别信外面的我。”",
+      "place": "tool-shed",
+      "cast": [
+        "zhou"
+      ],
+      "choices": [
+        {
+          "text": "先要求对方说出巡护暗号",
+          "to": "water_tank"
+        },
+        {
+          "text": "移开柜子，确认里面的人是否受伤",
+          "check": {
+            "difficulty": 50,
+            "to": "water_tank",
+            "failTo": "injury"
+          }
+        }
+      ]
+    },
+    "water_tank": {
+      "title": "蓄水池会合",
+      "text": "蓄水池旁聚集着接线员和一名受伤巡护员。老周不在其中。接线员带来一份旧实验区的维护图：林场深处有一间隔音观察室，或许能找到变异生物的来源记录。",
+      "place": "water-tank",
+      "cast": [
+        "operator",
+        "patrol-wounded"
+      ],
+      "choices": [
+        {
+          "text": "带幸存者沿维护通道撤离",
+          "to": "ending_rescue"
+        },
+        {
+          "text": "留下两人看守，独自前往观察室",
+          "to": "research_fence"
+        },
+        {
+          "text": "请求救援队在蓄水池建立临时接应点",
+          "to": "ending_hold"
+        }
+      ]
+    },
+    "research_fence": {
+      "title": "实验林区围栏",
+      "text": "围栏被从内部撞弯，警示牌上的字迹已经褪色。里面没有明显血迹，只有成片倒伏的灌木。树冠间传来几种不同的人声，它们轮流喊出你的名字，却没有一个声音来自地面。",
+      "place": "research-fence",
+      "choices": [
+        {
+          "text": "沿围栏缺口快速穿过",
+          "check": {
+            "difficulty": 65,
+            "to": "sound_room",
+            "failTo": "injury"
+          }
+        },
+        {
+          "text": "寻找维护通道入口",
+          "to": "sound_room"
+        },
+        {
+          "text": "退回蓄水池",
+          "to": "water_tank"
+        }
+      ]
+    },
+    "sound_room": {
+      "title": "隔音观察室",
+      "text": "观察室的墙体布满吸音材料。桌上记录显示，异常个体曾被声学诱捕装置吸引。装置仍有备用电源，但启动后会把整个实验林区的声音集中到这里。门外的模仿声越来越近。",
+      "place": "sound-room",
+      "lookup": [
+        "events:lure-device"
+      ],
+      "choices": [
+        {
+          "text": "修复诱捕装置并设定单向声源",
+          "check": {
+            "difficulty": 60,
+            "to": "ending_trap",
+            "failTo": "ending_alone"
+          }
+        },
+        {
+          "text": "销毁记录和设备，立即撤离",
+          "to": "ending_rescue"
+        },
+        {
+          "text": "打开外部广播，引开林中的东西",
+          "to": "ending_hold"
+        }
+      ]
+    },
+    "ending_rescue": {
+      "title": "结局·林外撤离",
+      "text": "你带着幸存者离开林场。救援车驶过封锁路口时，后方的林线仍在轻轻晃动。无线电里传来老周的声音，平静地说：“这次是真的。”没有人回答。你们把录音和监控交给了外面的调查组，林场被重新封锁。",
+      "place": "rescue-station",
+      "ending": "林外撤离",
+      "choices": []
+    },
+    "ending_hold": {
+      "title": "结局·封锁线",
+      "text": "救援队在蓄水池外围架起临时封锁线。你们没有找到所有失踪者，但成功阻止更多人进入林区。天亮后，广播里出现一段新的巡护员呼叫，声音与值班室接线员一模一样。封锁线没有撤除。",
+      "place": "forest-road",
+      "ending": "封锁线",
+      "choices": []
+    },
+    "ending_trap": {
+      "title": "结局·最后的回声",
+      "text": "诱捕装置启动后，林区所有声音同时涌向观察室。隔音门在震动中缓缓闭合，屏幕上的声纹变成一条近乎平直的线。你听见门外有人敲了三下，随后是老周疲惫的声音：“这回别开门。”装置过载，观察室陷入黑暗。",
+      "place": "sound-room",
+      "ending": "最后的回声",
+      "choices": []
+    },
+    "ending_alone": {
+      "title": "结局·无人应答",
+      "text": "你在涵洞或林间躲到天亮。救援队最终找到了你的装备，却没有找到你。几天后，林场外的巡护电台重新响起，里面传来一段清晰的求救声。那声音与你一模一样。",
+      "place": "drainage-ditch",
+      "ending": "无人应答",
+      "choices": []
+    }
+  }
+}

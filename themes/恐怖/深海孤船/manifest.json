@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "storyId": "horror-deep-sea",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "world-1",
+          "name": "船上的实况",
+          "oneLine": "无线电里只有自己的回声。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "xu-yao",
+          "name": "许遥",
+          "oneLine": "声学研究员，发现回声有提前出现的规律。"
+        },
+        {
+          "id": "han-zhou",
+          "name": "韩舟",
+          "oneLine": "轮机长，拒绝进入下层压载舱。"
+        },
+        {
+          "id": "tang-doctor",
+          "name": "唐医生",
+          "oneLine": "随船医生，曾给船员统一使用镇静药。"
+        },
+        {
+          "id": "radio-you",
+          "name": "无线电里的你",
+          "oneLine": "不断模仿你并提前说出你的选择。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "main-deck",
+          "name": "主甲板",
+          "oneLine": "应急灯闪烁，海面黑得像玻璃。"
+        },
+        {
+          "id": "wheelhouse",
+          "name": "驾驶室",
+          "oneLine": "航向数据不断跳回同一坐标。"
+        },
+        {
+          "id": "radio-room",
+          "name": "无线电室",
+          "oneLine": "接收机传来带呼吸声的重复语句。"
+        },
+        {
+          "id": "acoustics-bay",
+          "name": "声学实验舱",
+          "oneLine": "水听器记录规律敲击。"
+        },
+        {
+          "id": "infirmary",
+          "name": "医务室",
+          "oneLine": "病历与药品数量对不上。"
+        },
+        {
+          "id": "ballast",
+          "name": "下层压载舱",
+          "oneLine": "舱门内侧布满抓痕。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "event-1",
+          "name": "时钟慢七分钟",
+          "oneLine": "船上时钟全部慢了七分钟。"
+        },
+        {
+          "id": "event-2",
+          "name": "提前播报",
+          "oneLine": "无线电提前播放尚未发生的对话。"
+        },
+        {
+          "id": "event-3",
+          "name": "水听器敲击",
+          "oneLine": "水听器收到与船体敲击节奏一致的信号。"
+        },
+        {
+          "id": "event-4",
+          "name": "深潜记录",
+          "oneLine": "深潜器存在未授权下潜记录。"
+        }
+      ]
+    }
+  }
+}

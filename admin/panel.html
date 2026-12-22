@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文字冒险 · 题材面板</title>
+<style>
+  :root { --bg:#f6f7f9; --panel:#fff; --line:#e3e6ea; --ink:#1f2937; --muted:#6b7280; --accent:#2563eb; --ok:#0f766e; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; align-items:center; gap:12px; padding:12px 18px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; }
+  header .spacer { flex:1; }
+  header .tag { font-size:12px; color:var(--muted); }
+  button { font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:6px; padding:5px 11px; cursor:pointer; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.primary:hover { filter:brightness(.94); color:#fff; }
+  main { display:flex; height:calc(100vh - 53px); }
+  aside { width:290px; flex:0 0 290px; overflow:auto; background:var(--panel); border-right:1px solid var(--line); padding:12px; }
+  aside h2 { font-size:12px; color:var(--muted); letter-spacing:.5px; margin:14px 4px 6px; }
+  aside h2:first-child { margin-top:2px; }
+  .entry { display:block; width:100%; text-align:left; border:1px solid transparent; background:transparent; border-radius:7px; padding:7px 9px; margin:2px 0; }
+  .entry:hover { background:#f3f6fc; }
+  .entry.active { background:#eaf1ff; border-color:#bcd0f7; }
+  .entry .row { display:flex; align-items:center; gap:7px; }
+  .entry .name { flex:1; font-weight:600; }
+  .badge { font-size:11px; border-radius:10px; padding:1px 7px; border:1px solid var(--line); color:var(--muted); }
+  .badge.完整 { color:var(--ok); border-color:#a7d7cf; background:#eefaf7; }
+  .badge.空壳 { color:var(--warn); border-color:#f0d2a8; background:#fff8ec; }
+  .badge.停用 { color:#6b7280; background:#f3f4f6; }
+  .entry .intro { font-size:12px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .entry .prog { font-size:11px; color:#9a6700; }
+  .file-strip { display:flex; flex-wrap:wrap; gap:3px; margin-top:4px; }
+  .file-strip .fc { font:10px ui-monospace,Consolas,monospace; border-radius:8px; padding:0 5px; border:1px solid #d8f0e6; color:var(--ok); background:#f0fbf6; }
+  .file-strip .fc.miss { color:var(--warn); border-color:#f0d2a8; background:#fff8ec; }
+  .group { margin:2px 0 10px 4px; padding-left:8px; border-left:2px solid #edf1f6; }
+  .group-title { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--muted); margin:7px 0 3px; padding:0 2px; }
+  .group-title .count { margin-left:auto; font-size:11px; font-weight:400; color:#9ca3af; }
+  section { flex:1; min-width:0; display:flex; flex-direction:column; padding:14px 18px; overflow:auto; }
+  .meta { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:10px; }
+  .meta label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:3px; }
+  .meta input { width:190px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .meta input.path { width:280px; color:var(--muted); background:#f8f9fb; }
+  .bundle-bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:-2px 0 10px; padding:7px 9px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; font-size:12px; }
+  .bundle-bar .lab { color:var(--muted); }
+  .bundle-bar button { padding:2px 8px; font-size:12px; border-radius:5px; }
+  .bundle-bar button.on { border-color:var(--accent); color:var(--accent); background:#eef4ff; }
+  .bundle-bar .warn { color:var(--warn); }
+  .bundle-bar .ok { color:var(--ok); }
+  .lore-body { white-space:pre-wrap; font:12px/1.6 ui-monospace,Consolas,monospace; background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; max-height:calc(100vh - 300px); }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:10px; }
+  .tab { border:0; border-bottom:2px solid transparent; border-radius:0; padding:7px 12px; color:var(--muted); }
+  .tab.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+  .editor-wrap { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; height:calc(100vh - 290px); min-height:260px; }
+  .script-cols { display:flex; gap:10px; }
+  .script-cols .editor-wrap { flex:1; min-width:0; }
+  .lore-panel { width:340px; flex:0 0 340px; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:8px; background:#fff; overflow:hidden; height:calc(100vh - 290px); min-height:260px; }
+  .lore-panel-head { padding:7px 10px; font-size:12px; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line); background:#fafbfc; display:flex; align-items:center; gap:8px; }
+  .lore-panel-head .hint2 { margin-left:auto; font-weight:400; color:#9ca3af; }
+  .lore-scroll { flex:1; overflow:auto; padding:6px; }
+  .lore-kind { margin-bottom:9px; }
+  .lore-kind-title { font-size:12px; font-weight:600; padding:4px 6px; color:var(--ink); display:flex; gap:6px; align-items:center; }
+  .lore-kind-title .fname { font:11px ui-monospace,Consolas,monospace; color:#9ca3af; font-weight:400; }
+  .lore-kind-title .miss { color:var(--warn); font-size:11px; font-weight:600; }
+  .lore-item { display:block; width:100%; text-align:left; border:0; border-left:3px solid #e5e7eb; background:#fafbfc; border-radius:0 5px 5px 0; padding:5px 8px; margin:2px 0; cursor:pointer; color:var(--ink); }
+  .lore-item:hover { background:#f3f6fc; border-left-color:var(--accent); }
+  .lore-item.on { background:#eaf1ff; border-left-color:var(--accent); }
+  .lore-item .iid { font:11px ui-monospace,Consolas,monospace; color:#2563eb; }
+  .lore-item .iname { font-weight:600; margin-left:6px; }
+  .lore-item .ione { font-size:11px; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lore-none { font-size:12px; color:var(--muted); padding:3px 8px; }
+  .lore-detail { border-top:1px solid var(--line); background:#fff; max-height:48%; overflow:auto; padding:8px 10px; }
+  .lore-detail h4 { margin:0 0 6px; font-size:13px; }
+  .lore-detail .close { float:right; padding:1px 7px; font-size:11px; }
+  .lore-detail .who { font:11px ui-monospace,Consolas,monospace; color:#2563eb; margin-bottom:6px; }
+  .lore-detail .body { white-space:pre-wrap; font:12px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); }
+  .lore-detail .tags { margin-top:8px; }
+  /* 「设定与资料」tab：读文件的四段列表，占满主区；正文就地展开、只读。 */
+  .lore-full { border:1px solid var(--line); border-radius:8px; background:#fff; overflow:auto; height:calc(100vh - 300px); min-height:260px; padding:10px 12px; }
+  .lore-full .lore-kind { margin-bottom:14px; }
+  .lore-full .lore-kind-title { font-size:13px; padding:6px 8px; background:#f8fafc; border-radius:5px; border-left:3px solid var(--accent); }
+  .lore-full .lore-kind-title .cnt { margin-left:auto; font-weight:400; color:var(--muted); font-size:11px; }
+  .lore-full .lore-item { background:#fff; border:1px solid var(--line); border-left:3px solid #e5e7eb; border-radius:5px; padding:7px 10px; margin:3px 0; }
+  .lore-full .lore-item:hover { border-left-color:var(--accent); background:#f9fbff; }
+  .lore-full .lore-item.on { border-left-color:var(--accent); background:#eaf1ff; }
+  .lore-full .lore-item .ione { white-space:normal; }
+  .lore-inline { border:1px solid #dbe6f7; background:#f7faff; border-radius:5px; padding:9px 11px; margin:2px 0 6px; }
+  .lore-inline .who { font:11px ui-monospace,Consolas,monospace; color:#2563eb; margin-bottom:5px; }
+  .lore-inline .body { white-space:pre-wrap; font:12px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); }
+  .lore-inline .tags { margin-top:7px; }
+  .lore-none-band { font-size:12px; color:var(--muted); padding:4px 8px; }
+  /* notes 挪到底下另起一栏，不占主区。 */
+  .notes-fold { margin-top:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  .notes-fold summary { cursor:pointer; padding:8px 12px; font-size:12px; color:var(--muted); font-weight:600; user-select:none; }
+  .notes-fold .notes-in { padding:0 12px 12px; }
+  .notes-fold textarea#notes { width:100%; height:120px; border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:12px/1.5 ui-monospace,Consolas,monospace; resize:vertical; }
+  #gutter { margin:0; padding:10px 8px; background:#f8f9fb; color:#9ca3af; text-align:right; font:12px/1.55 ui-monospace,Consolas,monospace; border-right:1px solid var(--line); overflow:hidden; user-select:none; min-width:46px; }
+  #code, #notes { flex:1; width:100%; border:0; outline:0; resize:none; padding:10px 12px; font:13px/1.55 ui-monospace,Consolas,monospace; tab-size:2; }
+  #notes { border:1px solid var(--line); border-radius:8px; height:calc(100vh - 290px); min-height:260px; }
+  #reference { white-space:pre-wrap; font:12px/1.6 ui-monospace,Consolas,monospace; background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; overflow:auto; height:calc(100vh - 290px); min-height:260px; }
+  .bar { display:flex; gap:8px; align-items:center; margin-top:10px; }
+  .bar .hint { color:var(--muted); font-size:12px; margin-left:6px; }
+  #problems { margin-top:12px; }
+  .problem { display:flex; gap:10px; padding:6px 10px; border-left:3px solid #dc2626; background:#fff5f5; margin:4px 0; border-radius:0 5px 5px 0; cursor:pointer; }
+  .problem .loc { font:12px ui-monospace,Consolas,monospace; color:#b91c1c; white-space:nowrap; }
+  .ok { color:var(--ok); padding:8px 0; }
+  .modal-mask { position:fixed; inset:0; background:rgba(15,23,42,.35); display:none; align-items:center; justify-content:center; }
+  .modal-mask.show { display:flex; }
+  .modal { background:#fff; border-radius:10px; padding:20px; width:360px; box-shadow:0 12px 40px rgba(0,0,0,.18); }
+  .modal h3 { margin:0 0 12px; font-size:15px; }
+  .modal label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
+  .modal input { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .modal .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+  .msg { margin-top:10px; white-space:pre-wrap; font-size:12px; color:var(--muted); }
+  .settings-wrap { display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; }
+  .players-bar { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
+  .players-bar input { width:280px; padding:6px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .table-wrap { border:1px solid var(--line); border-radius:8px; overflow:auto; background:#fff; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; background:#fafbfc; position:sticky; top:0; z-index:1; }
+  tbody tr:hover { background:#f9fbff; }
+  td.qq { font:12px ui-monospace,Consolas,monospace; }
+  td .who { font-weight:600; }
+  td .sub { font-size:11px; color:var(--muted); margin-top:2px; }
+  td .sid { font:11px ui-monospace,Consolas,monospace; color:#2563eb; }
+  td .acts { display:flex; gap:6px; flex-wrap:wrap; }
+  td .acts button { padding:3px 9px; font-size:12px; }
+  td .acts button:disabled { color:#c3c8d0; border-color:#eceef1; cursor:not-allowed; }
+  .flag { display:inline-block; font-size:11px; border-radius:10px; padding:0 6px; margin:2px 4px 0 0; border:1px solid var(--line); color:var(--muted); }
+  .flag.busy { color:#b45309; border-color:#f0d2a8; background:#fff8ec; }
+  .flag.shelved { color:#6b7280; background:#f3f4f6; }
+  .flag.ended { color:#0f766e; border-color:#a7d7cf; background:#eefaf7; }
+  .flag.changed { color:#b91c1c; border-color:#f5c6c6; background:#fff5f5; }
+  .empty { padding:22px; text-align:center; color:var(--muted); font-size:13px; }
+  .settings { flex:1; min-width:300px; }
+  .settings h3 { font-size:13px; margin:4px 0 10px; }
+  .settings h3:not(:first-child) { margin-top:20px; }
+  .settings label { display:block; font-size:12px; color:var(--muted); margin:0 0 12px; }
+  .settings label > input, .settings label > textarea { display:block; width:100%; margin-top:5px; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; color:var(--ink); background:#fff; resize:vertical; }
+  .fields { display:flex; gap:12px; flex-wrap:wrap; }
+  .fields label { flex:1; min-width:130px; }
+  textarea.raw { width:100%; height:380px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:13px/1.55 ui-monospace,Consolas,monospace; }
+  .note { font-size:12px; color:var(--muted); line-height:1.6; margin-top:14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>文字冒险 · 题材面板</h1>
+  <span class="tag">仅本机 127.0.0.1 · 改完即生效，不用重启宿主</span>
+  <span class="spacer"></span>
+  <button id="btnRefresh">刷新列表</button>
+  <button id="btnNew">新建空壳</button>
+  <button id="btnCopy">复制成空壳</button>
+</header>
+<main>
+  <aside id="tree"></aside>
+  <section>
+    <div class="meta" id="metaBar">
+      <label>大分类<input id="mCategory" list="cats"></label>
+      <datalist id="cats"></datalist>
+      <label>小分类名<input id="mName"></label>
+      <label>剧本 id<input id="mScriptId" class="path" readonly style="width:190px"></label>
+      <label>标题<input id="mTitle" style="width:220px"></label>
+      <label>索引简介<input id="mIntro" style="width:260px"></label>
+      <label>文件<input id="mPath" class="path" readonly></label>
+    </div>
+    <div id="bundleBar" class="bundle-bar" hidden></div>
+    <div id="loreView" hidden>
+      <div class="bar"><strong id="loreTitle"></strong><span class="hint">设定资料只读预览；要改就改文件，story 里只写 id 引用。</span><button id="loreClose">收起</button></div>
+      <pre id="loreBody" class="lore-body"></pre>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="script">剧本 JSON</button>
+      <button class="tab" data-tab="notes">设定与资料</button>
+      <button class="tab" data-tab="players">玩家进度</button>
+      <button class="tab" data-tab="settings">设置</button>
+      <button class="tab" data-tab="ref">格式速查</button>
+    </div>
+    <div id="tab-script">
+      <div class="script-cols">
+        <div class="editor-wrap"><pre id="gutter">1</pre><textarea id="code" spellcheck="false"></textarea></div>
+        <aside class="lore-panel" id="lorePanel">
+          <div class="lore-panel-head">设定与资料 · 只读<span class="hint2" id="lorePanelHeadCount">点条目看正文；要改直接改 JSON</span></div>
+          <div class="lore-scroll" id="loreList"><div class="lore-none">选一个故事后显示设定条目。</div></div>
+          <div class="lore-detail" id="loreDetail" hidden></div>
+        </aside>
+      </div>
+      <div class="bar">
+        <button class="primary" id="btnSave">校验并保存</button>
+        <button id="btnValidate">只校验</button>
+        <button id="btnToggle">停用</button>
+        <span class="hint" id="dirty"></span>
+      </div>
+      <div id="problems"></div>
+      <div class="msg" id="msg"></div>
+    </div>
+    <div id="tab-notes" hidden>
+      <div class="bar" style="margin-top:0"><strong>设定与资料</strong><span class="hint">按 world / characters / locations / events 四个文件读；点一条就地展开正文，只读。要改照旧改 JSON。</span></div>
+      <div class="lore-full" id="loreFullList"><div class="lore-none">选一个故事后显示设定条目。</div></div>
+      <details class="notes-fold">
+        <summary>设定备注（notes.md）· 可选，点开编辑</summary>
+        <div class="notes-in">
+          <textarea id="notes" placeholder="这个题材的设定、线索、人名、世界观笔记……存成同目录的 .notes.md，不影响引擎。"></textarea>
+          <div class="bar"><button class="primary" id="btnNotes">保存设定</button><span class="hint">设定文件与剧本一起备份，不进 data/archive/backups。</span></div>
+          <div class="msg" id="notesMsg"></div>
+        </div>
+      </details>
+    </div>
+    <div id="tab-players" hidden>
+      <div class="players-bar">
+        <input id="pSearch" placeholder="搜 QQ 号 / 昵称 / 剧本 id 或标题（只读查询用）">
+        <button id="pRefresh">刷新</button>
+        <span class="hint" id="pSummary"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="pTable">
+          <thead><tr>
+            <th>QQ / 昵称</th><th>剧本</th><th>当前节点</th><th>世界时间 / 阶段</th><th>体力 · 负重 · 伤口</th>
+            <th>最后动过手</th><th>状态</th><th>这一局</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="msg" id="pMsg"></div>
+      <p class="note">改前会把这个号的 data 目录整个备份到 theme-history/。刚还在玩（默认 10 分钟内动过手）的那局不让改，等一会儿再来。<br>
+        「放弃」把这一局清空但留着档位和抽签历史；「删除」连目录一起清掉。<br>
+        两个动作都会往 archive/summaries.jsonl 追加一句摘要，不会静默抹掉。</p>
+    </div>
+    <div id="tab-settings" hidden>
+      <div class="settings-wrap">
+        <div class="settings">
+          <h3>玩家与权限</h3>
+          <label>白名单（每行一个 QQ；留空表示谁都能玩）<textarea id="sWhitelist" rows="4" spellcheck="false"></textarea></label>
+          <label>管理员（每行一个 QQ；可跑备份）<textarea id="sAdmins" rows="3" spellcheck="false"></textarea></label>
+          <h3>存档与骰子</h3>
+          <div class="fields">
+            <label>每人档位数（3-5）<input id="sMaxSlots" type="number" min="3" max="5" step="1"></label>
+            <label>重掷代价·体力（0-100）<input id="sRerollStamina" type="number" min="0" max="100" step="1"></label>
+            <label>搁置天数（几天不动标搁置）<input id="sShelve" type="number" min="1" step="1"></label>
+            <label>清理天数（几天不动清进归档）<input id="sPurge" type="number" min="1" step="1"></label>
+          </div>
+          <div class="bar"><button class="primary" id="btnConfigSave">保存设置</button><button id="btnConfigValidate">只校验</button><span class="hint" id="cfgDirty"></span></div>
+          <div id="cfgProblems"></div>
+          <div class="msg" id="cfgMsg"></div>
+          <p class="note">改完即时生效，不用重启宿主。数据/归档/备份目录是固定路径，不在这里改；改动前会自动备份旧配置。</p>
+        </div>
+        <div class="settings">
+          <h3>配置原文（config.json）</h3>
+          <p class="note">改这里也行，保存时同样校验和备份。</p>
+          <textarea id="sRaw" class="raw" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+    <div id="tab-ref" hidden><pre id="reference">加载中……</pre></div>
+  </section>
+</main>
+<div class="modal-mask" id="mask">
+  <div class="modal">
+    <h3 id="modalTitle">新建空壳剧本</h3>
+    <label>大分类</label><input id="nCategory" list="cats" value="末日">
+    <label>小分类名</label><input id="nName" placeholder="例如：丧尸">
+    <label>剧本 id（小写字母、数字、连字符）</label><input id="nId" placeholder="例如：doomsday-zombie-2">
+    <label>标题</label><input id="nTitle" placeholder="例如：末日·丧尸·医院">
+    <label>索引简介</label><input id="nIntro" placeholder="一句话简介">
+    <div class="actions"><button id="nCancel">取消</button><button class="primary" id="nOk">创建</button></div>
+    <div class="msg" id="nMsg"></div>
+  </div>
+</div>
+<script>
+const TOKEN = "__PANEL_TOKEN__";
+// 嵌进宿主后台时页面在 /plugins/adventure/settings，API 在 /plugins/adventure/api/*；
+// 独立面板服务时页面在 /，API 在 /api/*。由入口注入 API_BASE，或按当前路径推断。
+const API_BASE = "__API_BASE__" || (location.pathname.startsWith("/plugins/adventure/") ? "/plugins/adventure" : "");
+const apiUrl = (p) => API_BASE + p;
+const $ = (id) => document.getElementById(id);
+let state = null, current = null, copyMode = false, refLoaded = false, cfgLoaded = false, playerData = null;
+
+async function api(path, body) {
+  const init = body === undefined
+    ? { headers: { "x-panel-token": TOKEN } }
+    : { method: "POST", headers: { "Content-Type": "application/json", "x-panel-token": TOKEN }, body: JSON.stringify(body) };
+  const r = await fetch(apiUrl(path), init);
+  const text = await r.text();
+  try { return JSON.parse(text); } catch { return { ok: false, message: text }; }
+}
+function note(s) { $("msg").textContent = s || ""; }
+function gutter() {
+  const n = $("code").value.split("\n").length;
+  $("gutter").textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
+}
+function setTab(name) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  ["script", "notes", "players", "settings", "ref"].forEach(k => $("tab-" + k).hidden = k !== name);
+  $("metaBar").hidden = name === "players";
+  if (name === "players") loadPlayers();
+  if (name === "ref" && !refLoaded) {
+    fetch(apiUrl("/api/reference"), { headers: { "x-panel-token": TOKEN } })
+      .then(r => r.text()).then(t => { $("reference").textContent = t; refLoaded = true; });
+  }
+  if (name === "settings" && !cfgLoaded) loadConfig();
+}
+function linesToText(v) { return v.split("\n").map(x => x.trim()).filter(Boolean).join("\n"); }
+function buildConfigText() {
+  const cfg = JSON.parse($("sRaw").value || "{}");
+  cfg.whitelist = linesToText($("sWhitelist").value).split("\n").filter(Boolean);
+  cfg.admins = linesToText($("sAdmins").value).split("\n").filter(Boolean);
+  cfg.maxSlots = Number($("sMaxSlots").value);
+  cfg.rerollCost = Object.assign({}, cfg.rerollCost, { stamina: Number($("sRerollStamina").value) });
+  cfg.idleShelveDays = Number($("sShelve").value);
+  cfg.idlePurgeDays = Number($("sPurge").value);
+  return JSON.stringify(cfg, null, 2) + "\n";
+}
+async function loadConfig() {
+  const d = await api("/api/config");
+  const c = d.config || {};
+  if (d.text) $("sRaw").value = d.text;
+  $("sWhitelist").value = (c.whitelist || []).join("\n");
+  $("sAdmins").value = (c.admins || []).join("\n");
+  $("sMaxSlots").value = c.maxSlots ?? 5;
+  $("sRerollStamina").value = c.rerollCost?.stamina ?? 12;
+  $("sShelve").value = c.idleShelveDays ?? 2;
+  $("sPurge").value = c.idlePurgeDays ?? 7;
+  $("cfgProblems").innerHTML = ""; $("cfgMsg").textContent = ""; $("cfgDirty").textContent = "";
+  cfgLoaded = true;
+}
+async function configValidate() {
+  const r = await api("/api/validate", { kind: "config", text: buildConfigText() });
+  return showConfigProblems(r);
+}
+function showConfigProblems(r) {
+  const box = $("cfgProblems"); box.innerHTML = "";
+  if (r && r.ok) { box.innerHTML = '<div class="ok">✓ 设置校验通过。</div>'; return true; }
+  const list = (r && r.problems) || [];
+  if (!list.length) box.innerHTML = '<div class="problem"><span class="loc">' + ((r && r.message) || "错误") + '</span></div>';
+  for (const p of list) {
+    const div = document.createElement("div"); div.className = "problem";
+    const loc = document.createElement("span"); loc.className = "loc";
+    loc.textContent = "第 " + p.line + " 行";
+    const m = document.createElement("span"); m.textContent = "[" + p.field + "] " + p.message;
+    div.append(loc, m); box.appendChild(div);
+  }
+  return false;
+}
+function renderTree() {
+  const tree = $("tree"); tree.innerHTML = "";
+  const cats = {};
+  for (const g of state.groups) (cats[g.category] ||= []).push(g);
+  for (const cat of state.categories) {
+    const h = document.createElement("h2"); h.textContent = cat; tree.appendChild(h);
+    for (const g of cats[cat] || []) {
+      const group = document.createElement("div"); group.className = "group";
+      const head = document.createElement("div"); head.className = "group-title";
+      const nm = document.createElement("span"); nm.textContent = g.name;
+      const count = document.createElement("span"); count.className = "count"; count.textContent = `${g.scripts.length} 份`;
+      head.append(nm, count); group.appendChild(head);
+      for (const e of g.scripts) {
+        const b = document.createElement("button");
+        b.className = "entry" + (current && current.path === e.path ? " active" : "");
+        const row = document.createElement("div"); row.className = "row";
+        const title = document.createElement("span"); title.className = "name"; title.textContent = e.title || e.id;
+        const bd = document.createElement("span"); bd.className = "badge " + e.status; bd.textContent = e.status;
+        row.append(title, bd); b.appendChild(row);
+        const intro = document.createElement("div"); intro.className = "intro"; intro.textContent = e.intro || e.path;
+        b.appendChild(intro);
+        if (e.progress && (e.progress.states || e.progress.slots)) {
+          const p = document.createElement("div"); p.className = "prog";
+          p.textContent = "有玩家进度：" + e.progress.states + " 局 / " + e.progress.slots + " 档";
+          b.appendChild(p);
+        }
+        // 文件清单摆在树下，缺文件/缺清单当场标出，不用等校验。
+        if (e.lore && e.lore.length) {
+          const strip = document.createElement("div"); strip.className = "file-strip";
+          for (const f of e.lore) {
+            const c = document.createElement("span");
+            const miss = !f.exists;
+            c.className = "fc" + (miss ? " miss" : "");
+            c.textContent = f.file.replace(/\.json$/, "") + (miss ? "×" : "·" + (f.entries || 0));
+            c.title = miss ? (f.path + " 不存在") : (f.path + " · " + (f.entries || 0) + " 条");
+            strip.appendChild(c);
+          }
+          b.appendChild(strip);
+        }
+        b.onclick = () => openTheme(e);
+        group.appendChild(b);
+      }
+      tree.appendChild(group);
+    }
+  }
+  $("cats").innerHTML = state.categories.map(c => '<option value="' + c.replace(/"/g, "") + '"></option>').join("");
+}
+async function refresh() {
+  state = await api("/api/state");
+  renderTree();
+}
+async function openTheme(entry) {
+  const d = await api("/api/theme?path=" + encodeURIComponent(entry.path));
+  const script = d.script || entry;
+  const group = d.group || {};
+  current = { ...entry, ...script, ...d, path: entry.path };
+  $("mCategory").value = group.category || entry.category || "";
+  $("mName").value = group.name || entry.name || "";
+  $("mScriptId").value = script.id || "";
+  $("mTitle").value = script.title || "";
+  $("mIntro").value = script.intro || "";
+  $("mPath").value = script.path || entry.path;
+  $("code").value = d.text || ""; $("notes").value = d.notes || "";
+  $("btnToggle").textContent = d.status && d.status === "停用" ? "启用" : "停用";
+  renderBundle(d.lore, d.manifestDrift, d.world);
+  $("problems").innerHTML = ""; note(""); gutter(); renderTree();
+  loadLorePanel();
+  setTab("script");
+}
+/* 只读设定：一次取数，渲染两处——黑框旁小栏 + 「设定与资料」tab 四段列表。
+ * 按四类列每条的 id / 名字 / 一句简介，点条目展开正文（只读，不给编辑框）。
+ * 空壳、缺文件、坏 JSON 都由服务端兜底成空组；缺文件那段显示「还没有」，不整栏空着。 */
+let loreCache = null;
+async function loadLorePanel() {
+  const small = $("loreList"), full = $("loreFullList");
+  const emptyMsg = '<div class="lore-none">选一个故事后显示设定条目。</div>';
+  if (!current || !current.path) { small.innerHTML = emptyMsg; full.innerHTML = emptyMsg; return; }
+  const d = await api("/api/lore/entries?path=" + encodeURIComponent(current.path));
+  const kinds = (d && d.kinds) || [];
+  loreCache = kinds;
+  let total = 0;
+  for (const k of kinds) total += (k.entries || []).length;
+  $("lorePanelHeadCount") && ($("lorePanelHeadCount").textContent = total + " 条");
+  renderLoreSmall(kinds);
+  renderLoreFull(kinds);
+}
+/* 一条设定的正文节点（只读）。小栏与 tab 共用。 */
+function buildLoreDetail(k, e) {
+  const wrap = document.createElement("div");
+  const who = document.createElement("div"); who.className = "who";
+  who.textContent = k.kind + ":" + e.id + " · " + (k.file || (k.kind + ".json"));
+  wrap.appendChild(who);
+  const body = document.createElement("div"); body.className = "body";
+  body.textContent = e.detail || "（这一条还没写正文，去对应 JSON 文件里补 detail。）";
+  wrap.appendChild(body);
+  if ((e.tags || []).length) {
+    const tags = document.createElement("div"); tags.className = "tags";
+    const lab = document.createElement("span"); lab.className = "lab"; lab.textContent = "标签：";
+    tags.appendChild(lab);
+    for (const t of e.tags) { const f = document.createElement("span"); f.className = "flag"; f.textContent = t; tags.appendChild(f); }
+    wrap.appendChild(tags);
+  }
+  return wrap;
+}
+function loreItemButton(k, e, onClick) {
+  const b = document.createElement("button"); b.className = "lore-item";
+  const top = document.createElement("div");
+  const id = document.createElement("span"); id.className = "iid"; id.textContent = e.id;
+  const nm = document.createElement("span"); nm.className = "iname"; nm.textContent = e.name || "";
+  top.append(id, nm);
+  const one = document.createElement("div"); one.className = "ione"; one.textContent = e.oneLine || "（没写一句简介）";
+  b.append(top, one);
+  b.onclick = onClick;
+  return b;
+}
+/* 黑框旁小栏：点条目在下方固定详情区显示正文。 */
+function renderLoreSmall(kinds) {
+  const box = $("loreList"); box.innerHTML = ""; $("loreDetail").hidden = true;
+  if (!kinds.length) { box.innerHTML = '<div class="lore-none">这个故事还没有设定文件。</div>'; return; }
+  for (const k of kinds) {
+    const sec = document.createElement("div"); sec.className = "lore-kind";
+    const h = document.createElement("div"); h.className = "lore-kind-title";
+    const lab = document.createElement("span"); lab.textContent = k.label || k.kind;
+    h.appendChild(lab);
+    const fn = document.createElement("span"); fn.className = "fname"; fn.textContent = k.file || (k.kind + ".json");
+    h.appendChild(fn);
+    if (!k.exists) { const m = document.createElement("span"); m.className = "miss"; m.textContent = "缺文件"; h.appendChild(m); }
+    sec.appendChild(h);
+    const items = k.entries || [];
+    if (!items.length) {
+      const none = document.createElement("div"); none.className = "lore-none";
+      none.textContent = k.exists ? "还没有" : "还没有（文件还没建）";
+      sec.appendChild(none);
+    }
+    for (const e of items) sec.appendChild(loreItemButton(k, e, () => showLoreEntry(k, e)));
+    box.appendChild(sec);
+  }
+}
+function showLoreEntry(k, e) {
+  document.querySelectorAll("#loreList .lore-item").forEach(x => x.classList.remove("on"));
+  const d = $("loreDetail"); d.hidden = false; d.innerHTML = "";
+  const close = document.createElement("button"); close.className = "close"; close.textContent = "收起";
+  close.onclick = () => { d.hidden = true; document.querySelectorAll("#loreList .lore-item").forEach(x => x.classList.remove("on")); };
+  d.appendChild(close);
+  const h = document.createElement("h4"); h.textContent = (e.name || e.id);
+  d.appendChild(h);
+  d.appendChild(buildLoreDetail(k, e));
+  d.scrollTop = 0;
+}
+/* 「设定与资料」tab：四段列表，点条目就地展开正文，再点收起。 */
+function renderLoreFull(kinds) {
+  const box = $("loreFullList"); box.innerHTML = "";
+  if (!kinds.length) { box.innerHTML = '<div class="lore-none">这个故事还没有设定文件。</div>'; return; }
+  for (const k of kinds) {
+    const sec = document.createElement("div"); sec.className = "lore-kind";
+    const h = document.createElement("div"); h.className = "lore-kind-title";
+    const lab = document.createElement("span"); lab.textContent = k.label || k.kind;
+    h.appendChild(lab);
+    const fn = document.createElement("span"); fn.className = "fname"; fn.textContent = k.file || (k.kind + ".json");
+    h.appendChild(fn);
+    const items = k.entries || [];
+    const cnt = document.createElement("span"); cnt.className = "cnt";
+    cnt.textContent = k.exists ? (items.length + " 条") : "还没有";
+    h.appendChild(cnt);
+    sec.appendChild(h);
+    if (!items.length) {
+      const none = document.createElement("div"); none.className = "lore-none-band";
+      none.textContent = k.exists ? "还没有" : "还没有（文件还没建）";
+      sec.appendChild(none);
+    }
+    for (const e of items) {
+      const b = loreItemButton(k, e, () => {
+        const open = b.nextElementSibling;
+        const wasOn = b.classList.contains("on");
+        box.querySelectorAll(".lore-item").forEach(x => { x.classList.remove("on"); const n = x.nextElementSibling; if (n && n.classList.contains("lore-inline")) n.remove(); });
+        if (wasOn) return;
+        b.classList.add("on");
+        const det = document.createElement("div"); det.className = "lore-inline";
+        det.appendChild(buildLoreDetail(k, e));
+        b.after(det);
+      });
+      sec.appendChild(b);
+    }
+    box.appendChild(sec);
+  }
+}
+/* 故事目录：右下角一行，列出 story.json 旁边的设定文件与清单状态。 */
+function renderBundle(lore, drift, world) {
+  const bar = $("bundleBar"); bar.innerHTML = "";
+  $("loreView").hidden = true;
+  if (!lore || !lore.length) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const lab = document.createElement("span"); lab.className = "lab"; lab.textContent = "故事目录";
+  bar.appendChild(lab);
+  // 半开放剧本：把阶段表和结局条件摆在目录行后面，一眼看到推进骨架。
+  if (world && world.stages && world.stages.length) {
+    const w = document.createElement("span");
+    w.className = "ok";
+    w.textContent = "世界钟：第 " + world.startDay + " 天起 · " +
+      world.stages.map(s => s.name + "（" + s.fromDay + " 天起，" +
+        s.pools.search + "/" + s.pools.survivor + "/" + s.pools.special + "）").join(" → ") +
+      " · 结局 " + (world.endings || []).length + " 条";
+    w.title = "括号里是搜刮/幸存者/特殊遭遇三个池子的事件条数；每 " +
+      (world.stages[0].density || "?") + " 小时起推进世界钟（各阶段可不同）";
+    bar.appendChild(w);
+  }
+  for (const f of lore) {
+    const isManifest = f.kind === "manifest";
+    const b = document.createElement("button");
+    b.textContent = f.file + "（" + (isManifest ? "清单 " : "") + (f.exists ? ((f.entries || 0) + " 条") : "没有") + "）";
+    if (!f.exists && !isManifest) b.className = "warn";
+    if (isManifest) {
+      b.title = "重建极简清单：设定文件加了条目后点这里";
+      b.onclick = rebuildManifest;
+    } else if (f.exists) {
+      b.title = "只读预览 " + f.path;
+      b.onclick = () => previewLore(f);
+    } else {
+      b.disabled = true;
+      b.title = f.path + " 还没建；要加设定就新建这个文件";
+    }
+    bar.appendChild(b);
+  }
+  const st = document.createElement("span");
+  if (drift && drift.length) {
+    st.className = "warn";
+    st.textContent = "清单与设定不一致（" + drift.length + " 处）：点 manifest.json 重建";
+    st.title = drift.join("\n");
+  } else {
+    st.className = "ok";
+    st.textContent = "清单与设定一致";
+  }
+  bar.appendChild(st);
+}
+async function previewLore(f) {
+  if (!current) return;
+  const r = await api("/api/lore?path=" + encodeURIComponent(current.path) + "&file=" + encodeURIComponent(f.file));
+  $("loreTitle").textContent = r.path || f.file;
+  $("loreBody").textContent = r.text || "（文件是空的）";
+  $("loreView").hidden = false;
+  $("loreView").scrollIntoView({ block: "nearest" });
+}
+async function rebuildManifest() {
+  if (!current) return;
+  const r = await api("/api/manifest", { path: current.path, id: $("mScriptId").value });
+  if (!r.ok) { note(r.message || "重建失败"); return; }
+  const counts = Object.entries(r.counts || {}).map(([k, v]) => k + " " + v).join(" · ");
+  note("清单已重建：" + r.path + (counts ? "（" + counts + "）" : ""));
+  const path = current.path;
+  await refresh();
+  const again = state.groups.flatMap(g => g.scripts).find(s => s.path === path);
+  if (again) await openTheme(again);
+}
+$("loreClose").onclick = () => { $("loreView").hidden = true; };
+function showProblems(result, stage) {
+  const box = $("problems"); box.innerHTML = "";
+  if (result && result.ok) { box.innerHTML = '<div class="ok">✓ 校验通过，没有发现问题。</div>'; return true; }
+  const list = (result && result.problems) || [];
+  if (!list.length) box.innerHTML = '<div class="problem"><span class="loc">' + (stage || "") + '</span><span>' + ((result && result.message) || "校验失败") + "</span></div>";
+  for (const p of list) {
+    const div = document.createElement("div"); div.className = "problem";
+    const loc = document.createElement("span"); loc.className = "loc";
+    const sid = p.scriptId || ($("mScriptId").value || "");
+    const where = p.file ? p.file + " · " : "";
+    loc.textContent = (sid ? "剧本 " + sid + " · " : "") + where + (stage ? stage + " · " : "") + "第 " + p.line + " 行";
+    const msg = document.createElement("span"); msg.textContent = "[" + p.field + "] " + p.message;
+    div.append(loc, msg);
+    div.onclick = () => {
+      setTab("script");
+      const lines = $("code").value.split("\n");
+      let at = 0; for (let i = 0; i < Math.min(p.line - 1, lines.length); i++) at += lines[i].length + 1;
+      $("code").focus(); $("code").setSelectionRange(at, at + (lines[p.line - 1] || "").length);
+    };
+    box.appendChild(div);
+  }
+  return false;
+}
+async function validateOnly() {
+  const r = await api("/api/validate", { text: $("code").value, scriptId: $("mScriptId").value, path: current ? current.path : "" });
+  return showProblems(r, "剧本");
+}
+$("code").addEventListener("input", () => { gutter(); $("dirty").textContent = "未保存"; });
+$("code").addEventListener("scroll", () => { $("gutter").scrollTop = $("code").scrollTop; });
+$("btnValidate").onclick = validateOnly;
+$("btnSave").onclick = async () => {
+  if (!current) { note("先选一个题材。"); return; }
+  const r = await api("/api/save", {
+    path: $("mPath").value, category: $("mCategory").value, name: $("mName").value,
+    id: $("mScriptId").value, title: $("mTitle").value,
+    intro: $("mIntro").value, text: $("code").value, notes: $("notes").value,
+  });
+  if (!r.ok) { showProblems(r, r.stage || "错误"); note(r.message || "保存被拦住了，文件没有改动。"); return; }
+  showProblems({ ok: true }, "");
+  note("已保存：" + r.path + "\n备份：" + (r.backups || []).join("\n") +
+       (r.global && r.global.length ? "\n注意：全库还有 " + r.global.length + " 处问题（不影响本次保存）" : ""));
+  $("dirty").textContent = "";
+  const path = r.path;
+  await refresh();
+  const saved = state.groups.flatMap(g => g.scripts).find(s => s.path === path);
+  if (saved) await openTheme(saved);
+};
+$("btnToggle").onclick = async () => {
+  if (!current) return;
+  const enabling = $("btnToggle").textContent === "启用";
+  const r = await api("/api/toggle", { path: current.path, enabled: enabling,
+    category: $("mCategory").value, name: $("mName").value,
+    confirmProgress: enabling ? true : (window.confirm("有玩家进度，仍要停用吗？（文件不会删）") ? true : false) });
+  if (!r.ok) {
+    if (r.needConfirm && window.confirm(r.message)) {
+      const again = await api("/api/toggle", { path: current.path, enabled: false, confirmProgress: true });
+      if (again.ok) { note("已停用，文件保留。"); await refresh(); }
+      else note(again.message || "操作失败");
+    } else note(r.message || "操作失败");
+    return;
+  }
+  note(enabling ? "已启用，文件没动。" : "已停用，文件保留。");
+  await refresh();
+  const path = $("mPath").value;
+  const again = state.groups.flatMap(g => g.scripts).find(s => s.path === path);
+  if (again) await openTheme(again);
+};
+$("btnNotes").onclick = async () => {
+  if (!current) { $("notesMsg").textContent = "先选一个题材。"; return; }
+  const r = await api("/api/notes", { path: current.path, notes: $("notes").value });
+  $("notesMsg").textContent = r.ok ? "设定已保存，旧版已备份。" : (r.message || "保存失败");
+};
+["sWhitelist", "sAdmins", "sMaxSlots", "sRerollStamina", "sShelve", "sPurge"].forEach(id =>
+  $(id).addEventListener("input", () => { $("cfgDirty").textContent = "未保存"; }));
+$("sRaw").addEventListener("input", () => {
+  $("cfgDirty").textContent = "未保存";
+  try {
+    const c = JSON.parse($("sRaw").value);
+    $("sWhitelist").value = (c.whitelist || []).join("\n");
+    $("sAdmins").value = (c.admins || []).join("\n");
+    $("sMaxSlots").value = c.maxSlots ?? 5;
+    $("sRerollStamina").value = c.rerollCost?.stamina ?? 12;
+    $("sShelve").value = c.idleShelveDays ?? 2;
+    $("sPurge").value = c.idlePurgeDays ?? 7;
+  } catch { /* 原文还在编辑中，先不覆盖表单 */ }
+});
+$("btnConfigValidate").onclick = configValidate;
+$("btnConfigSave").onclick = async () => {
+  const r = await api("/api/config/save", { text: buildConfigText() });
+  if (!r.ok) { showConfigProblems(r); $("cfgMsg").textContent = r.message || "保存被拦住了，配置没有改动。"; return; }
+  showConfigProblems({ ok: true });
+  $("cfgMsg").textContent = "已保存，即时生效（不用重启宿主）。\n备份：" + (r.backups || []).join("\n");
+  $("cfgDirty").textContent = "";
+  cfgLoaded = false; await loadConfig();
+};
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => setTab(t.dataset.tab));
+
+/* ── 玩家进度 ────────────────────────────────────────────────── */
+function relTime(iso) {
+  const t = Date.parse(iso || "");
+  if (!Number.isFinite(t)) return "—";
+  const diff = Date.now() - t;
+  if (diff < 60000) return "刚刚";
+  if (diff < 3600000) return Math.floor(diff / 60000) + " 分钟前";
+  if (diff < 86400000) return Math.floor(diff / 3600000) + " 小时前";
+  return Math.floor(diff / 86400000) + " 天前";
+}
+async function loadPlayers() {
+  playerData = await api("/api/players");
+  renderPlayers();
+}
+function playerMatches(p, q) {
+  if (!q) return true;
+  const hay = [p.qq, p.name, p.scriptId, p.scriptTitle, p.group, p.node].join(" ").toLowerCase();
+  return hay.includes(q.toLowerCase());
+}
+function flag(text, cls) {
+  const s = document.createElement("span");
+  s.className = "flag" + (cls ? " " + cls : "");
+  s.textContent = text;
+  return s;
+}
+function renderPlayers() {
+  const body = $("pTable").querySelector("tbody");
+  body.innerHTML = "";
+  const all = (playerData && playerData.players) || [];
+  const q = $("pSearch").value.trim();
+  const rows = all.filter(p => playerMatches(p, q));
+  $("pSummary").textContent = all.length
+    ? `共 ${all.length} 局${q ? `，筛出 ${rows.length} 局` : ""} · ${playerData.activeWindowMin} 分钟内动过手算「正在玩」 · 归档 ${playerData.archiveCount} 条`
+    : "data 下还没有任何玩家的存档。";
+  if (!rows.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 8; td.className = "empty";
+    td.textContent = all.length ? "没有匹配的。" : "还没有人开过局。";
+    tr.appendChild(td); body.appendChild(tr);
+    return;
+  }
+
+  for (const p of rows) {
+    const tr = document.createElement("tr");
+
+    const qqTd = document.createElement("td");
+    qqTd.className = "qq";
+    const who = document.createElement("div"); who.className = "who"; who.textContent = p.name || p.qq;
+    const qsub = document.createElement("div"); qsub.className = "sub"; qsub.textContent = p.qq;
+    qqTd.append(who, qsub);
+
+    const scriptTd = document.createElement("td");
+    const st = document.createElement("div"); st.textContent = p.scriptTitle || "（没在局里）";
+    const ssid = document.createElement("div"); ssid.className = "sid";
+    ssid.textContent = p.scriptId ? "#" + p.scriptId : "—";
+    const sgrp = document.createElement("div"); sgrp.className = "sub";
+    sgrp.textContent = (p.group && p.group !== p.scriptTitle) ? p.group : "";
+    scriptTd.append(st, ssid, sgrp);
+
+    const nodeTd = document.createElement("td");
+    const nd = document.createElement("div"); nd.textContent = p.node || "—";
+    nodeTd.appendChild(nd);
+    if (p.nodeLabel) { const n2 = document.createElement("div"); n2.className = "sub"; n2.textContent = p.nodeLabel; nodeTd.appendChild(n2); }
+    if (p.ending) { const n3 = document.createElement("div"); n3.className = "sub"; n3.textContent = "结局：" + p.ending; nodeTd.appendChild(n3); }
+
+    // 半开放剧本才有世界钟：第几天、什么阶段、水位气温这些；老剧本显示 —
+    const worldTd = document.createElement("td");
+    if (p.world) {
+      const w1 = document.createElement("div");
+      w1.textContent = `第 ${p.world.day} 天 · ${p.world.stageName}`;
+      const w2 = document.createElement("div"); w2.className = "sub";
+      w2.textContent = p.world.metersText;
+      worldTd.append(w1, w2);
+      if (p.world.countersText) {
+        const w3 = document.createElement("div"); w3.className = "sub";
+        w3.textContent = "经历：" + p.world.countersText;
+        worldTd.appendChild(w3);
+      }
+      if (p.world.zones && p.world.zones.length) {
+        const w4 = document.createElement("div"); w4.className = "sub";
+        w4.textContent = "进过：" + p.world.zones.join("、");
+        worldTd.appendChild(w4);
+      }
+    } else {
+      worldTd.textContent = "—";
+      worldTd.title = p.scriptId ? "这条线是节点式，没有世界钟" : "";
+    }
+
+    const bodyTd = document.createElement("td");
+    bodyTd.textContent = p.hasState && p.scriptId
+      ? `体力 ${p.stamina} · 负重 ${p.load} · 伤口 ${p.wounds}`
+      : "—";
+
+    const timeTd = document.createElement("td");
+    const tt = document.createElement("div"); tt.textContent = relTime(p.lastActiveAt);
+    tt.title = p.lastActiveAt || "";
+    const tsub = document.createElement("div"); tsub.className = "sub";
+    tsub.textContent = p.idleDays >= 1 ? `${p.idleDays} 天没动` : "";
+    timeTd.append(tt, tsub);
+
+    const statusTd = document.createElement("td");
+    const stt = document.createElement("div"); stt.textContent = p.statusLabel;
+    statusTd.appendChild(stt);
+    if (p.busy) statusTd.appendChild(flag("正在玩", "busy"));
+    if (p.shelved) statusTd.appendChild(flag("搁置", "shelved"));
+    if (p.ended) statusTd.appendChild(flag("已结局", "ended"));
+    if (p.versionChanged) statusTd.appendChild(flag("这条线改过了", "changed"));
+    if (p.slots) { const sl = document.createElement("div"); sl.className = "sub"; sl.textContent = p.slots + " 个档"; statusTd.appendChild(sl); }
+
+    const actTd = document.createElement("td");
+    const acts = document.createElement("div"); acts.className = "acts";
+    const label = p.name ? `${p.name}（${p.qq}）` : p.qq;
+    const line = p.scriptTitle ? `${p.scriptTitle}（剧本 ${p.scriptId}）` : "没在局里";
+    const busyHint = p.busy ? "他刚还在玩，等一会儿再动" : "";
+    const mk = (text, kind, tip, confirmText, needScript) => {
+      const b = document.createElement("button");
+      b.textContent = text;
+      b.disabled = p.busy || !p.hasState || (needScript && !p.scriptId);
+      b.title = busyHint || (!p.hasState ? "这号没有存档" : (needScript && !p.scriptId ? "这号现在不在局里" : tip));
+      b.onclick = () => playerAction(kind, p, confirmText);
+      return b;
+    };
+    acts.append(
+      mk("重开到开局", "restart", "把这一局拉回剧本开头，体力/伤口重置，档位和历史不动",
+        `把 ${label} 这局拉回开局？\n\n这条线：${line}\n当前节点：${p.node || "—"} → 剧本开头\n\n体力 ${p.stamina}、负重 ${p.load}、伤口 ${p.wounds} 会重置成剧本初始值。` +
+          (p.world ? `\n世界钟也会回到第 ${p.world.startDay || 1} 天开局时刻，水位/气温这些回到初始值，经历清零，每处翻过的记录也清零。` : "") +
+          `\n档位和历史记录不动。`, true),
+      mk("放弃这局", "abandon", "清空这一局，留着档位和抽签历史，归档留一句",
+        `放弃 ${label} 这一局？\n\n这条线：${line}\n当前节点：${p.node || "—"}\n\n清空后他下次来是新的一局；档位和抽签历史留着。archive 里会追加一句摘要。`, true),
+      mk("删除", "delete", "连 data 下这个号的目录一起删掉，归档留一句",
+        `删除 ${label} 的存档？\n\n这条线：${line}\n当前节点：${p.node || "—"}\n最后动过手：${relTime(p.lastActiveAt)}\n\n删掉后 data/${p.qq}/ 整个目录都会没（含档位和历史），只在 archive 里留一句摘要。`, false),
+    );
+    actTd.appendChild(acts);
+    if (p.busy) { const h = document.createElement("div"); h.className = "sub"; h.textContent = busyHint; actTd.appendChild(h); }
+
+    tr.append(qqTd, scriptTd, nodeTd, worldTd, bodyTd, timeTd, statusTd, actTd);
+    body.appendChild(tr);
+  }
+}
+async function playerAction(kind, p, confirmText) {
+  if (!window.confirm(confirmText)) return;
+  $("pMsg").textContent = "处理中…";
+  const r = await api("/api/player/" + kind, { qq: p.qq, confirm: true });
+  if (r.ok) {
+    $("pMsg").textContent = r.message + ((r.backups && r.backups.length) ? "\n备份：" + r.backups.join("\n") : "");
+  } else {
+    $("pMsg").textContent = r.message || "操作失败，存档没动。";
+  }
+  await loadPlayers();
+  await refresh();
+  renderPlayers();
+}
+$("pSearch").addEventListener("input", renderPlayers);
+$("pRefresh").onclick = loadPlayers;
+
+$("btnRefresh").onclick = refresh;
+$("btnNew").onclick = () => {
+  copyMode = false;
+  $("modalTitle").textContent = "新建空壳剧本";
+  $("nCategory").value = current ? $("mCategory").value : "末日";
+  $("nName").value = current ? $("mName").value : "丧尸";
+  $("nId").value = "";
+  $("nTitle").value = "";
+  $("nIntro").value = "";
+  $("nMsg").textContent = "";
+  $("mask").classList.add("show");
+};
+$("btnCopy").onclick = () => {
+  if (!current) { note("先选中要复制的剧本。"); return; }
+  copyMode = true;
+  $("modalTitle").textContent = "复制成空壳（节点清空，物品/掉落表保留）";
+  $("nCategory").value = $("mCategory").value;
+  $("nName").value = $("mName").value;
+  $("nId").value = (current.id || "script") + "-copy";
+  $("nTitle").value = (current.title || current.id || "") + "·副本";
+  $("nIntro").value = current.intro || "";
+  $("nMsg").textContent = "";
+  $("mask").classList.add("show");
+};
+$("nCancel").onclick = () => $("mask").classList.remove("show");
+$("nOk").onclick = async () => {
+  const body = {
+    category: $("nCategory").value, name: $("nName").value,
+    id: $("nId").value, title: $("nTitle").value, intro: $("nIntro").value,
+  };
+  if (copyMode) body.from = current.path;
+  const r = await api("/api/create", body);
+  if (!r.ok) { $("nMsg").textContent = r.message || "创建失败"; return; }
+  $("mask").classList.remove("show");
+  await refresh();
+  const created = state.groups.flatMap(g => g.scripts).find(s => s.path === r.path);
+  if (created) await openTheme(created);
+  note("已创建空壳：" + r.path + "（剧本 id " + r.id + "）。填三段节点后点「校验并保存」。");
+};
+refresh().then(() => {
+  // 打开面板先落到第一份故事上，省得对着空编辑器猜。
+  if (!current) {
+    const first = state.groups.flatMap(g => g.scripts).find(s => s.status === "完整") ||
+      state.groups.flatMap(g => g.scripts)[0];
+    if (first) openTheme(first);
+  }
+});
+// 支持 #players 这样的直链，刷新后停在指定页签。
+const hashTab = (location.hash || "").replace("#", "");
+if (["script", "notes", "players", "settings", "ref"].includes(hashTab)) setTab(hashTab);
+</script>
+</body>
+</html>

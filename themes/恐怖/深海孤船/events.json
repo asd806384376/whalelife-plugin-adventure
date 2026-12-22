@@ -1,0 +1,38 @@
+{
+  "id": "horror-deep-sea",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "event-1",
+      "name": "时钟慢七分钟",
+      "oneLine": "船上时钟全部慢了七分钟。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-2",
+      "name": "提前播报",
+      "oneLine": "无线电提前播放尚未发生的对话。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-3",
+      "name": "水听器敲击",
+      "oneLine": "水听器收到与船体敲击节奏一致的信号。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-4",
+      "name": "深潜记录",
+      "oneLine": "深潜器存在未授权下潜记录。",
+      "tags": [
+        "异常"
+      ]
+    }
+  ]
+}

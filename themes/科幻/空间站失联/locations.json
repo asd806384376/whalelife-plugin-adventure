@@ -1,0 +1,54 @@
+{
+  "id": "scifi-station-lost",
+  "kind": "locations",
+  "entries": [
+    {
+      "id": "sleep-module",
+      "name": "休眠舱段",
+      "oneLine": "休眠舱自动开启，备用灯闪烁。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "command-deck",
+      "name": "指挥舱",
+      "oneLine": "地面通讯中断，轨道数据仍在更新。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "life-support",
+      "name": "生命维持舱",
+      "oneLine": "氧气与水循环系统进入节能模式。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "lab-module",
+      "name": "实验舱",
+      "oneLine": "一项未登记实验仍在运行。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "comm-array",
+      "name": "通信阵列",
+      "oneLine": "可以尝试恢复地面链路。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "outer-airlock",
+      "name": "外部维护气闸",
+      "oneLine": "通往舱外作业区域。",
+      "tags": [
+        "地点"
+      ]
+    }
+  ]
+}

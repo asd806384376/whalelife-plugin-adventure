@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "storyId": "horror-tomb",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "world-1",
+          "name": "墓里的实况",
+          "oneLine": "墓道尽头，墙上有你的名字。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "prof-shen",
+          "name": "沈教授",
+          "oneLine": "考古队负责人，声称第一次进入古墓。"
+        },
+        {
+          "id": "cen",
+          "name": "阿岑",
+          "oneLine": "摄影记录员，拍到尚未走过的墓道。"
+        },
+        {
+          "id": "qiu",
+          "name": "老邱",
+          "oneLine": "向导，拒绝跨过水纹门槛。"
+        },
+        {
+          "id": "luo",
+          "name": "小罗",
+          "oneLine": "拓片整理员，发现文字逐渐变成同一个名字。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "sealed-chamber",
+          "name": "封门石室",
+          "oneLine": "墓门刚被打开，空气潮湿阴冷。"
+        },
+        {
+          "id": "antechamber",
+          "name": "前室",
+          "oneLine": "四盏熄灭的石灯围着石案。"
+        },
+        {
+          "id": "loop-corridor",
+          "name": "回字墓道",
+          "oneLine": "通道环绕墓室，方向感逐渐失效。"
+        },
+        {
+          "id": "mural-hall",
+          "name": "壁画长廊",
+          "oneLine": "壁画描绘没有影子的送葬队伍。"
+        },
+        {
+          "id": "water-gate",
+          "name": "水纹门",
+          "oneLine": "门槛刻着水纹，门后传来滴水声。"
+        },
+        {
+          "id": "main-chamber",
+          "name": "主墓室",
+          "oneLine": "棺椁空着，内壁刻满名字。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "event-1",
+          "name": "墙上名字",
+          "oneLine": "石墙出现队员名字。"
+        },
+        {
+          "id": "event-2",
+          "name": "相机先到",
+          "oneLine": "相机拍到尚未走过的墓道。"
+        },
+        {
+          "id": "event-3",
+          "name": "拓片同字",
+          "oneLine": "拓片文字逐渐变成同一个名字。"
+        },
+        {
+          "id": "event-4",
+          "name": "空棺新土",
+          "oneLine": "主棺内部没有尸骨，只有新鲜泥土。"
+        }
+      ]
+    }
+  }
+}

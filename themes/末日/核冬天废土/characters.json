@@ -1,0 +1,38 @@
+{
+  "id": "doomsday-nuclear-winter",
+  "kind": "characters",
+  "entries": [
+    {
+      "id": "lin-che",
+      "name": "林澈",
+      "oneLine": "旧地表测绘员，持有避难所地图。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "aunt-zhou",
+      "name": "周姨",
+      "oneLine": "配给管理员，知道人口账目有问题。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "xiao-man",
+      "name": "小满",
+      "oneLine": "年轻维修员，从未见过真正的天空。",
+      "tags": [
+        "人物"
+      ]
+    },
+    {
+      "id": "dr-gu",
+      "name": "顾博士",
+      "oneLine": "过滤系统设计者，掌握封闭真相。",
+      "tags": [
+        "人物"
+      ]
+    }
+  ]
+}

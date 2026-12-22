@@ -1,0 +1,38 @@
+{
+  "id": "horror-tomb",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "event-1",
+      "name": "墙上名字",
+      "oneLine": "石墙出现队员名字。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-2",
+      "name": "相机先到",
+      "oneLine": "相机拍到尚未走过的墓道。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-3",
+      "name": "拓片同字",
+      "oneLine": "拓片文字逐渐变成同一个名字。",
+      "tags": [
+        "异常"
+      ]
+    },
+    {
+      "id": "event-4",
+      "name": "空棺新土",
+      "oneLine": "主棺内部没有尸骨，只有新鲜泥土。",
+      "tags": [
+        "异常"
+      ]
+    }
+  ]
+}

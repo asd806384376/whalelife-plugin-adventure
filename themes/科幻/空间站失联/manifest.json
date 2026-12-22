@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "storyId": "scifi-station-lost",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "world-1",
+          "name": "站上现状",
+          "oneLine": "地面沉默了，舱外有人敲窗。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "zhou-lan",
+          "name": "周岚",
+          "oneLine": "任务指挥官，最后定位在外部维护区。"
+        },
+        {
+          "id": "ethan",
+          "name": "伊森",
+          "oneLine": "系统工程师，隐瞒了关闭地面通讯的操作。"
+        },
+        {
+          "id": "mira",
+          "name": "MIRA",
+          "oneLine": "辅助智能，日志有七分钟空白。"
+        },
+        {
+          "id": "hatch-guest",
+          "name": "舱外来客",
+          "oneLine": "出现在舷窗外，外形与站内成员相似。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "sleep-module",
+          "name": "休眠舱段",
+          "oneLine": "休眠舱自动开启，备用灯闪烁。"
+        },
+        {
+          "id": "command-deck",
+          "name": "指挥舱",
+          "oneLine": "地面通讯中断，轨道数据仍在更新。"
+        },
+        {
+          "id": "life-support",
+          "name": "生命维持舱",
+          "oneLine": "氧气与水循环系统进入节能模式。"
+        },
+        {
+          "id": "lab-module",
+          "name": "实验舱",
+          "oneLine": "一项未登记实验仍在运行。"
+        },
+        {
+          "id": "comm-array",
+          "name": "通信阵列",
+          "oneLine": "可以尝试恢复地面链路。"
+        },
+        {
+          "id": "outer-airlock",
+          "name": "外部维护气闸",
+          "oneLine": "通往舱外作业区域。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "event-1",
+          "name": "舱外人影",
+          "oneLine": "舷窗外出现不可能保持相对静止的人影。"
+        },
+        {
+          "id": "event-2",
+          "name": "两套轨道",
+          "oneLine": "空间站轨道数据出现两套矛盾预测。"
+        },
+        {
+          "id": "event-3",
+          "name": "日志被删",
+          "oneLine": "MIRA删除了一段关键日志。"
+        },
+        {
+          "id": "event-4",
+          "name": "未来时间戳",
+          "oneLine": "地面通讯收到未来时间戳的短讯。"
+        }
+      ]
+    }
+  }
+}

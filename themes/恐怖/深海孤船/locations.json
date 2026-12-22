@@ -1,0 +1,54 @@
+{
+  "id": "horror-deep-sea",
+  "kind": "locations",
+  "entries": [
+    {
+      "id": "main-deck",
+      "name": "主甲板",
+      "oneLine": "应急灯闪烁，海面黑得像玻璃。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "wheelhouse",
+      "name": "驾驶室",
+      "oneLine": "航向数据不断跳回同一坐标。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "radio-room",
+      "name": "无线电室",
+      "oneLine": "接收机传来带呼吸声的重复语句。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "acoustics-bay",
+      "name": "声学实验舱",
+      "oneLine": "水听器记录规律敲击。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "infirmary",
+      "name": "医务室",
+      "oneLine": "病历与药品数量对不上。",
+      "tags": [
+        "地点"
+      ]
+    },
+    {
+      "id": "ballast",
+      "name": "下层压载舱",
+      "oneLine": "舱门内侧布满抓痕。",
+      "tags": [
+        "地点"
+      ]
+    }
+  ]
+}

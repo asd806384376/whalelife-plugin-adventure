@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "storyId": "horror-folklore",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "midyear-rules",
+          "name": "七月半禁忌",
+          "oneLine": "村中流传着关于井、灯和夜间敲门的旧规矩。"
+        },
+        {
+          "id": "borrowed-voice",
+          "name": "借声",
+          "oneLine": "井下异常会模仿村民熟悉的声音。"
+        },
+        {
+          "id": "return-name",
+          "name": "归门名册",
+          "oneLine": "每隔一段时间，祭祀名册会出现一个被标注为“归门”的名字。"
+        },
+        {
+          "id": "old-waterway",
+          "name": "井下旧水道",
+          "oneLine": "村口老井下方存在废弃的石砌水道。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "uncle",
+          "name": "舅舅",
+          "oneLine": "把你叫回村里的亲属。"
+        },
+        {
+          "id": "old-keeper",
+          "name": "守灯老人",
+          "oneLine": "负责保管村中旧灯具的老人。"
+        },
+        {
+          "id": "village-official",
+          "name": "村干部",
+          "oneLine": "负责七月半期间村中事务的人。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "village-entrance",
+          "name": "槐溪村口",
+          "oneLine": "进村后首先看见老井和红灯笼。"
+        },
+        {
+          "id": "uncle-house",
+          "name": "舅舅家",
+          "oneLine": "一栋临近村道的旧砖房。"
+        },
+        {
+          "id": "old-well",
+          "name": "村口老井",
+          "oneLine": "七月半前后会挂起红灯的古井。"
+        },
+        {
+          "id": "village-office",
+          "name": "村委会",
+          "oneLine": "村中唯一常亮灯的公共建筑。"
+        },
+        {
+          "id": "ancestral-hall",
+          "name": "祠堂",
+          "oneLine": "摆放祭祀器具和旧族谱的建筑。"
+        },
+        {
+          "id": "old-house",
+          "name": "守灯老人家",
+          "oneLine": "村西头的老屋。"
+        },
+        {
+          "id": "underwell",
+          "name": "井下水道",
+          "oneLine": "老井夹层后方的石砌通道。"
+        },
+        {
+          "id": "inner-chamber",
+          "name": "井下内室",
+          "oneLine": "水道尽头的封闭祭祀空间。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "lantern",
+          "name": "迎灯",
+          "oneLine": "村口红灯笼在入夜后自行亮起。"
+        },
+        {
+          "id": "namebook",
+          "name": "名册添名",
+          "oneLine": "祭祀名单出现新的归门名字。"
+        },
+        {
+          "id": "knocking",
+          "name": "夜间敲门",
+          "oneLine": "夜里出现熟人的声音和固定敲门节奏。"
+        },
+        {
+          "id": "bell",
+          "name": "铜铃回应",
+          "oneLine": "旧铜铃能让某些模仿声短暂停止。"
+        }
+      ]
+    }
+  }
+}

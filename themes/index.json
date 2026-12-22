@@ -1,0 +1,167 @@
+{
+ "version": 2,
+ "categories": [
+  {
+   "category": "末日",
+   "name": "丧尸",
+   "scripts": [
+    {
+     "id": "doomsday-zombie-hospital",
+     "title": "末日·丧尸·医院",
+     "intro": "逃进县医院，走廊里的输液架还在晃。",
+     "path": "末日/丧尸-医院"
+    },
+    {
+     "id": "doomsday-zombie-county",
+     "title": "末日·丧尸·县城",
+     "intro": "醒来在楼道，同伴失散，线索指向县医院。",
+     "path": "末日/丧尸-县城"
+    }
+   ]
+  },
+  {
+   "category": "末日",
+   "name": "变异怪兽",
+   "scripts": [
+    {
+     "id": "doomsday-mutant",
+     "title": "末日·变异怪兽",
+     "intro": "林场里的东西开始学人说话。",
+     "path": "末日/变异怪兽"
+    }
+   ]
+  },
+  {
+   "category": "末日",
+   "name": "自然灾害",
+   "scripts": [
+    {
+     "id": "doomsday-natural-disaster-2",
+     "title": "末日·自然灾害",
+     "intro": "城市、人、路线都换了一遍，还是那场地震。",
+     "path": "末日/自然灾害-新"
+    }
+   ]
+  },
+  {
+   "category": "末日",
+   "name": "核冬天废土",
+   "scripts": [
+    {
+     "id": "doomsday-nuclear-winter",
+     "title": "末日·核冬天废土",
+     "intro": "灰雪落了三年，盖子下面还有人。",
+     "path": "末日/核冬天废土"
+    }
+   ]
+  },
+  {
+   "category": "恐怖",
+   "name": "民俗",
+   "scripts": [
+    {
+     "id": "horror-folklore",
+     "title": "恐怖·民俗",
+     "intro": "村口的井，七月半的门。",
+     "path": "恐怖/民俗"
+    }
+   ]
+  },
+  {
+   "category": "恐怖",
+   "name": "医院",
+   "scripts": [
+    {
+     "id": "horror-hospital",
+     "title": "恐怖·医院",
+     "intro": "夜班走廊的灯，一盏一盏灭。",
+     "path": "恐怖/医院"
+    }
+   ]
+  },
+  {
+   "category": "恐怖",
+   "name": "校园怪谈",
+   "scripts": [
+    {
+     "id": "horror-school",
+     "title": "恐怖·校园怪谈",
+     "intro": "放学后的教学楼，多了一间教室。",
+     "path": "恐怖/校园怪谈"
+    }
+   ]
+  },
+  {
+   "category": "恐怖",
+   "name": "都市怪谈",
+   "scripts": [
+    {
+     "id": "horror-urban-last-bus",
+     "title": "恐怖·都市怪谈·末班车",
+     "intro": "凌晨之后，别坐上没有终点站的末班车。",
+     "path": "恐怖/都市怪谈-末班车"
+    }
+   ]
+  },
+  {
+   "category": "恐怖",
+   "name": "深海孤船",
+   "scripts": [
+    {
+     "id": "horror-deep-sea",
+     "title": "恐怖·深海孤船",
+     "intro": "无线电里只有自己的回声。",
+     "path": "恐怖/深海孤船"
+    }
+   ]
+  },
+  {
+   "category": "恐怖",
+   "name": "古墓",
+   "scripts": [
+    {
+     "id": "horror-tomb",
+     "title": "恐怖·古墓",
+     "intro": "墓道尽头，墙上有你的名字。",
+     "path": "恐怖/古墓"
+    }
+   ]
+  },
+  {
+   "category": "恐怖",
+   "name": "老宅",
+   "scripts": [
+    {
+     "id": "horror-old-house",
+     "title": "恐怖·老宅",
+     "intro": "二楼的房间，从来没人住过。",
+     "path": "恐怖/老宅"
+    }
+   ]
+  },
+  {
+   "category": "科幻",
+   "name": "空间站失联",
+   "scripts": [
+    {
+     "id": "scifi-station-lost",
+     "title": "科幻·空间站失联",
+     "intro": "地面沉默了，舱外有人敲窗。",
+     "path": "科幻/空间站失联"
+    }
+   ]
+  },
+  {
+   "category": "科幻",
+   "name": "外星降临",
+   "scripts": [
+    {
+     "id": "scifi-alien-arrival",
+     "title": "科幻·外星降临",
+     "intro": "它们没有入侵，只是来了。",
+     "path": "科幻/外星降临"
+    }
+   ]
+  }
+ ]
+}
