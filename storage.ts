@@ -242,7 +242,7 @@ function looksLikeAdventureConfig(o: any): boolean {
 }
 
 const ADVENTURE_TEXT_MARKERS = [
-  "文字冒险", "题材面板", "AdventureEngine", "ADVENTURE_", "validateThemeText", "scriptfiles.ts", "theme-history",
+  "文字冒险", "题材面板", "AdventureEngine", "ADVENTURE_", "validateThemeText", "scriptfiles.ts",
 ];
 
 function textHasAdventureMarker(abs: string): boolean {
@@ -275,39 +275,42 @@ function hasAdventureHistoryMarker(rel: string, abs: string): boolean {
     }
     return false;
   }
-  if ((name === "notes.md" || name.endsWith(".notes.md")) && /(^|\/)themes\//.test(rel)) return true;
   if (/\.(?:ts|js|mjs|cjs|html?|bak)(?:$|[-.])/i.test(name)) return textHasAdventureMarker(abs);
   return false;
 }
 
-/* 旧面板/玩家维护生成的备份目录名是时间戳（如 20261206120557-8a8f8e），
- * 旧的开发备份也带 8 位日期前缀（20261206-code-backup）。只有这种目录里
- * 且相对路径正好是文字冒险备份布局的，才按结构确认（兼容测试里内容极简的备份）。 */
-const STAMPED_BACKUP_ENTRY = /^\d{8}(?:\d{6}-[0-9a-f]{6}|-[A-Za-z0-9_-]+)?$/i;
-
-function isAdventureHistoryLayout(rel: string): boolean {
-  const parts = rel.split("/");
-  if (parts.length < 2) return false;
-  const inner = parts.slice(1);
-  if (inner.length === 3 && inner[0] === "data" && /^\d{5,12}$/.test(inner[1]) &&
-      /^(?:state|slots|history)\.json$/i.test(inner[2])) return true;
-  if (inner[0] === "themes") {
-    if (inner.length === 2 && inner[1] === "index.json") return true;
-    if (inner.length === 3 && /^[^/]+\.(?:json|notes\.md)$/i.test(inner[2])) return true;
-    if (inner.length === 4 && /^(?:story\.json|manifest\.json|world\.json|characters\.json|locations\.json|events\.json|notes\.md)$/i.test(inner[3])) return true;
-  }
-  if (inner.length === 1 && inner[0] === "config.json") return true;
-  if (inner.length === 1 && inner[0] === "panel.html") return true;
-  if (inner.length === 2 && inner[0] === "admin" && inner[1] === "panel.html") return true;
-  return false;
+/* 题材备注（notes.md）常是空文件或随手写的笔记，内容本身认不出归属；
+ * 只有当同一次旧备份里的 themes/ 已由至少一个内容确认的题材文件锚定时，才跟着迁。
+ * 不按日期目录名、通用文件名或单纯的路径字符串判断归属。 */
+function confirmedThemePackages(from: string): Set<string> {
+  const confirmed = new Set<string>();
+  const walk = (dir: string, relDir: string): void => {
+    let entries: fs.Dirent[];
+    try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const entry of entries) {
+      if (entry.isSymbolicLink()) continue;
+      const abs = path.join(dir, entry.name);
+      const rel = relDir ? `${relDir}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) { walk(abs, rel); continue; }
+      if (!entry.isFile()) continue;
+      if (!hasAdventureHistoryMarker(rel, abs)) continue;
+      const parts = rel.split("/");
+      if (parts.length >= 3 && parts[1] === "themes") confirmed.add(parts[0]);
+    }
+  };
+  walk(from, "");
+  return confirmed;
 }
 
 /* 旧 theme-history 里的一个文件是否确认属于文字冒险。 */
-function isAdventureThemeHistoryFile(rel: string, abs: string): boolean {
+function isAdventureThemeHistoryFile(rel: string, abs: string, themedPackages: Set<string>): boolean {
+  if (hasAdventureHistoryMarker(rel, abs)) return true;
   const parts = rel.split("/");
-  const top = parts[0];
-  if (parts.length > 1 && STAMPED_BACKUP_ENTRY.test(top) && isAdventureHistoryLayout(rel)) return true;
-  return hasAdventureHistoryMarker(rel, abs);
+  const name = parts[parts.length - 1].toLowerCase();
+  if (parts.length >= 3 && parts[1] === "themes" && (name === "notes.md" || name.endsWith(".notes.md"))) {
+    return themedPackages.has(parts[0]);
+  }
+  return false;
 }
 
 /* 解析 data/归档/备份/题材历史目录，并把旧版散在插件根目录的 archive、backups 搬进 data/。
@@ -358,7 +361,9 @@ export function resolveRuntimeDirs(
   if (options.migrate !== false) {
     migrateLegacyDir(archive.legacy || "", archive.dir);
     migrateLegacyDir(backup.legacy || "", backup.dir);
-    migrateLegacyDir(history.legacy || "", history.dir, isAdventureThemeHistoryFile);
+    const themedPackages = history.legacy ? confirmedThemePackages(history.legacy) : new Set<string>();
+    migrateLegacyDir(history.legacy || "", history.dir,
+      (rel, abs) => isAdventureThemeHistoryFile(rel, abs, themedPackages));
   }
 
   return {
