@@ -28,7 +28,7 @@ WhaleLife Node 插件。按 QQ 号各存一局：题材插拔、D100 判定、�
 | `maxSlots` | 档位数 3–5，默认 5 |
 | `rerollCost` | 重掷代价，默认扣 12 体力 |
 | `idleShelveDays` / `idlePurgeDays` | 2 天搁置、7 天清理 |
-| `dataDir` / `archiveDir` / `backupDir` / `themeHistoryDir` | 默认全在插件自己的 `data/` 下：`data/`、`data/archive/`、`data/backups/`、`data/theme-history/`；插件根目录不再生成 `archive/`、`backups/`。旧版留在根目录的归档、备份会在启动时自动迁入 `data/`，已有内容不丢 |
+| `dataDir` / `archiveDir` / `backupDir` / `themeHistoryDir` | 默认全在插件自己的 `data/` 下：`data/`、`data/archive/`、`data/backups/`、`data/theme-history/`；插件根目录不再生成 `archive/`、`backups/`。旧版留在根目录的归档、备份会在启动时自动迁入 `data/`，已有内容不丢；旧版写在宿主根目录的 `theme-history/` 只迁能确认属于文字冒险的备份，其他项目或归属不明的文件留在原处不动 |
 
 代码里没有写死任何 QQ 号或绝对地址。也可用 `ADVENTURE_DATA_DIR` 等环境变量覆盖目录，`ADVENTURE_SEED` 固定初始种子。
 
