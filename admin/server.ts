@@ -1,7 +1,7 @@
 /* 文字冒险题材面板：只监听 127.0.0.1。
  * 启动：node --experimental-strip-types admin/server.ts
- * 写范围：themes/（题材与索引）、theme-history/（改动前的备份）。
- * 玩家进度页可以改 data/ 下的单局存档、往 archive/ 追加摘要；改前一律先备份到 theme-history/。
+ * 写范围：themes/（题材与索引）、data/（存档、归档、备份、改动前的历史备份）。
+ * 玩家进度页可以改 data/ 下的单局存档、往 data/archive/ 追加摘要；改前一律先备份到 data/theme-history/。
  */
 import http from "node:http";
 import fs from "node:fs";
@@ -14,6 +14,7 @@ import {
 } from "../scriptfiles.ts";
 import { readManifest, manifestDrift } from "../manifest.ts";
 import { worldOf } from "../world.ts";
+import { resolveRuntimeDirs, RESERVED_DATA_DIRS } from "../storage.ts";
 import { listPlayers, restartPlayer, abandonPlayer, deletePlayer } from "./players.ts";
 
 const adminDir = path.dirname(fileURLToPath(import.meta.url));
@@ -30,34 +31,19 @@ function readJsonSafe(file: string): any {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return null; }
 }
 
-function configDataDir(): string {
-  const raw = readJsonSafe(path.join(pluginDir, "config.json")) || {};
-  const chosen = process.env.ADVENTURE_DATA_DIR || raw.dataDir || "data";
-  return path.isAbsolute(chosen) ? chosen : path.resolve(pluginDir, chosen);
-}
-const dataDir = configDataDir();
-
-function configArchiveDir(): string {
-  const raw = readJsonSafe(path.join(pluginDir, "config.json")) || {};
-  const chosen = process.env.ADVENTURE_ARCHIVE_DIR || raw.archiveDir || "archive";
-  return path.isAbsolute(chosen) ? chosen : path.resolve(pluginDir, chosen);
-}
-const archiveDir = configArchiveDir();
-/* 记忆插件里的会话标题，只用来在面板上显示昵称，取不到就不显示。 */
-const memorySessionsDir = path.resolve(pluginDir, "..", "..", "memory", "sessions");
-
-const historyDir = path.resolve(
-  process.env.ADVENTURE_THEME_HISTORY_DIR || path.join(pluginDir, "..", "..", "theme-history"),
-);
-const forbidden = [
-  themesDir,
-  path.join(pluginDir, "data"), path.join(pluginDir, "archive"), path.join(pluginDir, "backups"),
-  dataDir,
-];
-for (const dir of forbidden) {
-  if (historyDir === dir || historyDir.startsWith(dir + path.sep)) {
-    throw new Error(`备份目录不能落在受保护目录下：${historyDir}`);
-  }
+/* 运行时目录都解析到插件自己的 data/ 下；旧版在插件根目录的 archive/、backups/
+ * 会在首次解析时迁进 data/，插件根目录不再残留这些目录，商店才能认出已安装的发行包。 */
+const runtimeDirs = resolveRuntimeDirs(pluginDir, readJsonSafe(configPath) || {});
+const dataDir = runtimeDirs.dataDir;
+const archiveDir = runtimeDirs.archiveDir;
+const historyDir = runtimeDirs.themeHistoryDir;
+/* 题材、归档、备份和历史备份不能互相覆盖或嵌套。 */
+if (
+  historyDir === dataDir ||
+  [themesDir, archiveDir, runtimeDirs.backupDir].some((dir) =>
+    historyDir === dir || historyDir.startsWith(dir + path.sep) || dir.startsWith(historyDir + path.sep))
+) {
+  throw new Error(`备份目录不能落在受保护目录下：${historyDir}`);
 }
 
 function cleanName(value: any): string {
@@ -184,7 +170,7 @@ function progressFor(script: any): { states: number; slots: number; qq: string[]
   let dirs: fs.Dirent[] = [];
   try { dirs = fs.readdirSync(dataDir, { withFileTypes: true }); } catch { return result; }
   for (const d of dirs) {
-    if (!d.isDirectory()) continue;
+    if (!d.isDirectory() || RESERVED_DATA_DIRS.has(d.name)) continue;
     const dir = path.join(dataDir, d.name);
     const state = readJsonSafe(path.join(dir, "state.json"));
     if (state && (keys.has(String(state.theme || "")) || keys.has(String(state.scriptId || "")))) {
@@ -390,7 +376,7 @@ export function createPanelHandler(opts: PanelOptions = {}) {
   const needToken = typeof opts.token === "string";
   const checkHost = opts.hostCheck === true;
   const playerCtx = {
-    pluginDir, themesDir, dataDir, archiveDir, historyDir, memorySessionsDir,
+    pluginDir, themesDir, dataDir, archiveDir, historyDir,
     readIndex, onChanged: opts.onPlayerChanged,
   };
   return async function handle(req: http.IncomingMessage, res: http.ServerResponse): Promise<void> {
@@ -526,10 +512,10 @@ export function createPanelHandler(opts: PanelOptions = {}) {
       const text = String(body.text ?? "");
       const check = validateConfigText(text);
       if (!check.ok) { json(res, 200, { ok: false, stage: "设置", ...check }); return; }
-      // 只覆盖设置页开放编辑的字段；目录类字段保留原值，防止写到 data/archive/backups 之外的地方。
+      // 只覆盖设置页开放编辑的字段；目录类字段保留原值，防止写到 data/ 之外的地方、也避免绕过迁移。
       const current = readJsonSafe(configPath) || {};
       const next = Object.assign({}, current, JSON.parse(text));
-      for (const key of ["dataDir", "archiveDir", "backupDir"]) {
+      for (const key of ["dataDir", "archiveDir", "backupDir", "themeHistoryDir"]) {
         if (next[key] !== current[key]) next[key] = current[key];
       }
       const nextText = JSON.stringify(next, null, 2) + "\n";

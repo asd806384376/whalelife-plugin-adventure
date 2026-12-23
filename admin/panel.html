@@ -204,30 +204,30 @@
         <summary>设定备注（notes.md）· 可选，点开编辑</summary>
         <div class="notes-in">
           <textarea id="notes" placeholder="这个题材的设定、线索、人名、世界观笔记……存成同目录的 .notes.md，不影响引擎。"></textarea>
-          <div class="bar"><button class="primary" id="btnNotes">保存设定</button><span class="hint">设定文件与剧本一起备份，不进 data/archive/backups。</span></div>
+          <div class="bar"><button class="primary" id="btnNotes">保存设定</button><span class="hint">设定文件与剧本一起备份，放在 data/theme-history/ 下。</span></div>
           <div class="msg" id="notesMsg"></div>
         </div>
       </details>
     </div>
     <div id="tab-players" hidden>
       <div class="players-bar">
-        <input id="pSearch" placeholder="搜 QQ 号 / 昵称 / 剧本 id 或标题（只读查询用）">
+        <input id="pSearch" placeholder="搜 QQ 号 / 剧本 id 或标题（只读查询用）">
         <button id="pRefresh">刷新</button>
         <span class="hint" id="pSummary"></span>
       </div>
       <div class="table-wrap">
         <table id="pTable">
           <thead><tr>
-            <th>QQ / 昵称</th><th>剧本</th><th>当前节点</th><th>世界时间 / 阶段</th><th>体力 · 负重 · 伤口</th>
+            <th>玩家 QQ</th><th>剧本</th><th>当前节点</th><th>世界时间 / 阶段</th><th>体力 · 负重 · 伤口</th>
             <th>最后动过手</th><th>状态</th><th>这一局</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
       <div class="msg" id="pMsg"></div>
-      <p class="note">改前会把这个号的 data 目录整个备份到 theme-history/。刚还在玩（默认 10 分钟内动过手）的那局不让改，等一会儿再来。<br>
+      <p class="note">玩家只按 QQ 号显示（不读取宿主会话资料）。改前会把这个号的存档备份到 data/theme-history/。刚还在玩（默认 10 分钟内动过手）的那局不让改，等一会儿再来。<br>
         「放弃」把这一局清空但留着档位和抽签历史；「删除」连目录一起清掉。<br>
-        两个动作都会往 archive/summaries.jsonl 追加一句摘要，不会静默抹掉。</p>
+        两个动作都会往 data/archive/summaries.jsonl 追加一句摘要，不会静默抹掉。</p>
     </div>
     <div id="tab-settings" hidden>
       <div class="settings-wrap">
@@ -711,7 +711,7 @@ async function loadPlayers() {
 }
 function playerMatches(p, q) {
   if (!q) return true;
-  const hay = [p.qq, p.name, p.scriptId, p.scriptTitle, p.group, p.node].join(" ").toLowerCase();
+  const hay = [p.qq, p.name || "", p.scriptId, p.scriptTitle, p.group, p.node].join(" ").toLowerCase();
   return hay.includes(q.toLowerCase());
 }
 function flag(text, cls) {

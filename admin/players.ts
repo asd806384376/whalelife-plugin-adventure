@@ -1,14 +1,16 @@
 /* 玩家进度：后台只读查询 + 单局维护（删除 / 重开到开局 / 放弃）。
  * 规则：
- *  - 动手前先把 data/<qq>/ 整个备份到 theme-history/<时间戳>/data/<qq>/。
+ *  - 动手前先把 data/<qq>/ 整个备份到 data/theme-history/<时间戳>/data/<qq>/。
  *  - 刚还在玩（默认 10 分钟内动过手）的那局不许改，等一会儿再来。
- *  - 删除与放弃都往 archive/summaries.jsonl 追加一句摘要，不静默抹掉。
+ *  - 删除与放弃都往 data/archive/summaries.jsonl 追加一句摘要，不静默抹掉。
  *  - 写完通过 onChanged 让引擎丢掉内存里的旧会话，避免下次落盘把改动覆盖回去。
+ *  - 玩家只按 QQ 号显示，不读宿主会话文件；插件自己没记昵称时就只显示编号。
  */
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { storyRel, pathKeyOf } from "../scriptfiles.ts";
+import { RESERVED_DATA_DIRS } from "../storage.ts";
 import { worldOf, initWorldState, stageOfDay, stageLabel, meterDefs, meterValue, COUNTERS } from "../world.ts";
 import { bundleVersion } from "../manifest.ts";
 
@@ -18,7 +20,6 @@ export type PlayerContext = {
   dataDir: string;
   archiveDir: string;
   historyDir: string;
-  memorySessionsDir?: string;
   activeWindowMin?: number;
   readIndex: () => any;
   onChanged?: (qq: string) => void;
@@ -92,18 +93,6 @@ function scriptVersion(ctx: PlayerContext, script: any): string {
   } catch { return ""; }
 }
 
-/* 昵称：从记忆插件的会话标题里取，取不到就空着（只是方便认人，不参与逻辑）。 */
-function nicknameOf(ctx: PlayerContext, qq: string): string {
-  const dir = ctx.memorySessionsDir;
-  if (!dir) return "";
-  for (const name of [`qq-friend-${qq}`, `qq-group-${qq}`]) {
-    const data = readJson(path.join(dir, name, "session.json"));
-    const title = String(data?.title || "").trim();
-    if (title) return title.replace(/\s*(私聊|群聊|群)$/, "").trim();
-  }
-  return "";
-}
-
 /* 半开放剧本：把天数 / 阶段 / 世界状态 / 经历计数整理成面板能直接显示的样子。 */
 function worldOfState(theme: any, state: any): any {
   const world = worldOf(theme);
@@ -169,7 +158,7 @@ function playerFiles(ctx: PlayerContext, qq: string): string[] {
   return out;
 }
 
-/* 整个 QQ 目录备份到 theme-history/<stamp>/data/<qq>/，返回写下的文件路径。 */
+/* 整个 QQ 目录备份到 data/theme-history/<stamp>/data/<qq>/，返回写下的文件路径。 */
 export function backupPlayer(ctx: PlayerContext, qq: string): string[] {
   const src = qqDir(ctx, qq);
   if (!fs.existsSync(src)) return [];
@@ -202,7 +191,6 @@ function archiveRecord(ctx: PlayerContext, qq: string, state: any, reason: strin
   const node = String(state?.node || "开头");
   const record = {
     qq,
-    name: nicknameOf(ctx, qq),
     theme: title,
     scriptId,
     scriptPath: found?.script.path || state?.scriptPath || null,
@@ -244,7 +232,7 @@ export function listPlayers(ctx: PlayerContext): any {
   try { entries = fs.readdirSync(ctx.dataDir, { withFileTypes: true }); } catch { /* 没有 data 目录 */ }
   const players: any[] = [];
   for (const entry of entries) {
-    if (!entry.isDirectory()) continue;
+    if (!entry.isDirectory() || RESERVED_DATA_DIRS.has(entry.name)) continue;
     const qq = entry.name;
     const state = readJson(path.join(qqDir(ctx, qq), "state.json"));
     const slots = readJson(path.join(qqDir(ctx, qq), "slots.json"));
@@ -260,7 +248,6 @@ export function listPlayers(ctx: PlayerContext): any {
     const status = String(state?.status || (state?.theme ? "active" : "—"));
     players.push({
       qq,
-      name: nicknameOf(ctx, qq),
       hasState: !!state,
       scriptId: String(found?.script.id || ref || ""),
       scriptTitle: String(found?.script.title || state?.themeTitle || ""),
