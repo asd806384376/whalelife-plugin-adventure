@@ -2,7 +2,7 @@
 
 WhaleLife Node 插件。按 QQ 号各存一局：题材插拔、D100 判定、大白话指令、三到五档存档、闲置清理。
 
-安装位置：`plugins/adventure/`（放进 WhaleLife 宿主目录的 `plugins/` 下）
+安装位置：`D:\whalelife\plugins\adventure\`
 插件 ID：`adventure`（全小写字母、数字、连字符，无下划线）
 入口：`plugin.yaml` + `index.ts` 的 `apply(ctx)`
 
@@ -28,7 +28,7 @@ WhaleLife Node 插件。按 QQ 号各存一局：题材插拔、D100 判定、�
 | `maxSlots` | 档位数 3–5，默认 5 |
 | `rerollCost` | 重掷代价，默认扣 12 体力 |
 | `idleShelveDays` / `idlePurgeDays` | 2 天搁置、7 天清理 |
-| `dataDir` / `archiveDir` / `backupDir` | 默认都在本插件目录下的 `data/`、`archive/`、`backups/`，不写进 `plugins/` 根目录 |
+| `dataDir` / `archiveDir` / `backupDir` / `themeHistoryDir` | 默认全在插件自己的 `data/` 下：`data/`、`data/archive/`、`data/backups/`、`data/theme-history/`；插件根目录不再生成 `archive/`、`backups/`。旧版留在根目录的归档、备份会在启动时自动迁入 `data/`，已有内容不丢 |
 
 代码里没有写死任何 QQ 号或绝对地址。也可用 `ADVENTURE_DATA_DIR` 等环境变量覆盖目录，`ADVENTURE_SEED` 固定初始种子。
 
@@ -70,7 +70,7 @@ WhaleLife Node 插件。按 QQ 号各存一局：题材插拔、D100 判定、�
 - 搜刮的**场景句跟着站点走**：每一处写在节点的 `searchText`，翻什么由节点的 `searchLoot` 决定——不会出现「人在操场翻器材室，正文说踩楼板上三楼」。
 - 结局按经历判（救人数、线索数、进过的地界），到点条件不满足**不硬收尾**，只把差什么列出来。
 - `data/<QQ>/state.json` 存当前局，`slots.json` 存档位；只存节点、剧本 id/版本、种子、标记、身体加时间/状态元数据。后台「玩家进度」动过的会多一个 `adminEditedAt`，放弃过的是 `status: "abandoned"` + `abandonedFrom`（一句归档摘要）。
-- 超过 2 天没动标搁置，下次说话先问「接着玩还是重开」；超过 7 天**只在跑备份时**清掉，留一句摘要进 `archive/summaries.jsonl`；结局局永不清理；正在玩的局跳过。
+- 超过 2 天没动标搁置，下次说话先问「接着玩还是重开」；超过 7 天**只在跑备份时**清掉，留一句摘要进 `data/archive/summaries.jsonl`；结局局永不清理；正在玩的局跳过。
 
 ## 加题材
 
@@ -119,23 +119,23 @@ node --experimental-strip-types admin/server.ts
 - 「只校验」跑剧情 + 设定 + 清单三样，报错带**文件名**、剧本 id、行号和字段（设定文件的问题会写 `characters.json`，点不动光标但会列在原处）；「校验并保存」保存前跑与 `cli.ts --check` **同一份校验器**，校验不过就不写文件，保存后自动重建清单。
 - 「停用」只把当前剧本标成 `disabled: true`，不再被抽到，文件保留；「启用」去掉标记。停用有进度的剧本会先确认。
 - 「设置」页改 `config.json`：白名单（每行一个 QQ，留空=谁都能玩）、管理员（每行一个 QQ）、每人档位数（3-5）、重掷代价体力、搁置/清理天数。也能直接编辑配置原文，两边同步。保存前校验（档位范围、清理天数>搁置天数、QQ 号格式），报错给行号；**改完即时生效，不用重启宿主**。数据/归档/备份目录是固定路径，不在这里改。
-- 「玩家进度」页列出每一局：QQ 号（能查到会话标题的话顺带显示昵称）、玩的哪份剧本（标题 + `#剧本id`）、当前节点、体力·负重·伤口、最后动过手的时间（相对时间 + 几天没动）、是不是搁置了、有没有走到结局、存了几个档。**半开放剧本多一列「世界时间 / 阶段」**：第几天·哪个阶段、水位气温物资救援一行、攒下的经历、进过的地界。顶上搜索框可以按 QQ / 昵称 / 剧本 id / 标题 / 节点筛，只读查询用。`#players` 可直接开来这一页。
+- 「玩家进度」页列出每一局：玩家 QQ 号（不读取宿主会话文件或记忆资料，只按 QQ 号显示）、玩的哪份剧本（标题 + `#剧本id`）、当前节点、体力·负重·伤口、最后动过手的时间（相对时间 + 几天没动）、是不是搁置了、有没有走到结局、存了几个档。**半开放剧本多一列「世界时间 / 阶段」**：第几天·哪个阶段、水位气温物资救援一行、攒下的经历、进过的地界。顶上搜索框可以按 QQ / 剧本 id / 标题 / 节点筛，只读查询用。`#players` 可直接开来这一页。
 
 单局维护（就在「玩家进度」页每行右边）：
 
 - **重开到开局**：把这一局拉回剧本的 `start`，体力和伤口重置成剧本 `initial`，清掉标记和结局；**世界钟也回到开局时刻**（第 N 天、初始数值、经历清零）；档位、抽签历史、剧本版本都不动。适合卡在死节点或走不动的那局。
 - **放弃这局**：清空这一局（`theme` / `node` / 身体全清，`status: "abandoned"`），保留目录、档位和抽签历史——他下次来是新的一局，抽剧本的最近避让仍然作数。
-- **删除**：连 `data/<QQ>/` 整个目录一起删（含档位和历史），**只在 `archive/summaries.jsonl` 留一句摘要**，不静默抹掉。
+- **删除**：连 `data/<QQ>/` 整个目录一起删（含档位和历史），**只在 `data/archive/summaries.jsonl` 留一句摘要**，不静默抹掉。
 - 三个动作都会先弹确认，写清是哪个号、哪条线、当前节点；放弃和删除还会往归档追加一句，格式和闲置清理一致（带 `scriptId`）。
-- 动手前先把 `data/<QQ>/` 整个备份到 `theme-history/<时间戳>/data/<QQ>/`，返回结果里给出备份路径。
+- 动手前先把 `data/<QQ>/` 整个备份到 `data/theme-history/<时间戳>/data/<QQ>/`，返回结果里给出备份路径。
 - **刚还在玩的那局后台改不得**：`lastActiveAt` 在 10 分钟内（`ADVENTURE_ACTIVE_WINDOW_MIN` 可调）就按「正在玩」处理，三个按钮都变灰，接口也直接拒绝，免得盖掉玩家手上的进度。
 - 宿主内嵌运行时，改完会顺手把引擎内存里的旧会话丢掉（`engine.dropSession`），否则玩家下一句话会把旧进度重新落盘、把后台的改动覆盖回去。
 
 隔离与安全：
 
-- 面板写 `themes/`、`config.json`、`data/<QQ>/` 的单局存档、`archive/summaries.jsonl` 的追加行，以及 `data/` 之外、插件目录之外的宿主根目录 `theme-history/` 备份（可用 `ADVENTURE_THEME_HISTORY_DIR` 改）。`backups/` 仍然只读。
+- 面板写 `themes/`、`config.json`、`data/<QQ>/` 的单局存档、`data/archive/summaries.jsonl` 的追加行，以及 `data/theme-history/` 下的备份（可用 `ADVENTURE_THEME_HISTORY_DIR` 改）；不再往插件目录外写 `theme-history/`。`data/backups/` 仍然只读。
 - 每次保存/停用/新建/改配置/改单局前先备份旧文件；题材没有任何删除接口，不会删有进度的题材。
-- 设置页保存时目录类字段（`dataDir`/`archiveDir`/`backupDir`）一律保留原值，即使配置原文里改了也不写回——防止存档被挪到别处。
+- 设置页保存时目录类字段（`dataDir`/`archiveDir`/`backupDir`/`themeHistoryDir`）一律保留原值，即使配置原文里改了也不写回——防止存档被挪到别处。
 - 写路径做白名单校验，禁止 `..` 和绝对路径，越界直接拒绝；玩家进度接口的 QQ 参数只接受 `data/` 下的目录名，不接受路径片段。
 
 ## 自测

@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash, randomInt } from "node:crypto";
 import { storyRel, normalizeRel, pathKeyOf, parseRef } from "./scriptfiles.ts";
+import { resolveRuntimeDirs, RESERVED_DATA_DIRS } from "./storage.ts";
 import { LoreStore, bundleSig, bundleVersion, manifestEntry, entryBlock } from "./manifest.ts";
 import {
   worldOf, initWorldState, ensureWorldState, advanceWorld, worldLine, worldReport,
@@ -110,6 +111,7 @@ export class Config {
   dataDir: string;
   archiveDir: string;
   backupDir: string;
+  themeHistoryDir: string;
   themesDir: string;
 
   private overrides: Json;
@@ -129,13 +131,17 @@ export class Config {
     this.rerollCost = raw.rerollCost || { stamina: 12 };
     this.idleShelveDays = Number(raw.idleShelveDays ?? 2);
     this.idlePurgeDays = Number(raw.idlePurgeDays ?? 7);
-    const resolve = (value: string, env: string, fallback: string) => {
-      const chosen = process.env[env] || value || fallback;
-      return path.isAbsolute(chosen) ? chosen : path.resolve(this.pluginDir, chosen);
-    };
-    this.dataDir = resolve(raw.dataDir, "ADVENTURE_DATA_DIR", "data");
-    this.archiveDir = resolve(raw.archiveDir, "ADVENTURE_ARCHIVE_DIR", "archive");
-    this.backupDir = resolve(raw.backupDir, "ADVENTURE_BACKUP_DIR", "backups");
+    /* 默认全在插件自己的 data/ 下：data/、data/archive/、data/backups/、data/theme-history/。
+     * 旧版放插件根目录的 archive/、backups/ 会在首次启动时迁进 data/，不丢已有资料；
+     * 测试或调用方显式传目录覆盖时不迁移，免得动到真实目录。 */
+    const dirOverrides = ["dataDir", "archiveDir", "backupDir", "themeHistoryDir"].some(
+      (key) => (overrides as Json)[key] !== undefined,
+    );
+    const dirs = resolveRuntimeDirs(this.pluginDir, raw, process.env, { migrate: !dirOverrides });
+    this.dataDir = dirs.dataDir;
+    this.archiveDir = dirs.archiveDir;
+    this.backupDir = dirs.backupDir;
+    this.themeHistoryDir = dirs.themeHistoryDir;
     this.themesDir = path.join(this.pluginDir, "themes");
     this.sig = this.fileSig();
     for (const dir of [this.dataDir, this.archiveDir, this.backupDir]) {
@@ -576,7 +582,7 @@ export class SaveStore {
   listQq(): string[] {
     if (!fs.existsSync(this.dataDir)) return [];
     return fs.readdirSync(this.dataDir, { withFileTypes: true })
-      .filter((d) => d.isDirectory()).map((d) => d.name).sort();
+      .filter((d) => d.isDirectory() && !RESERVED_DATA_DIRS.has(d.name)).map((d) => d.name).sort();
   }
 
   deleteQq(qq: string): void {
@@ -611,7 +617,12 @@ export function runBackup(config: Config, store: SaveStore, active: Set<string>)
   const now = new Date();
   const stamp = now.toISOString().replace(/[-:T]/g, "").slice(0, 15);
   const backupRoot = path.join(config.backupDir, stamp);
-  if (fs.existsSync(store.dataDir)) copyDir(store.dataDir, path.join(backupRoot, "data"));
+  /* 备份现在放在 data/backups 里，只拷玩家存档目录；不能整个 data/ 递归拷自己。 */
+  if (fs.existsSync(store.dataDir)) {
+    for (const name of store.listQq()) {
+      copyDir(path.join(store.dataDir, name), path.join(backupRoot, "data", name));
+    }
+  }
 
   const seen = new Set<string>();
   for (const line of store.archiveLines()) {
