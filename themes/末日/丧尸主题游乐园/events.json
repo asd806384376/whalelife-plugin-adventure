@@ -1,0 +1,37 @@
+{
+  "id": "zombie-amusement-park",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "park-loop-broadcast",
+      "name": "循环广播",
+      "oneLine": "反复播放的闭园通知。",
+      "detail": "广播会定时重复“请游客留在原地”，但录音里混入了员工通道的门禁提示音。",
+      "tags": [
+        "广播",
+        "线索"
+      ],
+      "seeAlso": [
+        "world:park-protocol"
+      ]
+    },
+    {
+      "id": "park-costume-movement",
+      "name": "移动的演出服",
+      "oneLine": "主题区出现异常移动目标。",
+      "detail": "远处的演出服装沿巡游路线移动，动作与旧节目排练完全一致。靠近后才能判断里面是否有人。",
+      "tags": [
+        "遭遇"
+      ]
+    },
+    {
+      "id": "park-outer-lights",
+      "name": "外围救援灯",
+      "oneLine": "围栏外的救援信号。",
+      "detail": "救援车灯会按固定节奏闪烁，若园区出口灯同时亮起，外面的人会误判为园区仍在正常营业。",
+      "tags": [
+        "救援"
+      ]
+    }
+  ]
+}

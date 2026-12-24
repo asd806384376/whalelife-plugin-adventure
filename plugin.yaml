@@ -1,7 +1,8 @@
 id: adventure
 name: 文字冒险
-version: 0.1.4
-description: 按 QQ 号分局的文字冒险：题材插拔、D100 判定、大白话指令、存档与闲置清理。
+version: 0.1.5
+description: 按玩家分局（QQ 号 / 网页版 web-<名字>）的文字冒险：题材插拔、D100 判定、大白话指令、存档与闲置清理。
 repository: https://github.com/asd806384376/whalelife-plugin-adventure
 apiVersion: "1.0.0"
 depends: [web, tools]
+optionalDepends: [voice]

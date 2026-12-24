@@ -1,0 +1,973 @@
+{
+  "id": "supermarket-shelter",
+  "title": "超市安全屋",
+  "summary": "一间超市被改成临时安全屋，物资足够维持数日，真正失控的却是逐渐变化的人心。",
+  "intro": "卷帘门落下，货架被推成围墙。清点物资时，你发现同一箱罐头被登记了三次，而所有人都说自己没动过账本。",
+  "start": "start",
+  "draft": false,
+  "initial": {
+    "stamina": 82,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "卷帘门内",
+      "text": "卷帘门落下后，超市暂时成了安全屋。徐明拿着库存表宣布食物还能撑五天，唐棠却发现账本上的水和罐头数量对不上。",
+      "place": "store-floor",
+      "cast": [
+        "xu-ming",
+        "tang-tang"
+      ],
+      "lookup": [
+        "world:shelter-outbreak",
+        "world:shelter-rationing"
+      ],
+      "choices": [
+        {
+          "text": "从后仓库重新盘点物资",
+          "to": "stockroom"
+        },
+        {
+          "text": "先稳住卖场里争吵的人群",
+          "to": "shelter-hall"
+        },
+        {
+          "text": "沿员工通道查门禁记录",
+          "to": "staff-corridor"
+        },
+        {
+          "text": "上屋顶确认外界信号",
+          "to": "roof-stairs"
+        }
+      ]
+    },
+    "store-floor": {
+      "title": "卖场中央通道",
+      "text": "货架之间的中央通道暂时清空了。居民围着配给公告等待消息，徐明把仓库钥匙放在台面上，唐棠则坚持先登记伤者。",
+      "place": "store-floor",
+      "cast": [
+        "xu-ming",
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "回后仓库核对物资",
+          "to": "stockroom"
+        },
+        {
+          "text": "重新组织休息大厅的分配",
+          "to": "shelter-hall"
+        },
+        {
+          "text": "去员工通道查清货梯",
+          "to": "staff-corridor"
+        }
+      ]
+    },
+    "stockroom": {
+      "title": "后仓库",
+      "text": "货架上整齐码着罐头和饮用水，但地面有拖动货箱留下的痕迹。徐明坚持是盘点时挪动过位置。",
+      "place": "stockroom",
+      "cast": [
+        "xu-ming"
+      ],
+      "lookup": [
+        "events:shelter-hidden-rations"
+      ],
+      "choices": [
+        {
+          "text": "核对进货单与领用单",
+          "to": "inventory-office"
+        },
+        {
+          "text": "检查货箱底部是否被拆过",
+          "to": "freezer"
+        }
+      ]
+    },
+    "freezer": {
+      "title": "冷冻库",
+      "text": "冷冻库已经停止制冷，地面凝着一层薄水。货架后方有一扇通往后勤区的窄门，门把手上挂着员工储物柜钥匙。",
+      "place": "freezer",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "取下钥匙，从窄门去员工通道",
+          "to": "staff-corridor"
+        },
+        {
+          "text": "检查冷库排水沟，再回仓库",
+          "to": "stockroom"
+        }
+      ]
+    },
+    "inventory-office": {
+      "title": "库存办公室",
+      "text": "办公室的电脑断网，打印机里卡着一张未完成的领用单。签名栏写着负责人自己的名字。",
+      "place": "stockroom",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "核对库存记录",
+          "check": {
+            "label": "核对库存记录",
+            "attr": "perception",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "你发现一批物资被重复登记，真正的库存仍足够。",
+                "to": "ration-room"
+              },
+              "pass": {
+                "text": "你确认账本有问题，但还找不到是谁改的。",
+                "to": "manager-office"
+              },
+              "partial": {
+                "text": "打印机突然启动，惊动了仓库外的人。",
+                "to": "stockroom-intrusion",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "电脑硬盘损坏，记录无法恢复。",
+                "to": "loading-dock",
+                "status": {
+                  "stamina": -5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ration-room": {
+      "title": "分配间",
+      "text": "分配间墙上贴着每户的配给表。徐明终于承认，他把一部分物资单独留给了行动不便的老人，却没敢公开。",
+      "place": "stockroom",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "公开修订配给表",
+          "to": "ration-meeting"
+        },
+        {
+          "text": "把预留物资转移到休息大厅",
+          "to": "shelter-hall",
+          "status": {
+            "stamina": -2
+          }
+        }
+      ]
+    },
+    "stockroom-intrusion": {
+      "title": "仓库异响",
+      "text": "卷帘门外有人拖动货架。徐明关掉仓库灯，示意你从冷库侧门撤出。",
+      "place": "stockroom",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "从冷库侧门绕行",
+          "to": "freezer"
+        },
+        {
+          "text": "退回卖场组织防守",
+          "to": "shelter-hall"
+        }
+      ]
+    },
+    "shelter-hall": {
+      "title": "休息大厅",
+      "text": "休息大厅里有人要求公开背包检查，有人坚持先给孩子分食物。唐棠发现最激动的几个人都拿着同一种员工储物柜钥匙。",
+      "place": "shelter-hall",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "让每户代表参与公开分配",
+          "to": "ration-meeting"
+        },
+        {
+          "text": "先把老人和孩子转移到药品柜台旁",
+          "to": "pharmacy"
+        }
+      ]
+    },
+    "ration-meeting": {
+      "title": "公开分配会",
+      "text": "徐明把库存表投到墙上。有人指出几户人家被登记了两次，争吵很快变成互相指责。",
+      "place": "shelter-hall",
+      "cast": [
+        "xu-ming"
+      ],
+      "lookup": [
+        "world:shelter-rationing"
+      ],
+      "choices": [
+        {
+          "text": "控制现场并核对身份",
+          "check": {
+            "label": "控制现场并核对身份",
+            "attr": "will",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "人群安静下来，愿意按顺序重新登记。",
+                "to": "cashier"
+              },
+              "pass": {
+                "text": "争吵暂时停止，但有人拒绝登记。",
+                "to": "pharmacy"
+              },
+              "partial": {
+                "text": "现场发生推搡，货架被撞倒。",
+                "to": "crowd-injury",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "人群冲向物资区，必须撤到员工通道。",
+                "to": "staff-corridor",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "crowd-injury": {
+      "title": "倒塌的货架",
+      "text": "货架倒下砸伤一名居民。唐棠组织简单包扎，要求你先把人群从通道中疏散。",
+      "place": "shelter-hall",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "送伤者到药品柜台",
+          "to": "pharmacy"
+        },
+        {
+          "text": "打开员工通道分流人群",
+          "to": "staff-corridor"
+        }
+      ]
+    },
+    "pharmacy": {
+      "title": "药品柜台",
+      "text": "药品柜台后面有一只双钥匙急救箱。唐棠知道其中一把钥匙在经理办公室，另一把可能还在收银台。",
+      "place": "pharmacy",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "去收银台找第二把钥匙",
+          "to": "cashier"
+        },
+        {
+          "text": "先用柜台现有药品处理伤者",
+          "to": "pharmacy-care"
+        }
+      ]
+    },
+    "cashier": {
+      "title": "收银区",
+      "text": "收银台的抽屉被撬开，里面只剩一把小钥匙和几张员工餐券。玻璃门外有影子停留，却没有继续靠近。",
+      "place": "cashier",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "拿钥匙回药品柜台",
+          "to": "pharmacy-care"
+        },
+        {
+          "text": "从收银区侧门去地下装卸区",
+          "to": "loading-dock"
+        },
+        {
+          "text": "把闸机切换成手动模式",
+          "to": "rear-alley"
+        }
+      ]
+    },
+    "pharmacy-care": {
+      "title": "临时护理点",
+      "text": "伤者情况稳定下来，但药品柜台的库存已经见底。唐棠提出把剩余物资集中到休息大厅统一登记。",
+      "place": "pharmacy",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "带着登记表去经理办公室",
+          "to": "manager-office"
+        },
+        {
+          "text": "从后门去装卸区寻找补给",
+          "to": "loading-dock"
+        }
+      ]
+    },
+    "staff-corridor": {
+      "title": "员工通道",
+      "text": "员工通道的门禁记录显示，凌晨有人多次打开地下货梯。监控室的摄像头却在同一时段全部转向墙面。",
+      "place": "staff-corridor",
+      "cast": [
+        "xu-ming"
+      ],
+      "lookup": [
+        "events:shelter-hidden-rations"
+      ],
+      "choices": [
+        {
+          "text": "进入监控室恢复录像",
+          "to": "cctv-office"
+        },
+        {
+          "text": "去经理办公室查员工钥匙",
+          "to": "manager-office"
+        }
+      ]
+    },
+    "cctv-office": {
+      "title": "监控室",
+      "text": "录像里有一名穿员工制服的人把货箱推入地下货梯，但脸始终避开镜头。门禁日志显示使用的是已经注销的工牌。",
+      "place": "cctv-office",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "恢复被遮挡的监控画面",
+          "check": {
+            "label": "恢复被遮挡的监控画面",
+            "attr": "perception",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "画面恢复，能看清搬运者的鞋和工牌编号。",
+                "to": "manager-office"
+              },
+              "pass": {
+                "text": "只恢复了部分画面，但确认有人夜间搬货。",
+                "to": "loading-dock"
+              },
+              "partial": {
+                "text": "硬盘过热，录像机停止工作。",
+                "to": "staff-corridor",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "监控室门外传来撞击，你必须撤离。",
+                "to": "loading-dock",
+                "status": {
+                  "stamina": -6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "manager-office": {
+      "title": "经理办公室",
+      "text": "办公室里有两本员工名单，一本是正式排班，一本是手写的临时留宿名单。唐棠认出几个名字属于早已离开的人。",
+      "place": "manager-office",
+      "cast": [
+        "xu-ming"
+      ],
+      "lookup": [
+        "world:shelter-rationing"
+      ],
+      "choices": [
+        {
+          "text": "让徐明解释临时名单",
+          "to": "manager-confession"
+        },
+        {
+          "text": "拿钥匙去开地下货梯",
+          "to": "service-lift"
+        }
+      ]
+    },
+    "manager-confession": {
+      "title": "负责人坦白",
+      "text": "徐明承认有人把物资转移到地下装卸区，理由是那里有一辆能离开街区的冷藏货车。他不知道搬货的人是否还活着。",
+      "place": "manager-office",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "带唐棠去地下装卸区查清楚",
+          "to": "loading-dock"
+        },
+        {
+          "text": "把事实公开给所有居民",
+          "to": "ration-meeting"
+        }
+      ]
+    },
+    "service-lift": {
+      "title": "地下货梯",
+      "text": "货梯停在地下层，门缝里有手电光一闪而过。控制面板显示货梯需要手动复位。",
+      "place": "staff-corridor",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "复位货梯安全锁",
+          "check": {
+            "label": "复位货梯安全锁",
+            "attr": "strength",
+            "difficulty": 48,
+            "outcomes": {
+              "great": {
+                "text": "货梯平稳运行，你们安全抵达地下层。",
+                "to": "loading-dock"
+              },
+              "pass": {
+                "text": "货梯抖动几下后停稳。",
+                "to": "loading-dock",
+                "status": {
+                  "stamina": -2
+                }
+              },
+              "partial": {
+                "text": "货梯卡在半层，只能从侧梯爬出。",
+                "to": "generator-room",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "制动器失灵，必须退回员工通道。",
+                "to": "staff-corridor",
+                "status": {
+                  "stamina": -7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "roof-stairs": {
+      "title": "屋顶楼梯间",
+      "text": "楼梯间门被外侧铁条卡住。屋顶方向传来短促闪光，像是有人用手电回应。",
+      "place": "roof-stairs",
+      "cast": [
+        "tang-tang"
+      ],
+      "lookup": [
+        "events:shelter-roof-flare"
+      ],
+      "choices": [
+        {
+          "text": "撬开防火门上屋顶",
+          "to": "roof"
+        },
+        {
+          "text": "先从通风窗观察屋顶边缘",
+          "to": "stair-landing"
+        }
+      ]
+    },
+    "stair-landing": {
+      "title": "楼梯转角",
+      "text": "从通风窗能看见屋顶天线旁有一道人影。楼下也传来脚步声，留给你的时间不多。",
+      "place": "roof-stairs",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "打开被卡住的防火门",
+          "check": {
+            "label": "打开被卡住的防火门",
+            "attr": "strength",
+            "difficulty": 51,
+            "outcomes": {
+              "great": {
+                "text": "门被推开，通往屋顶的路线畅通。",
+                "to": "roof"
+              },
+              "pass": {
+                "text": "门只打开一条缝，你们侧身通过。",
+                "to": "roof",
+                "status": {
+                  "stamina": -2
+                }
+              },
+              "partial": {
+                "text": "铁条弹回，手臂撞在门框上。",
+                "to": "stair-injury",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "楼梯间门锁变形，只能退回卖场。",
+                "to": "store-floor",
+                "status": {
+                  "stamina": -4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "stair-injury": {
+      "title": "楼梯间擦伤",
+      "text": "手臂被门框划伤，简单包扎后仍能继续。屋顶的闪光已经停止。",
+      "place": "roof-stairs",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "继续上屋顶确认信号",
+          "to": "roof"
+        }
+      ]
+    },
+    "roof": {
+      "title": "超市屋顶",
+      "text": "屋顶上有一根旧天线和一块广告牌。远处闪光的人影不是救援队，而是另一栋楼里的幸存者。",
+      "place": "roof",
+      "cast": [
+        "tang-tang"
+      ],
+      "lookup": [
+        "world:shelter-signal"
+      ],
+      "choices": [
+        {
+          "text": "用天线发出标准求救信号",
+          "to": "antenna"
+        },
+        {
+          "text": "沿广告牌支架去隔壁楼顶",
+          "to": "billboard-bridge"
+        }
+      ]
+    },
+    "antenna": {
+      "title": "天线平台",
+      "text": "天线电源需要从发电机房接线。你可以先把信号发出去，也可以等确认街区没有危险再开灯。",
+      "place": "roof",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "判断信号节奏并回应",
+          "check": {
+            "label": "判断信号节奏并回应",
+            "attr": "perception",
+            "difficulty": 49,
+            "outcomes": {
+              "great": {
+                "text": "你发出标准信号，对方立即回应。",
+                "to": "signal-response"
+              },
+              "pass": {
+                "text": "信号不够清晰，但对方仍看见了灯光。",
+                "to": "roof-rescue"
+              },
+              "partial": {
+                "text": "手电电池接触不良，闪光中断。",
+                "to": "roof-danger",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "错误信号引来街道上的目标。",
+                "to": "roof-danger",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "signal-response": {
+      "title": "隔楼回应",
+      "text": "隔壁楼顶的幸存者用灯光指出后街有一条尚未堵死的巷道。唐棠确认那条路能通向超市后勤安全门。",
+      "place": "roof",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "下楼前往地下装卸区",
+          "to": "loading-dock"
+        },
+        {
+          "text": "沿广告牌支架直接去后街",
+          "to": "billboard-bridge"
+        }
+      ]
+    },
+    "roof-danger": {
+      "title": "屋顶暴露",
+      "text": "街道上的人影开始朝超市聚集。你必须熄灯并尽快从楼梯间撤回室内。",
+      "place": "roof",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "回到屋顶楼梯间",
+          "to": "roof-stairs"
+        },
+        {
+          "text": "沿支架去隔壁楼顶",
+          "to": "billboard-bridge"
+        }
+      ]
+    },
+    "billboard-bridge": {
+      "title": "广告牌支架",
+      "text": "广告牌支架连接着隔壁楼顶，但中间有一段松动的横梁。下方街道没有遮蔽物。",
+      "place": "roof",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "通过广告牌支架",
+          "check": {
+            "label": "通过广告牌支架",
+            "attr": "move",
+            "difficulty": 57,
+            "outcomes": {
+              "great": {
+                "text": "你稳住身体，安全抵达后街平台。",
+                "to": "rear-alley"
+              },
+              "pass": {
+                "text": "你通过了，但丢下了部分物资。",
+                "to": "signal-response",
+                "status": {
+                  "stamina": -3
+                }
+              },
+              "partial": {
+                "text": "横梁晃动，你滑落到下方平台。",
+                "to": "roof-danger",
+                "status": {
+                  "stamina": -8
+                }
+              },
+              "fail": {
+                "text": "支架断裂，只能退回屋顶。",
+                "to": "roof",
+                "status": {
+                  "stamina": -10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "loading-dock": {
+      "title": "地下装卸区",
+      "text": "地下装卸区里停着一辆冷藏货车，车厢门从里面被锁住。地上散落着几张重复领用单，后街安全门就在坡道尽头。",
+      "place": "loading-dock",
+      "cast": [
+        "xu-ming"
+      ],
+      "lookup": [
+        "events:shelter-night-knock"
+      ],
+      "choices": [
+        {
+          "text": "检查货车车厢，确认里面是否有人",
+          "to": "truck-check"
+        },
+        {
+          "text": "先修复发电机，为安全门供电",
+          "to": "generator-room"
+        },
+        {
+          "text": "清开坡道，直接去后街安全门",
+          "to": "rear-alley"
+        }
+      ]
+    },
+    "truck-check": {
+      "title": "冷藏货车",
+      "text": "车厢里传出敲击声。里面有两名被困居民，他们说有人告诉他们“物资要先送出去”，却把他们锁在了车里。",
+      "place": "loading-dock",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "打开冷藏车厢门",
+          "check": {
+            "label": "打开冷藏车厢门",
+            "attr": "strength",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "门锁被撬开，两名居民获救。",
+                "to": "rear-alley"
+              },
+              "pass": {
+                "text": "门被打开，但其中一人需要搀扶。",
+                "to": "rear-alley",
+                "status": {
+                  "stamina": -2
+                }
+              },
+              "partial": {
+                "text": "锁扣弹开时划伤手掌。",
+                "to": "truck-injury",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "车门卡死，只能先从驾驶室找备用拉杆。",
+                "to": "generator-room",
+                "status": {
+                  "stamina": -4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "truck-injury": {
+      "title": "货车旁包扎",
+      "text": "唐棠替你简单包扎。获救居民指向车头，说备用拉杆就在驾驶座下方。",
+      "place": "loading-dock",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "从驾驶室取出备用拉杆",
+          "to": "rear-alley"
+        }
+      ]
+    },
+    "generator-room": {
+      "title": "发电机房",
+      "text": "发电机还能运行，但燃料不足以同时支持冷库、照明和通信。你必须选一项优先供电。",
+      "place": "generator-room",
+      "cast": [
+        "xu-ming"
+      ],
+      "lookup": [
+        "world:shelter-signal"
+      ],
+      "choices": [
+        {
+          "text": "重新接入发电机输出线路",
+          "check": {
+            "label": "重新接入发电机输出线路",
+            "attr": "perception",
+            "difficulty": 54,
+            "outcomes": {
+              "great": {
+                "text": "线路接通，电力稳定，你决定先用天线确认救援方向。",
+                "to": "roof-rescue"
+              },
+              "pass": {
+                "text": "线路接通但只能维持一处设备。",
+                "to": "cold-storage-choice"
+              },
+              "partial": {
+                "text": "保险丝烧断，你必须手动切换旁路。",
+                "to": "generator-bypass",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "发电机过载停机，只能改走后街。",
+                "to": "rear-alley",
+                "status": {
+                  "stamina": -6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cold-storage-choice": {
+      "title": "冷库供电选择",
+      "text": "冷库恢复制冷后，剩余食物能多保存一天，但安全门仍然只能手动开启。",
+      "place": "generator-room",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "让居民搬运物资，从后街步行撤离",
+          "to": "rear-alley"
+        },
+        {
+          "text": "关闭冷库，把电力转给安全门",
+          "to": "loading-dock"
+        }
+      ]
+    },
+    "roof-rescue": {
+      "title": "屋顶求救回应",
+      "text": "天线收到断续回应，救援队愿意在后街接应，但要求你们用灯光标出安全门位置。",
+      "place": "roof",
+      "cast": [
+        "tang-tang"
+      ],
+      "choices": [
+        {
+          "text": "打开后街照明并带人前往",
+          "to": "rear-alley"
+        },
+        {
+          "text": "派一人留守屋顶继续联络",
+          "to": "signal-response"
+        }
+      ]
+    },
+    "generator-bypass": {
+      "title": "手动旁路",
+      "text": "旁路开关藏在机房地沟里。你必须在积水接近电缆前完成切换。",
+      "place": "generator-room",
+      "cast": [
+        "xu-ming"
+      ],
+      "choices": [
+        {
+          "text": "完成手动旁路接线",
+          "check": {
+            "label": "完成手动旁路接线",
+            "attr": "will",
+            "difficulty": 56,
+            "outcomes": {
+              "great": {
+                "text": "旁路接通，安全门电锁恢复。",
+                "to": "rear-alley"
+              },
+              "pass": {
+                "text": "电锁只恢复了几秒，足够开门。",
+                "to": "loading-dock",
+                "status": {
+                  "stamina": -2
+                }
+              },
+              "partial": {
+                "text": "积水溅到接线板，切换失败。",
+                "to": "generator-room",
+                "status": {
+                  "stamina": -7
+                }
+              },
+              "fail": {
+                "text": "机房必须弃守，你们改走坡道。",
+                "to": "loading-dock",
+                "status": {
+                  "stamina": -10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rear-alley": {
+      "title": "后街巷道",
+      "text": "后街巷道被两辆废车堵住一半。门外有人敲门，节奏与货车车厢里的一模一样。远处救援灯已经转向这里。",
+      "place": "rear-alley",
+      "cast": [
+        "tang-tang"
+      ],
+      "lookup": [
+        "events:shelter-night-knock",
+        "world:shelter-signal"
+      ],
+      "choices": [
+        {
+          "text": "清开后街出口",
+          "check": {
+            "label": "清开后街出口",
+            "attr": "strength",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "废车被推开，救援队能直接进入。",
+                "to": "ending-evac"
+              },
+              "pass": {
+                "text": "只清出一条窄路，人员可以徒步通过。",
+                "to": "ending-holdout"
+              },
+              "partial": {
+                "text": "车门被撞开，队伍被迫分散。",
+                "to": "ending-truck",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "出口再次堵死，只能退回超市。",
+                "to": "ending-holdout",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ending-evac": {
+      "title": "分批撤离",
+      "text": "居民按名单分批走出安全门。徐明把修订后的库存表交给救援队，唐棠带着伤者先上车。",
+      "place": "service-gate",
+      "ending": "安全撤离"
+    },
+    "ending-holdout": {
+      "title": "守住安全屋",
+      "text": "你们没有立即离开，而是把安全门加固，重新建立值守和配给制度。超市成了街区里一个可以继续运作的据点。",
+      "place": "store-floor",
+      "ending": "建立临时据点"
+    },
+    "ending-truck": {
+      "title": "货车突围",
+      "text": "货车撞开后街的障碍物，车厢里的居民和一部分幸存者终于抵达救援点。超市的物资没能全部带走，但人活了下来。",
+      "place": "rear-alley",
+      "ending": "货车突围"
+    }
+  }
+}

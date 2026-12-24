@@ -1,0 +1,39 @@
+{
+  "id": "doomsday-highrise-descent",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "highrise-radio-call",
+      "name": "断续的楼内广播",
+      "oneLine": "广播系统传来不完整求救信息。",
+      "detail": "广播每隔一段时间重复一串楼层号，最后总会多出一个不存在的楼层。",
+      "tags": [
+        "线索"
+      ],
+      "seeAlso": [
+        "world:highrise-fire-system"
+      ]
+    },
+    {
+      "id": "highrise-stair-impact",
+      "name": "楼梯间撞击",
+      "oneLine": "消防门后出现连续撞击。",
+      "detail": "撞击声会沿楼梯井传播，无法判断声音来自哪一层；门把手却在缓慢转动。",
+      "tags": [
+        "遭遇"
+      ]
+    },
+    {
+      "id": "highrise-roof-signal",
+      "name": "屋顶灯光回应",
+      "oneLine": "楼外救援人员回应屋顶信号。",
+      "detail": "救援灯以两短一长的节奏闪烁，表示他们已经看到屋顶，但还不能确认平台是否安全。",
+      "tags": [
+        "救援"
+      ],
+      "seeAlso": [
+        "world:highrise-rescue"
+      ]
+    }
+  ]
+}

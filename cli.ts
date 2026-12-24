@@ -1,6 +1,7 @@
 /* 本地自测，不参与宿主运行。
  * node --experimental-strip-types cli.ts --selftest
  * node --experimental-strip-types cli.ts --check
+ * node --experimental-strip-types cli.ts --verify     交稿前用：重建清单 + 整包校验
  * node --experimental-strip-types cli.ts 12345 "换个题材 丧尸"
  */
 import fs from "node:fs";
@@ -38,15 +39,23 @@ function pathToEnding(engine: AdventureEngine, s: any): number[] | null {
     visited.add(id);
     const node = nodes[id];
     if (node.ending) return acc;
+    /* 先走不用掷骰的普通选项（必到），再试要判定的选项——免得自测被连续掷骰失败绕回原地。 */
+    const options: { i: number; c: any; risky: boolean }[] = [];
     for (let i = 0; i < (node.choices || []).length; i++) {
       const c = node.choices[i];
       const req = c.require || {};
       if (req.flag && !(s.flags || []).includes(req.flag)) continue;
+      if (req.notFlag && (s.flags || []).includes(req.notFlag)) continue;
+      options.push({ i, c, risky: !!(c.check || c.gamble) });
+    }
+    options.sort((a, b) => Number(a.risky) - Number(b.risky));
+    for (const { i, c } of options) {
       for (const t of targets(c)) {
         const found = walk(t, acc.concat(i + 1));
         if (found) return found;
       }
     }
+    visited.delete(id); // 只挡当前路径上的环，别的分支还能再走到这里
     return null;
   };
 
@@ -71,9 +80,9 @@ function selftest(): boolean {
 function runSelftest(engine: AdventureEngine): boolean {
   const qq = "node-selftest";
   const steps = [
-    "开始", "换个题材", "换个题材 丧尸", "我选 1", "存个档",
+    "开始", "换个题材", "换个题材 丧尸", "普通", "不听", "我选 1", "存个档",
     "我选 3", "重掷", "读档", "看看档", "我这局玩到哪了", "/save",
-    "继续", "换个题材", "重开一局", "不玩了",
+    "继续", "换个题材", "算了", "重开一局", "不玩了",
   ];
   const failures: string[] = [];
   const rolls: Record<string, number> = {};
@@ -92,6 +101,8 @@ function runSelftest(engine: AdventureEngine): boolean {
 
   const qq2 = "node-selftest-ending";
   engine.handle(qq2, "换个题材 丧尸");
+  engine.handle(qq2, "普通");
+  engine.handle(qq2, "不听");
   let last = "";
   for (let i = 0; i < 20; i++) {
     const s = (engine as any).getSession(qq2);
@@ -110,6 +121,27 @@ function runSelftest(engine: AdventureEngine): boolean {
 const args = process.argv.slice(2);
 if (args.includes("--check")) {
   const problems = checkAllThemes(here);
+  const errors = problems.filter((p) => !p.startsWith("提示 "));
+  console.log(problems.length ? problems.join("\n") : "全部剧本校验通过");
+  if (!errors.length && problems.length) console.log("\n只有提示，没有错误。");
+  process.exit(errors.length ? 1 : 0);
+} else if (args.includes("--verify")) {
+  /* 写本子时交稿前跑这一条：先按设定文件重建清单（清单不手写），再整包校验。 */
+  const themesDir = path.join(here, "themes");
+  try {
+    const index = JSON.parse(fs.readFileSync(path.join(themesDir, "index.json"), "utf8"));
+    for (const group of index.categories || []) {
+      for (const script of group.scripts || []) {
+        const rel = String(script.path || "").replace(/\/+$/, "");
+        if (!rel) continue;
+        if (!fs.existsSync(path.join(themesDir, rel, "story.json"))) continue;
+        try { rebuildManifest(themesDir, rel, String(script.id || "")); } catch { /* 清单重建失败交给下面的校验报 */ }
+      }
+    }
+  } catch { /* 索引坏了交给 checkAllThemes 报 */ }
+  const onlyArg = args[args.indexOf("--verify") + 1];
+  const only = onlyArg && !onlyArg.startsWith("--") ? onlyArg : undefined;
+  const problems = checkAllThemes(here, { verify: true, only });
   const errors = problems.filter((p) => !p.startsWith("提示 "));
   console.log(problems.length ? problems.join("\n") : "全部剧本校验通过");
   if (!errors.length && problems.length) console.log("\n只有提示，没有错误。");
@@ -172,5 +204,5 @@ if (args.includes("--check")) {
 } else if (args[0] && args[1]) {
   console.log(engine.handle(args[0], args.slice(1).join(" ")));
 } else {
-  console.log("用法：cli.ts <qq> <消息> | --check | --selftest");
+  console.log("用法：cli.ts <qq> <消息> | --check | --verify | --selftest");
 }

@@ -13,14 +13,38 @@
     "wounds": []
   },
   "items": {
-    "water": {"name": "矿泉水", "load": 1},
-    "biscuit": {"name": "压缩饼干", "load": 1},
-    "bandage": {"name": "绷带", "load": 1},
-    "battery": {"name": "电池", "load": 1},
-    "flare": {"name": "信号弹", "load": 1},
-    "medkit": {"name": "急救包", "load": 2},
-    "pharmacy_key": {"name": "药房钥匙", "load": 0},
-    "the_end_key": {"name": "改装触发器", "load": 1}
+    "water": {
+      "name": "矿泉水",
+      "load": 1
+    },
+    "biscuit": {
+      "name": "压缩饼干",
+      "load": 1
+    },
+    "bandage": {
+      "name": "绷带",
+      "load": 1
+    },
+    "battery": {
+      "name": "电池",
+      "load": 1
+    },
+    "flare": {
+      "name": "信号弹",
+      "load": 1
+    },
+    "medkit": {
+      "name": "急救包",
+      "load": 2
+    },
+    "pharmacy_key": {
+      "name": "药房钥匙",
+      "load": 0
+    },
+    "the_end_key": {
+      "name": "改装触发器",
+      "load": 1
+    }
   },
   "loot": {
     "pharmacy": {
@@ -30,14 +54,23 @@
           "min": 1,
           "max": 40,
           "text": "药柜最下层还有急救包和一卷绷带，钥匙就插在锁孔里。",
-          "items": ["medkit", "bandage", "pharmacy_key"],
-          "setFlag": ["has_pharmacy_key"]
+          "items": [
+            "medkit",
+            "bandage",
+            "pharmacy_key"
+          ],
+          "setFlag": [
+            "has_pharmacy_key"
+          ]
         },
         {
           "min": 41,
           "max": 75,
           "text": "大部分格子都空了，只剩一瓶矿泉水和一卷绷带。",
-          "items": ["water", "bandage"]
+          "items": [
+            "water",
+            "bandage"
+          ]
         },
         {
           "min": 76,
@@ -54,21 +87,34 @@
           "min": 1,
           "max": 20,
           "text": "器械箱的夹层里卡着一枚改装触发器，是给信号发射器定位用的。",
-          "items": ["the_end_key"],
-          "setFlag": ["has_the_end_key"]
+          "items": [
+            "the_end_key"
+          ],
+          "setFlag": [
+            "has_the_end_key"
+          ]
         },
         {
           "min": 21,
           "max": 45,
           "text": "柜子里有电池、一支信号弹，还有没拆封的绷带。",
-          "items": ["battery", "flare", "bandage"],
-          "setFlag": ["has_flare"]
+          "items": [
+            "battery",
+            "flare",
+            "bandage"
+          ],
+          "setFlag": [
+            "has_flare"
+          ]
         },
         {
           "min": 46,
           "max": 80,
           "text": "只找到半瓶矿泉水和一包压缩饼干。",
-          "items": ["water", "biscuit"]
+          "items": [
+            "water",
+            "biscuit"
+          ]
         },
         {
           "min": 81,
@@ -83,7 +129,9 @@
     "triage": {
       "title": "分诊大厅",
       "place": "triage-hall",
-      "lookup": ["events:quake-night"],
+      "lookup": [
+        "events:quake-night"
+      ],
       "text": [
         "分诊台后面没人。地上拖着一道已经发黑的血痕，从大门一直延伸到走廊深处。",
         "应急灯每隔几秒闪一下。药房的门虚掩着，走廊尽头是急诊留观区。"
@@ -114,13 +162,21 @@
             "difficulty": 55,
             "good": {
               "text": "门后是间没被翻过的值班室，桌上还有半箱补给。",
-              "items": ["bandage", "water"],
+              "items": [
+                "bandage",
+                "water"
+              ],
               "to": "corridor"
             },
             "bad": {
-              "text": "门后站着一个穿白大褂的东西，它离你太近了。",
-              "status": {"stamina": -18, "addWound": ["arm"]},
-              "to": "ward_threat"
+              "text": "门后站着一个穿白大褂的东西，你被逼得退进旁边的治疗室。",
+              "status": {
+                "stamina": -18,
+                "addWound": [
+                  "arm"
+                ]
+              },
+              "to": "wounded"
             }
           }
         }
@@ -129,10 +185,15 @@
     "corridor": {
       "title": "急诊走廊",
       "place": "er-corridor",
-      "lookup": ["locations:observation"],
+      "lookup": [
+        "locations:observation"
+      ],
       "text": "急诊走廊两侧的帘子全拉着，有几张床还在轻轻晃。走廊尽头通往二楼手术室，右手边是处置室。",
       "choices": [
-        {"text": "去二楼手术室", "to": "surgery"},
+        {
+          "text": "去二楼手术室",
+          "to": "surgery"
+        },
         {
           "text": "检查输液架后面的动静",
           "check": {
@@ -145,13 +206,18 @@
             "failTo": "ward_threat"
           }
         },
-        {"text": "退回分诊大厅", "to": "triage"}
+        {
+          "text": "退回分诊大厅",
+          "to": "triage"
+        }
       ]
     },
     "ward_threat": {
       "title": "留观区",
       "place": "observation",
-      "lookup": ["events:ward-outbreak"],
+      "lookup": [
+        "events:ward-outbreak"
+      ],
       "text": "留观区里挤着几个穿病号服的东西，听见动静后一起转过头。最近的一个离你只有三步。",
       "choices": [
         {
@@ -174,8 +240,8 @@
             "difficulty": 60,
             "text": "铁架砸偏了，但足够你从旁边冲过去。",
             "to": "corridor",
-            "failText": "它抓住了输液架，另一只手挠在你肩上。",
-            "failTo": "wounded"
+            "failText": "它抓住了输液架，你松手撞进旁边的处置室。",
+            "failTo": "supply_room"
           }
         },
         {
@@ -184,8 +250,24 @@
             "label": "挤过去",
             "attr": "will",
             "difficulty": 60,
-            "good": {"text": "你贴着床栏挤过去，只蹭破了一点皮。", "items": ["bandage", "water"], "to": "corridor"},
-            "bad": {"text": "一只脚踝被拽住了，你挣开时听见骨头响了一声。", "status": {"stamina": -15, "addWound": ["leg"]}, "to": "wounded"}
+            "good": {
+              "text": "你贴着床栏挤过去，撞开侧门冲进处置室，只蹭破了一点皮。",
+              "items": [
+                "bandage",
+                "water"
+              ],
+              "to": "supply_room"
+            },
+            "bad": {
+              "text": "一只脚踝被拽住了，你挣开时听见骨头响了一声。",
+              "status": {
+                "stamina": -15,
+                "addWound": [
+                  "leg"
+                ]
+              },
+              "to": "wounded"
+            }
           }
         }
       ]
@@ -193,17 +275,34 @@
     "wounded": {
       "title": "治疗室",
       "place": "treatment-room",
-      "cast": ["shen-qing"],
+      "cast": [
+        "shen-qing"
+      ],
       "text": "你躲进一间治疗室，把门顶住。血把袖子黏在皮肤上，腿也有点发软。",
       "choices": [
-        {"text": "咬牙包扎一下", "status": {"stamina": 8, "removeWound": ["arm", "leg"]}, "to": "surgery"},
-        {"text": "不管了，继续往楼上走", "to": "surgery"}
+        {
+          "text": "咬牙包扎一下",
+          "status": {
+            "stamina": 8,
+            "removeWound": [
+              "arm",
+              "leg"
+            ]
+          },
+          "to": "surgery"
+        },
+        {
+          "text": "不管了，直接走楼梯上楼",
+          "to": "stairwell"
+        }
       ]
     },
     "surgery": {
       "title": "二楼手术室",
       "place": "or-2f",
-      "cast": ["liu-yisheng"],
+      "cast": [
+        "liu-yisheng"
+      ],
       "text": "二楼手术室的门半开着，无影灯还亮着一盏。器械柜锁着，旁边的消防通道通往天台。",
       "choices": [
         {
@@ -215,11 +314,16 @@
             "text": "柜门弹开，里面有几包没拆的敷料和一支手电。",
             "to": "supply_room",
             "failText": "柜门没开，你的手指被划了一道。",
-            "failStatus": {"stamina": -8},
+            "failStatus": {
+              "stamina": -8
+            },
             "failTo": "supply_room"
           }
         },
-        {"text": "走消防通道上楼", "to": "stairwell"}
+        {
+          "text": "走消防通道上楼",
+          "to": "stairwell"
+        }
       ]
     },
     "supply_room": {
@@ -227,14 +331,23 @@
       "place": "supply-room",
       "text": "处置室里堆着没来得及清理的推车，柜子半开。窗外能看见医院后门的救护车。",
       "choices": [
-        {"text": "翻柜子", "loot": "supply", "to": "stairwell"},
-        {"text": "不翻了，直接上楼", "to": "stairwell"}
+        {
+          "text": "翻柜子",
+          "loot": "supply",
+          "to": "stairwell"
+        },
+        {
+          "text": "不翻了，直接上二楼",
+          "to": "surgery"
+        }
       ]
     },
     "stairwell": {
       "title": "消防通道",
       "place": "fire-stair",
-      "lookup": ["locations:mortuary"],
+      "lookup": [
+        "locations:mortuary"
+      ],
       "text": "消防通道的灯全灭了。往上是天台，铁梯上落着一层灰；往下是地下停尸间。",
       "choices": [
         {
@@ -252,7 +365,10 @@
             "failTo": "collapsed"
           }
         },
-        {"text": "走楼梯绕上去", "to": "roof"}
+        {
+          "text": "走楼梯绕上去",
+          "to": "roof"
+        }
       ]
     },
     "collapsed": {
@@ -260,20 +376,32 @@
       "place": "fire-stair",
       "text": "你从半层高的地方摔下来，膝盖先着地。铁梯还在头顶晃，灰往下掉。",
       "choices": [
-        {"text": "拖着腿往天台挪", "to": "roof"},
-        {"text": "靠墙坐下，等天亮", "to": "ending_alone"}
+        {
+          "text": "拖着腿往天台挪",
+          "to": "roof"
+        },
+        {
+          "text": "靠墙坐下，等天亮",
+          "to": "ending_alone"
+        }
       ]
     },
     "roof": {
       "title": "天台",
       "place": "roof",
-      "cast": ["menwei"],
-      "lookup": ["events:ambulance-rule"],
+      "cast": [
+        "menwei"
+      ],
+      "lookup": [
+        "events:ambulance-rule"
+      ],
       "text": "天台上停着一辆报废的救护车，远处城区没有一盏灯。楼下开始有东西聚过来。",
       "choices": [
         {
           "text": "装好改装触发器，让救援确认坐标",
-          "require": {"flag": "has_the_end_key"},
+          "require": {
+            "flag": "has_the_end_key"
+          },
           "check": {
             "label": "发坐标",
             "attr": "will",
@@ -286,16 +414,10 @@
         },
         {
           "text": "点亮信号弹",
-          "require": {"flag": "has_flare"},
-          "check": {
-            "label": "发信号",
-            "attr": "will",
-            "difficulty": 45,
-            "text": "红光升起来，远处楼顶回了三下。",
-            "to": "ending_escape",
-            "failText": "信号弹只冒了一串火星。",
-            "failTo": "ending_alone"
-          }
+          "require": {
+            "flag": "has_flare"
+          },
+          "to": "ending_escape"
         },
         {
           "text": "用救护车后视镜反光",
@@ -305,8 +427,8 @@
             "difficulty": 70,
             "text": "你对着远处晃了三下镜子，对面有人举起了手电。",
             "to": "ending_escape",
-            "failText": "天色暗下去，没有人看见。",
-            "failTo": "ending_alone"
+            "failText": "天色暗下去，没有人看见。你退回天台，再想别的办法。",
+            "failTo": "roof"
           }
         },
         {
@@ -315,15 +437,33 @@
             "label": "赌一把",
             "attr": "will",
             "difficulty": 75,
-            "good": {"text": "你落在车顶，车里的钥匙居然还插着。", "items": ["water", "medkit"], "to": "ending_escape"},
-            "bad": {"text": "车顶是空的，下面全是它们。", "status": {"stamina": -30, "addWound": ["chest"]}, "to": "ending_infected"}
+            "good": {
+              "text": "你落在车顶，车里的钥匙居然还插着。",
+              "items": [
+                "water",
+                "medkit"
+              ],
+              "to": "ending_escape"
+            },
+            "bad": {
+              "text": "车顶是空的，下面全是它们。",
+              "status": {
+                "stamina": -30,
+                "addWound": [
+                  "chest"
+                ]
+              },
+              "to": "ending_infected"
+            }
           }
         }
       ]
     },
     "ending_escape": {
       "title": "冲出医院",
-      "lookup": ["locations:rear-gate"],
+      "lookup": [
+        "locations:rear-gate"
+      ],
       "text": "你发动救护车，从后门撞了出去。后视镜里，医院的大楼还亮着那盏应急灯。\n你活下来了。",
       "ending": "开车冲出医院",
       "choices": []

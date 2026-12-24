@@ -23,6 +23,8 @@ export type Validation = {
 
 const ATTRS = new Set(["move", "climb", "stealth", "fight", "strength", "flee", "will", "perception"]);
 const TIERS = ["great", "pass", "partial", "fail"];
+/* --verify 自查：固定模板句一律不许出现（写在任何节点的正文/选项里都算）。 */
+const TEMPLATE_PHRASES = ["·另一侧", "沿主通道调查现场", "整理现有线索，前往最后现场", "你选择了更谨慎的办法"];
 
 type Frame = { kind: "obj" | "arr"; path: string; index: number };
 
@@ -164,7 +166,7 @@ function targetsOf(choice: any): { to: string; field: string }[] {
  * loreIds 是设定文件里的 id 集合：给了就校验 cast / lookup 指向，不给只校验写法。 */
 export function validateThemeText(
   text: string,
-  opts: { draft?: boolean; scriptId?: string; loreIds?: Record<string, Set<string>> } = {},
+  opts: { draft?: boolean; scriptId?: string; loreIds?: Record<string, Set<string>>; verify?: boolean; rel?: string } = {},
 ): Validation {
   const problems: Problem[] = [];
   const lines = jsonLineMap(text);
@@ -202,6 +204,20 @@ export function validateThemeText(
 
   const sid = String(opts.scriptId || theme.id || "").trim();
   const withSid = (p: Problem): Problem => ({ ...p, scriptId: p.scriptId || sid || undefined });
+  if (theme.body !== undefined && typeof theme.body !== "boolean") {
+    add("body", "body 只能是 true 或 false（旧写法；新剧本请用 noHealthBar）");
+  }
+  if (theme.genre !== undefined && (typeof theme.genre !== "string" || !theme.genre.trim())) {
+    add("genre", "genre 要写一个非空的分类名（新分类，别和现有分类重名）");
+  }
+  for (const key of ["oneLife", "noHealthBar"]) {
+    if (theme[key] !== undefined && typeof theme[key] !== "boolean") {
+      add(key, `${key} 只能是 true 或 false`);
+    }
+  }
+  if (theme.deathEnding !== undefined && (typeof theme.deathEnding !== "string" || !theme.deathEnding.trim())) {
+    add("deathEnding", "deathEnding 要写死亡结局节点的 id");
+  }
   if (theme.id !== undefined && !/^[a-z0-9-]+$/.test(String(theme.id))) {
     add("id", "id 只能用小写字母、数字、连字符，不能有下划线");
   }
@@ -260,6 +276,25 @@ export function validateThemeText(
     if (node.ending) {
       if (!String(node.ending).trim()) add(`${base}.ending`, "ending 名不能为空");
       endings.add(id);
+    }
+    if (node.death !== undefined && typeof node.death !== "boolean") {
+      add(`${base}.death`, "death 只能是 true 或 false：标 true 表示这是死亡结局节点");
+    }
+    if (node.rescueOnHigh !== undefined) {
+      const rr = node.rescueOnHigh;
+      if (!isObj(rr)) add(`${base}.rescueOnHigh`, "rescueOnHigh 必须是对象，例如 {\"min\": 90, \"event\": \"rescued\"}");
+      else {
+        const min = Number(rr.min);
+        if (!Number.isInteger(min) || min < 1 || min > 100) {
+          add(`${base}.rescueOnHigh.min`, "min 是 D100 掷出值门槛，必须是 1-100 的整数");
+        }
+        const ev = String(rr.event || "").trim();
+        if (!ev) add(`${base}.rescueOnHigh.event`, "event 要写救援事件节点的 id");
+        else if (!nodeIds.has(ev)) add(`${base}.rescueOnHigh.event`, `指向不存在的节点 ${ev}`);
+        else if (nodes[ev] && nodes[ev].ending) {
+          add(`${base}.rescueOnHigh.event`, `救援节点 ${ev} 是结局节点：救援要跳去能继续玩的节点，不能是结局`);
+        } else link(id, ev); // 救援跳转也是真实的边，救援节点不算孤岛
+      }
     }
     if (node.onEnter !== undefined && !isObj(node.onEnter)) add(`${base}.onEnter`, "onEnter 必须是对象");
     /* 节点只写引用：cast 是人物 id，lookup 是 "类别:id"。设定原文一概不进来。 */
@@ -437,6 +472,133 @@ export function validateThemeText(
         else link(id, target.to);
       }
     }
+  }
+
+  /* 一条命剧本必须找得到死亡结局：写了 deathEnding、节点标了 death:true，或结局名带「死/亡」。 */
+  if (theme.oneLife === true) {
+    const declared = String(theme.deathEnding || "").trim();
+    if (declared && !endings.has(declared)) add("deathEnding", `deathEnding 指向的 ${declared} 不是结局节点`);
+    const deathWord = /死|亡|殒|丧|没命|完蛋|毙|绝命|葬/;
+    const hasDeath = [...endings].some((id) =>
+      nodes[id].death === true || id === declared ||
+      deathWord.test(`${nodes[id].ending || ""}${nodes[id].title || ""}`));
+    if (!hasDeath) {
+      add("deathEnding", "oneLife 剧本需要一个死亡结局节点：写 deathEnding，或给死亡结局节点加 \"death\": true（或结局名里带「死/亡」）");
+    }
+  }
+
+  /* ---------- --verify 追加的自查项（交稿前检查） ---------- */
+  if (opts.verify && !draft) {
+    /* 1. 孤岛节点：从 start 沿选项图走不到的节点 */
+    if (!worldMode && theme.start && nodeIds.has(String(theme.start))) {
+      const seen = new Set<string>();
+      const queue = [String(theme.start)];
+      while (queue.length) {
+        const cur = queue.shift()!;
+        if (seen.has(cur)) continue;
+        seen.add(cur);
+        for (const next of reverse.get(cur) || []) queue.push(next);
+      }
+      for (const id of nodeIds) {
+        if (!seen.has(id)) {
+          add(`nodes["${id}"]`, `孤岛节点：从起点出发的选项图里走不到这个节点（没有任何选项指过去）`);
+        }
+      }
+    }
+
+    /* 2. 同一个节点里两条选项指向同一个节点（收窄：两条选项所有档的目标集合完全一样才报） */
+    for (const [id, node] of Object.entries(nodes)) {
+      if (!isObj(node) || !Array.isArray(node.choices)) continue;
+      const choices = node.choices;
+      const keyOfChoice = (c: any): string => {
+        const tos = [...new Set(targetsOf(c).map((t) => t.to))].sort();
+        return tos.join(" + ");
+      };
+      const keys = choices.map(keyOfChoice);
+      for (let j = 0; j < keys.length; j++) {
+        if (!keys[j]) continue;
+        for (let i = 0; i < j; i++) {
+          if (keys[i] === keys[j]) {
+            add(`nodes["${id}"].choices[${j}]`,
+              `第 ${i + 1} 条和第 ${j + 1} 条选项所有档都落到同一组节点（${keys[j]}）：两条选项得有区别`);
+          }
+        }
+      }
+    }
+
+    /* 3. 顶层 items 登记了、全本没有 loot 或 gamble 的 items 发出去 */
+    const given = new Set<string>();
+    for (const table of Object.values(loot)) {
+      const bands = Array.isArray((table as any)?.bands) ? (table as any).bands : [];
+      for (const band of bands) {
+        for (const it of Array.isArray(band?.items) ? band.items : []) given.add(String(it));
+      }
+    }
+    for (const node of Object.values(nodes)) {
+      if (!isObj(node) || !Array.isArray(node.choices)) continue;
+      for (const c of node.choices) {
+        if (!isObj(c) || !isObj(c.gamble)) continue;
+        for (const side of ["good", "bad"]) {
+          const items = isObj(c.gamble[side]) && Array.isArray(c.gamble[side].items) ? c.gamble[side].items : [];
+          for (const it of items) given.add(String(it));
+        }
+      }
+    }
+    for (const [key, def] of Object.entries(items)) {
+      if (!given.has(key)) {
+        add(`items["${key}"]`,
+          `顶层 items 里的「${String((def as any)?.name || key)}」（${key}）全本没有用 loot 或 gamble 的 items 发出去；要么补进掉落/搏一把，要么删掉`);
+      }
+    }
+
+    /* 4. 怪谈必须留一次 rescueOnHigh，判定至少 6 处 */
+    const rel = String(opts.rel || "").replace(/\\/g, "/");
+    const isKaidan = String(theme.genre || "").trim() === "怪谈" || rel.startsWith("怪谈/");
+    if (isKaidan) {
+      const hasRescue = Object.values(nodes).some((n: any) => isObj(n) && isObj(n.rescueOnHigh));
+      if (!hasRescue) {
+        add("rescueOnHigh", "怪谈要留一次骰子救援：至少一个会掷骰的节点要挂 rescueOnHigh");
+      }
+      let judgeCount = 0;
+      for (const node of Object.values(nodes)) {
+        if (!isObj(node) || !Array.isArray(node.choices)) continue;
+        for (const c of node.choices) {
+          if (isObj(c) && (isObj(c.check) || isObj(c.gamble))) judgeCount++;
+        }
+      }
+      if (judgeCount < 6) {
+        add("nodes", `怪谈至少要有 6 处判定（check / gamble），现在只有 ${judgeCount} 处`);
+      }
+    }
+
+    /* 5. 模板句命中就报 */
+    const joinKey = (parent: string, key: string): string => {
+      const safe = /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key);
+      return parent ? `${parent}${safe ? "." + key : `["${key}"]`}` : safe ? key : `["${key}"]`;
+    };
+    const scan = (value: any, pathSoFar: string) => {
+      if (typeof value === "string") {
+        const phrase = TEMPLATE_PHRASES.find((p) => value.includes(p));
+        if (phrase) {
+          const field = pathSoFar || "(根节点)";
+          const line = lineOf(field);
+          problems.push({
+            line, field,
+            message: `模板句「${phrase}」：别用固定句式填内容，这一段的正文/选项要按当前场景重写`,
+            scriptId: opts.scriptId,
+          });
+        }
+        return;
+      }
+      if (Array.isArray(value)) {
+        value.forEach((v, i) => scan(v, `${pathSoFar}[${i}]`));
+        return;
+      }
+      if (isObj(value)) {
+        for (const [k, v] of Object.entries(value)) scan(v, joinKey(pathSoFar, k));
+      }
+    };
+    scan(theme, "");
   }
 
   /* ---------- 世界钟、阶段表、事件池、条件结局 ---------- */
@@ -856,12 +1018,30 @@ export function validateConfigText(text: string): Validation {
       Number(cfg.idlePurgeDays) <= Number(cfg.idleShelveDays)) {
     add("idlePurgeDays", "清理天数必须大于搁置天数，否则刚标搁置就会被清掉");
   }
+  /* 朗读用本机 TTS：手填地址/音色可选；留空走自动探测。这里只校验格式，不写死任何地址或音色。 */
+  if (cfg.tts !== undefined) {
+    const t = cfg.tts;
+    if (!t || typeof t !== "object" || Array.isArray(t)) {
+      add("tts", "必须是对象，例如 {\"url\":\"\",\"voice\":\"\"}");
+    } else {
+      if (t.url !== undefined && typeof t.url !== "string") add("tts.url", "手填地址必须是字符串（留空走自动探测）");
+      else if (typeof t.url === "string" && t.url.trim() && !/^(?:https?:\/\/)?[^\s/]+(?::\d+)?(?:\/[^\s]*)?$/i.test(t.url.trim())) {
+        add("tts.url", "手填地址格式不对，应像 http://主机:端口 这样（留空走自动探测）");
+      }
+      if (t.voice !== undefined && typeof t.voice !== "string") add("tts.voice", "音色 id 必须是字符串（留空由服务决定）");
+      if (t.outputDevice !== undefined) {
+        if (typeof t.outputDevice !== "string") add("tts.outputDevice", "输出设备名必须是字符串（留空走系统默认）");
+        else if (t.outputDevice.trim().length > 200) add("tts.outputDevice", "输出设备名太长了（最多 200 字）");
+        else if (/[\r\n\t]/.test(t.outputDevice)) add("tts.outputDevice", "输出设备名不能带换行或制表符");
+      }
+    }
+  }
 
   return { ok: problems.length === 0, problems };
 }
 
 /* 宿主命令行 --check 用：逐个剧本校验，错误带上剧本 id 和路径。 */
-export function checkAllThemes(pluginDir: string): string[] {
+export function checkAllThemes(pluginDir: string, opts: { verify?: boolean; only?: string } = {}): string[] {
   const themesDir = path.join(pluginDir, "themes");
   const indexPath = path.join(themesDir, "index.json");
   const out: string[] = [];
@@ -879,7 +1059,8 @@ export function checkAllThemes(pluginDir: string): string[] {
     for (const script of group.scripts || []) {
       const rel = normalizeRel(script.path);
       if (!rel) continue;
-      const result = checkScriptBundle(themesDir, rel, String(script.id || ""));
+      if (opts.only && String(script.id || "") !== opts.only && rel !== normalizeRel(opts.only)) continue;
+      const result = checkScriptBundle(themesDir, rel, String(script.id || ""), opts);
       for (const p of result.errors) out.push(`${p.file || rel}: ${formatProblem(p)}`);
       for (const p of result.warns) out.push(`提示 ${p.file || rel}: ${formatProblem(p)}`);
     }
@@ -1096,7 +1277,7 @@ export function inlineLoreProblems(
 /* 整包校验：剧情 + 设定 + 清单 + 跨文件引用。
  * errors 让 --check 失败；warns 只提示（比如设定里的人物还没进剧情）。 */
 export function checkScriptBundle(
-  themesDir: string, rel: string, scriptId: string,
+  themesDir: string, rel: string, scriptId: string, opts: { verify?: boolean } = {},
 ): { errors: FileProblem[]; warns: FileProblem[] } {
   const errors: FileProblem[] = [];
   const warns: FileProblem[] = [];
@@ -1110,7 +1291,7 @@ export function checkScriptBundle(
   }
 
   const ids = loreIdIndex(themesDir, r);
-  for (const p of validateThemeText(storyText, { scriptId, loreIds: ids }).problems) {
+  for (const p of validateThemeText(storyText, { scriptId, loreIds: ids, verify: opts.verify, rel: r }).problems) {
     errors.push({ ...p, file: storyFile });
   }
 

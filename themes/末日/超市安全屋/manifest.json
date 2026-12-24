@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "storyId": "supermarket-shelter",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "shelter-outbreak",
+          "name": "城市感染扩散",
+          "oneLine": "超市周边灾情背景。"
+        },
+        {
+          "id": "shelter-rationing",
+          "name": "物资分配规则",
+          "oneLine": "安全屋的资源制度。"
+        },
+        {
+          "id": "shelter-signal",
+          "name": "救援联络情况",
+          "oneLine": "外界救援的可行方式。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "xu-ming",
+          "name": "徐明",
+          "oneLine": "安全屋临时负责人。"
+        },
+        {
+          "id": "tang-tang",
+          "name": "唐棠",
+          "oneLine": "负责照看老人和孩子的志愿者。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "store-floor",
+          "name": "超市卖场",
+          "oneLine": "临时安全屋的主要生活区。"
+        },
+        {
+          "id": "stockroom",
+          "name": "后仓库",
+          "oneLine": "储备食品与饮用水的仓库。"
+        },
+        {
+          "id": "freezer",
+          "name": "冷冻库",
+          "oneLine": "超市冷藏与冷冻区域。"
+        },
+        {
+          "id": "cashier",
+          "name": "收银区",
+          "oneLine": "顾客出入口与收银台。"
+        },
+        {
+          "id": "pharmacy",
+          "name": "药品柜台",
+          "oneLine": "超市内的小型药品柜台。"
+        },
+        {
+          "id": "staff-corridor",
+          "name": "员工通道",
+          "oneLine": "连接办公室、仓库与后勤区的走廊。"
+        },
+        {
+          "id": "cctv-office",
+          "name": "监控室",
+          "oneLine": "监控与门禁中心。"
+        },
+        {
+          "id": "manager-office",
+          "name": "经理办公室",
+          "oneLine": "超市负责人办公区域。"
+        },
+        {
+          "id": "roof-stairs",
+          "name": "屋顶楼梯间",
+          "oneLine": "通往屋顶的消防楼梯。"
+        },
+        {
+          "id": "roof",
+          "name": "超市屋顶",
+          "oneLine": "可以向周边街区发出信号的高处。"
+        },
+        {
+          "id": "loading-dock",
+          "name": "地下装卸区",
+          "oneLine": "超市货车进出和垃圾清运的区域。"
+        },
+        {
+          "id": "generator-room",
+          "name": "发电机房",
+          "oneLine": "超市备用电力系统所在区域。"
+        },
+        {
+          "id": "shelter-hall",
+          "name": "临时休息大厅",
+          "oneLine": "居民集中休息和登记的区域。"
+        },
+        {
+          "id": "rear-alley",
+          "name": "后街巷道",
+          "oneLine": "超市后方的狭窄车辆通道。"
+        },
+        {
+          "id": "service-gate",
+          "name": "后勤安全门",
+          "oneLine": "后街巷道尽头的员工安全门。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "shelter-hidden-rations",
+          "name": "重复的领用单",
+          "oneLine": "物资账目出现异常。"
+        },
+        {
+          "id": "shelter-night-knock",
+          "name": "夜间敲门",
+          "oneLine": "安全门外有人求助。"
+        },
+        {
+          "id": "shelter-roof-flare",
+          "name": "屋顶闪光",
+          "oneLine": "附近楼顶出现信号。"
+        }
+      ]
+    }
+  }
+}

@@ -241,8 +241,8 @@
           }
         },
         {
-          "text": "独自离开",
-          "to": "street"
+          "text": "独自离开，回到楼梯间",
+          "to": "stairs"
         }
       ]
     },
@@ -329,8 +329,8 @@
           }
         },
         {
-          "text": "从后门绕去医院方向",
-          "to": "street"
+          "text": "从后门钻进小巷绕去医院方向",
+          "to": "alley"
         }
       ]
     },
@@ -351,10 +351,11 @@
         },
         {
           "text": "记下路线，拿走车钥匙",
-          "to": "street",
+          "to": "alley",
           "setFlag": [
             "has_car_key"
-          ]
+          ],
+          "loot": "store-key"
         }
       ]
     },
@@ -552,8 +553,8 @@
           "to": "triage"
         },
         {
-          "text": "记下位置，之后前往住院部",
-          "to": "triage"
+          "text": "记下位置，直接前往住院部",
+          "to": "ward"
         }
       ]
     },
@@ -770,7 +771,12 @@
         },
         {
           "text": "拿到门禁卡后独自前往负一层",
-          "to": "basement"
+          "check": {
+            "difficulty": 55,
+            "to": "basement",
+            "failText": "独自下楼时，防火门后的撞击声比想象中更近。",
+            "failTo": "basement-breach"
+          }
         }
       ]
     },
@@ -1239,6 +1245,24 @@
       ],
       "ending": true,
       "choices": []
+    }
+  },
+  "loot": {
+    "store-key": {
+      "label": "拿车钥匙",
+      "bands": [
+        {
+          "min": 1,
+          "max": 100,
+          "text": "送货员把车钥匙塞进你手里，又把通往侧门的小巷指给你看。",
+          "items": [
+            "car_key"
+          ],
+          "setFlag": [
+            "has_car_key"
+          ]
+        }
+      ]
     }
   }
 }

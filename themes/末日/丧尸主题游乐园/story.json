@@ -1,0 +1,847 @@
+{
+  "id": "zombie-amusement-park",
+  "title": "丧尸主题游乐园",
+  "summary": "封园后的丧尸主题乐园里，工作人员仍穿着制服巡场，但有些演员不再需要化妆。",
+  "intro": "园区广播播放着欢快的入场音乐。大门已经落锁，售票亭里却亮着灯，广播员欢迎“最后一批游客”。",
+  "start": "start",
+  "draft": false,
+  "initial": {
+    "stamina": 82,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "检票口",
+      "text": "园区广播仍在播放入园提示，检票闸机却全部落锁。林夏从员工通道露面，方博则指着远处的巡游车队：它们正在没有驾驶员的情况下缓慢移动。",
+      "place": "front-gate",
+      "cast": [
+        "lin-xia"
+      ],
+      "lookup": [
+        "world:park-outbreak",
+        "events:park-loop-broadcast"
+      ],
+      "choices": [
+        {
+          "text": "跟林夏走员工后台，寻找广播控制室",
+          "to": "dressing-room"
+        },
+        {
+          "text": "穿过巡游主街，从电玩城绕行",
+          "to": "parade-street"
+        },
+        {
+          "text": "登上单轨站台，尝试控制列车",
+          "to": "monorail-platform"
+        },
+        {
+          "text": "去急救站确认是否还有幸存者",
+          "to": "first-aid"
+        }
+      ]
+    },
+    "dressing-room": {
+      "title": "化妆间",
+      "text": "化妆台上摆着半干的血浆颜料，几张工牌被整齐排成一列。林夏认出其中一张属于昨晚已经离园的同事。",
+      "place": "backstage",
+      "cast": [
+        "lin-xia"
+      ],
+      "lookup": [
+        "events:park-costume-movement"
+      ],
+      "choices": [
+        {
+          "text": "拿走员工工牌，去广播室核对排班",
+          "to": "sound-booth",
+          "status": {
+            "stamina": -2
+          }
+        },
+        {
+          "text": "检查衣柜后的员工暗门",
+          "to": "wardrobe-passage"
+        }
+      ]
+    },
+    "wardrobe-passage": {
+      "title": "衣柜暗门",
+      "text": "衣柜背后的窄门通向道具仓库。门缝里塞着一张巡游路线图，路线终点被红笔圈了起来。",
+      "place": "backstage",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "沿暗门进入道具仓库",
+          "to": "prop-store"
+        },
+        {
+          "text": "退回化妆间，从正门走",
+          "to": "sound-booth"
+        }
+      ]
+    },
+    "sound-booth": {
+      "title": "广播控制室",
+      "text": "控制台仍有电，监控画面里四个主题区都出现了相同的巡游队列。林夏说，关闭音乐只能让游客安静，无法让巡游车停下。",
+      "place": "sound-booth",
+      "cast": [
+        "lin-xia"
+      ],
+      "lookup": [
+        "world:park-protocol"
+      ],
+      "choices": [
+        {
+          "text": "辨认正确的调度线路",
+          "check": {
+            "label": "辨认正确的调度线路",
+            "attr": "perception",
+            "difficulty": 48,
+            "outcomes": {
+              "great": {
+                "text": "你找到巡游系统的独立控制回路。",
+                "to": "prop-store"
+              },
+              "pass": {
+                "text": "你切断了音乐，但巡游车仍在移动。",
+                "to": "prop-store"
+              },
+              "partial": {
+                "text": "你误关了一个主题区的照明，摸黑摸索耗费体力。",
+                "to": "staff-code",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "警报声惊动了附近的感染者。",
+                "to": "sound-alarm",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "staff-code": {
+      "title": "员工集合暗号",
+      "text": "广播发出三短一长的集合信号。几分钟后，员工通道另一头亮起手电，有人回应了暗号。",
+      "place": "backstage",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "带回应者一起去维护场",
+          "to": "service-yard"
+        },
+        {
+          "text": "让对方留在门后，自己先去道具仓库",
+          "to": "prop-store"
+        }
+      ]
+    },
+    "sound-alarm": {
+      "title": "误触警报",
+      "text": "红色警示灯沿走廊逐个亮起，巡游队列突然改变方向，朝广播控制室靠近。你必须从备用门离开。",
+      "place": "sound-booth",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "从线缆检修口撤到道具仓库",
+          "to": "prop-store"
+        },
+        {
+          "text": "冲进员工集合通道",
+          "to": "staff-code"
+        }
+      ]
+    },
+    "prop-store": {
+      "title": "道具仓库",
+      "text": "仓库里堆着可移动布景和一台液压升降机。方博发现升降机还能工作，足以把沉重的布景推到巡游主街上。",
+      "place": "prop-store",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "把布景推上主街，制造阻隔",
+          "to": "parade-street",
+          "status": {
+            "stamina": -4
+          }
+        },
+        {
+          "text": "把升降机开到维护场",
+          "to": "service-yard"
+        }
+      ]
+    },
+    "parade-street": {
+      "title": "巡游主街",
+      "text": "巡游车停在路中央，车载音响自动播放主题曲。几个穿着吉祥物服装的身影沿路线缓慢转弯，完全不受路障影响。",
+      "place": "parade-street",
+      "cast": [
+        "fang-bo"
+      ],
+      "lookup": [
+        "events:park-costume-movement"
+      ],
+      "choices": [
+        {
+          "text": "进入电玩城，利用独立电源制造诱饵",
+          "to": "arcade"
+        },
+        {
+          "text": "绕过巡游车，从餐饮区穿行",
+          "to": "food-court"
+        }
+      ]
+    },
+    "arcade": {
+      "title": "电玩城",
+      "text": "电玩城仍有备用电源。机器屏幕轮流亮起，像是有人在远程输入同一串指令。",
+      "place": "arcade",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "恢复电玩城分区电源",
+          "check": {
+            "label": "恢复电玩城分区电源",
+            "attr": "will",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "机器声浪盖过了脚步声，你们获得安全通道。",
+                "to": "arcade-power"
+              },
+              "pass": {
+                "text": "只有一半机器亮起，仍足以分散注意。",
+                "to": "arcade-power"
+              },
+              "partial": {
+                "text": "电源短路，烟雾迫使你们退到后门。",
+                "to": "food-court",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "警报响起，出口被堵。",
+                "to": "arcade-lockdown",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "arcade-power": {
+      "title": "街机诱饵",
+      "text": "整排街机同时播放胜利音效，巡游队列果然转向电玩城。餐饮区方向暂时空了出来。",
+      "place": "arcade",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "趁空档穿过餐饮区",
+          "to": "food-court"
+        },
+        {
+          "text": "从维修梯直达员工维护场",
+          "to": "service-yard"
+        }
+      ]
+    },
+    "arcade-lockdown": {
+      "title": "电玩城封闭",
+      "text": "防火卷帘落下，把你们和主通道隔开。方博发现卷帘底部留有检修口。",
+      "place": "arcade",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "钻过检修口进入餐饮区",
+          "to": "food-court",
+          "status": {
+            "stamina": -3
+          }
+        },
+        {
+          "text": "撬开侧墙维护门",
+          "to": "service-yard"
+        }
+      ]
+    },
+    "food-court": {
+      "title": "餐饮区",
+      "text": "冷库门外散落着空水桶，燃气阀门被人关到一半。林夏在员工留言板上找到一张后勤车辆钥匙领用单。",
+      "place": "food-court",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "检查冷库与后勤钥匙",
+          "to": "cold-store"
+        },
+        {
+          "text": "关闭燃气后去卸货区",
+          "to": "loading-bay"
+        }
+      ]
+    },
+    "cold-store": {
+      "title": "冷库",
+      "text": "冷库里有一名受困员工，门锁被冻住。里面的应急灯还亮着，但空气正在变冷。",
+      "place": "food-court",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "打开冷库卡死的门锁",
+          "check": {
+            "label": "打开冷库卡死的门锁",
+            "attr": "strength",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "门锁被撬开，受困员工跟上你们。",
+                "to": "loading-bay"
+              },
+              "pass": {
+                "text": "锁舌松动，门被勉强拉开。",
+                "to": "loading-bay"
+              },
+              "partial": {
+                "text": "工具滑脱，手臂被金属边缘划伤。",
+                "to": "cold-store-injury",
+                "status": {
+                  "stamina": -7
+                }
+              },
+              "fail": {
+                "text": "门框变形，必须改走卸货区。",
+                "to": "loading-bay",
+                "status": {
+                  "stamina": -5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "cold-store-injury": {
+      "title": "冷库外伤",
+      "text": "手掌被划开，简单包扎后仍能活动。受困员工告诉你，后勤维护场有一辆牵引车。",
+      "place": "food-court",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "带人去维护场",
+          "to": "service-yard"
+        }
+      ]
+    },
+    "loading-bay": {
+      "title": "卸货区",
+      "text": "升降门外是员工停车场。停车场上有救援灯光，但两辆货车挡住了出口。",
+      "place": "loading-bay",
+      "cast": [
+        "fang-bo"
+      ],
+      "lookup": [
+        "events:park-outer-lights"
+      ],
+      "choices": [
+        {
+          "text": "推开货车之间的窄门",
+          "to": "service-yard"
+        },
+        {
+          "text": "沿排水渠检修道绕行",
+          "to": "canal-walk"
+        }
+      ]
+    },
+    "monorail-platform": {
+      "title": "单轨站台",
+      "text": "列车停在站台外侧，车门半开。轨道信号灯在红与绿之间反复切换，站台下方传来敲击声。",
+      "place": "monorail-platform",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "进入信号室查看控制台",
+          "to": "signal-room"
+        },
+        {
+          "text": "沿检修梯下到轨道旁",
+          "to": "engine-room"
+        }
+      ]
+    },
+    "signal-room": {
+      "title": "信号室",
+      "text": "信号室的控制台提示前方道岔未锁定。若直接启动列车，车厢会驶向尚未检查的高架区段。",
+      "place": "signal-room",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "重新锁定高架道岔",
+          "check": {
+            "label": "重新锁定高架道岔",
+            "attr": "perception",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "道岔锁定，检修桥落下。",
+                "to": "engine-room"
+              },
+              "pass": {
+                "text": "道岔稳定下来，但控制台无法再启动列车。",
+                "to": "bridge-detour"
+              },
+              "partial": {
+                "text": "系统进入手动模式，你需要绕行。",
+                "to": "bridge-detour",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "列车轻微滑动，站台边缘被撞坏。",
+                "to": "signal-danger",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "signal-danger": {
+      "title": "站台险情",
+      "text": "列车车轮擦过站台边缘，碎片飞溅。你们退到检修梯下方，必须放弃从站台直接离开。",
+      "place": "monorail-platform",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "从轨道下方进入检修库",
+          "to": "engine-room"
+        }
+      ]
+    },
+    "bridge-detour": {
+      "title": "高架绕行道",
+      "text": "检修桥无法落下，只能沿高架外侧的窄道走。护栏松动，远处巡游车队正在经过下方。",
+      "place": "monorail-platform",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "通过高架窄道",
+          "check": {
+            "label": "通过高架窄道",
+            "attr": "move",
+            "difficulty": 58,
+            "outcomes": {
+              "great": {
+                "text": "你稳稳通过了缺口。",
+                "to": "engine-room"
+              },
+              "pass": {
+                "text": "你通过了窄道，但丢下一只背包。",
+                "to": "engine-room",
+                "status": {
+                  "stamina": -3
+                }
+              },
+              "partial": {
+                "text": "脚下打滑，撞伤膝盖。",
+                "to": "bridge-injury",
+                "status": {
+                  "stamina": -8
+                }
+              },
+              "fail": {
+                "text": "护栏断裂，你只能退回员工通道。",
+                "to": "service-yard",
+                "status": {
+                  "stamina": -5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "bridge-injury": {
+      "title": "高架擦伤",
+      "text": "膝盖撞在金属护栏上，疼痛让步伐变慢。检修库就在前方。",
+      "place": "monorail-platform",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "扶着护栏继续到检修库",
+          "to": "engine-room",
+          "status": {
+            "stamina": -3
+          }
+        }
+      ]
+    },
+    "engine-room": {
+      "title": "列车检修库",
+      "text": "检修库里有一辆维护车，燃料表只剩一格。方博说可以短距离牵引，也能把它的电池拆下来给门禁供电。",
+      "place": "engine-room",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "启动维护车去维护场",
+          "to": "service-yard"
+        },
+        {
+          "text": "拆下电池，步行走检修桥",
+          "to": "canal-walk",
+          "status": {
+            "stamina": -4
+          }
+        }
+      ]
+    },
+    "first-aid": {
+      "title": "急救站",
+      "text": "急救站门口贴着临时隔离通知。里面有人敲门，却没有回应询问。林夏认出这是园区医疗组的暗号。",
+      "place": "first-aid",
+      "cast": [
+        "lin-xia"
+      ],
+      "lookup": [
+        "events:park-costume-movement"
+      ],
+      "choices": [
+        {
+          "text": "先确认敲门者身份",
+          "to": "triage"
+        },
+        {
+          "text": "绕到隔离室外侧观察",
+          "to": "quarantine"
+        }
+      ]
+    },
+    "triage": {
+      "title": "分诊台",
+      "text": "分诊台有两份名单：一份是受伤员工，一份是被要求“单独观察”的人员。名单上的人数对不上。",
+      "place": "first-aid",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "按名单逐个核对",
+          "to": "quarantine"
+        },
+        {
+          "text": "拿走医疗物资清单去物资间",
+          "to": "supply-room"
+        }
+      ]
+    },
+    "quarantine": {
+      "title": "隔离室",
+      "text": "隔离室的观察窗内有人影站着不动，门外的通风指示灯却显示室内气压正在变化。",
+      "place": "quarantine",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "判断隔离室是否仍安全",
+          "check": {
+            "label": "判断隔离室是否仍安全",
+            "attr": "will",
+            "difficulty": 54,
+            "outcomes": {
+              "great": {
+                "text": "你确认对方仍能清晰回应，对方用暗号指出后门位置。",
+                "to": "quarantine-check"
+              },
+              "pass": {
+                "text": "你没有开门，但拿到了物资间钥匙。",
+                "to": "supply-room"
+              },
+              "partial": {
+                "text": "门锁反弹，警报短促响起。",
+                "to": "triage",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "室内撞击门板，必须立即撤离。",
+                "to": "medical-retreat",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "quarantine-check": {
+      "title": "隔离室回应",
+      "text": "门内传来正确的医疗组暗号。一个受伤的员工说明，维护场还有一辆能用的牵引车。",
+      "place": "quarantine",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "带员工从后门撤到维护场",
+          "to": "service-yard"
+        }
+      ]
+    },
+    "medical-retreat": {
+      "title": "急救站后门",
+      "text": "隔离室警报引来了走廊尽头的感染者。你们从急救站后门撤出，避开正门。",
+      "place": "first-aid",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "穿过物资间到装卸区",
+          "to": "supply-room"
+        },
+        {
+          "text": "直接走员工后巷",
+          "to": "service-yard"
+        }
+      ]
+    },
+    "supply-room": {
+      "title": "医疗物资间",
+      "text": "货架上有防护面罩和止血材料。门后贴着一张员工通道图，标出维护场的手动开门位置。",
+      "place": "supply-room",
+      "cast": [
+        "lin-xia"
+      ],
+      "choices": [
+        {
+          "text": "带上物资去装卸区",
+          "to": "loading-bay"
+        },
+        {
+          "text": "按地图直接去维护场",
+          "to": "service-yard"
+        }
+      ]
+    },
+    "canal-walk": {
+      "title": "排水渠检修道",
+      "text": "检修道的水位正在上涨，梯子通往园区北侧。上方能看见维护场的灯光。",
+      "place": "canal-walk",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "沿湿滑检修道前进",
+          "check": {
+            "label": "沿湿滑检修道前进",
+            "attr": "move",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "你找到一段干燥踏板，顺利通过。",
+                "to": "side-gate"
+              },
+              "pass": {
+                "text": "你通过了，但鞋子灌满污水。",
+                "to": "side-gate",
+                "status": {
+                  "stamina": -3
+                }
+              },
+              "partial": {
+                "text": "脚踝扭伤，只能爬上最近的梯子。",
+                "to": "service-yard",
+                "status": {
+                  "stamina": -7
+                }
+              },
+              "fail": {
+                "text": "水位突然上涨，退回维护场。",
+                "to": "service-yard",
+                "status": {
+                  "stamina": -5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "service-yard": {
+      "title": "员工维护场",
+      "text": "四条员工通道在这里交汇。围栏外的救援车已经靠近，但广播系统仍把巡游队列引向正门。方博提出三个办法。",
+      "place": "service-yard",
+      "cast": [
+        "fang-bo"
+      ],
+      "lookup": [
+        "world:park-rescue",
+        "events:park-outer-lights"
+      ],
+      "choices": [
+        {
+          "text": "修复侧面检修门，让救援队进来",
+          "to": "side-gate"
+        },
+        {
+          "text": "从排水渠绕到园区外侧",
+          "to": "canal-walk"
+        },
+        {
+          "text": "开走牵引车，冲向游乐设施车库",
+          "to": "ride-depot"
+        }
+      ]
+    },
+    "side-gate": {
+      "title": "检修门外侧",
+      "text": "检修门的机械锁已经松动。门外救援人员看见你们后举起照明棒，但门前仍有几只感染者徘徊。",
+      "place": "side-gate",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "打开检修门并守住出口",
+          "check": {
+            "label": "打开检修门并守住出口",
+            "attr": "strength",
+            "difficulty": 56,
+            "outcomes": {
+              "great": {
+                "text": "门被推开，救援人员迅速接应。",
+                "to": "ending-rescue"
+              },
+              "pass": {
+                "text": "门锁打开，但门板只能维持一段时间。",
+                "to": "ending-escape"
+              },
+              "partial": {
+                "text": "门板卡住，你们退回维护场另找出口。",
+                "to": "service-yard",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "门外目标冲近，撤离路线被迫放弃。",
+                "to": "ending-retreat",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ride-depot": {
+      "title": "游乐设施车库",
+      "text": "牵引车能启动，但车库卷帘门被游乐设施的备用电缆卡住。方博可以切断电缆，林夏则提出利用车辆警笛引开巡游队列。",
+      "place": "ride-depot",
+      "cast": [
+        "fang-bo"
+      ],
+      "choices": [
+        {
+          "text": "释放车库卷帘门",
+          "check": {
+            "label": "释放车库卷帘门",
+            "attr": "strength",
+            "difficulty": 53,
+            "outcomes": {
+              "great": {
+                "text": "卷帘门升起，牵引车驶出车库。",
+                "to": "ending-escape"
+              },
+              "pass": {
+                "text": "门只升到一半，仍能让人从下方钻出。",
+                "to": "ending-rescue"
+              },
+              "partial": {
+                "text": "电缆弹回，卷帘门卡死。",
+                "to": "service-yard",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "警笛提前响起，巡游队列涌向车库。",
+                "to": "ending-retreat",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ending-rescue": {
+      "title": "救援接应",
+      "text": "救援队接过伤员和物资。你们没有带走园区里的所有人，但成功把仍能行动的幸存者送出了封锁区。",
+      "place": "side-gate",
+      "ending": "救援队接应"
+    },
+    "ending-escape": {
+      "title": "员工通道撤离",
+      "text": "你们沿员工通道分批撤出园区。身后广播终于停止，检票口的灯一盏盏熄灭。",
+      "place": "front-gate",
+      "ending": "成功撤离"
+    },
+    "ending-retreat": {
+      "title": "被迫退回",
+      "text": "出口被重新封住，你们只能退回园区维护场等待下一次机会。虽然没有立刻脱险，但队伍保住了大部分体力和补给。",
+      "place": "service-yard",
+      "ending": "暂时受困"
+    }
+  }
+}

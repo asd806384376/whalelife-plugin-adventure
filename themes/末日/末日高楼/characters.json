@@ -1,0 +1,24 @@
+{
+  "id": "doomsday-highrise-descent",
+  "kind": "characters",
+  "entries": [
+    {
+      "id": "cheng-yu",
+      "name": "程屿",
+      "oneLine": "大楼物业工程师。",
+      "detail": "三十五岁，熟悉楼内消防分区和设备井。他知道有一条维修梯能绕过封闭楼层，但入口被杂物堵住。",
+      "tags": [
+        "本剧人物"
+      ]
+    },
+    {
+      "id": "luo-qing",
+      "name": "罗晴",
+      "oneLine": "住在高层的建筑设计师。",
+      "detail": "二十九岁，观察力强，熟悉建筑结构。她的父亲还在低层，必须尽快找到下楼路线。",
+      "tags": [
+        "本剧人物"
+      ]
+    }
+  ]
+}

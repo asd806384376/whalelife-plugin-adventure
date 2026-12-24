@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "storyId": "zombie-amusement-park",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "park-outbreak",
+          "name": "园区感染事故",
+          "oneLine": "园区内感染扩散的起因。"
+        },
+        {
+          "id": "park-protocol",
+          "name": "园区封锁流程",
+          "oneLine": "封园后的应急规则。"
+        },
+        {
+          "id": "park-rescue",
+          "name": "外围救援态势",
+          "oneLine": "园区外的救援进度。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "lin-xia",
+          "name": "林夏",
+          "oneLine": "游乐园临时演员，熟悉后台通道。"
+        },
+        {
+          "id": "fang-bo",
+          "name": "方博",
+          "oneLine": "维修电工，随身带着工具包。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "front-gate",
+          "name": "园区正门",
+          "oneLine": "封闭园区唯一对外入口。"
+        },
+        {
+          "id": "backstage",
+          "name": "演员后台",
+          "oneLine": "员工通道与化妆区。"
+        },
+        {
+          "id": "sound-booth",
+          "name": "广播控制室",
+          "oneLine": "园区广播和巡游调度中心。"
+        },
+        {
+          "id": "prop-store",
+          "name": "道具仓库",
+          "oneLine": "堆放演出服装和大型布景道具。"
+        },
+        {
+          "id": "parade-street",
+          "name": "巡游主街",
+          "oneLine": "园区最宽的步行街。"
+        },
+        {
+          "id": "arcade",
+          "name": "电玩城",
+          "oneLine": "封闭的室内游乐区。"
+        },
+        {
+          "id": "food-court",
+          "name": "餐饮区",
+          "oneLine": "员工和游客共用的餐饮区。"
+        },
+        {
+          "id": "monorail-platform",
+          "name": "单轨列车站台",
+          "oneLine": "连接园区各主题区的高架站台。"
+        },
+        {
+          "id": "signal-room",
+          "name": "列车信号室",
+          "oneLine": "单轨列车调度与信号控制室。"
+        },
+        {
+          "id": "engine-room",
+          "name": "列车检修库",
+          "oneLine": "园区单轨列车的检修区域。"
+        },
+        {
+          "id": "first-aid",
+          "name": "急救站",
+          "oneLine": "园区内的急救与临时隔离点。"
+        },
+        {
+          "id": "quarantine",
+          "name": "临时隔离室",
+          "oneLine": "急救站后方的隔离区域。"
+        },
+        {
+          "id": "supply-room",
+          "name": "医疗物资间",
+          "oneLine": "急救站的药品和防护用品仓库。"
+        },
+        {
+          "id": "loading-bay",
+          "name": "员工装卸区",
+          "oneLine": "园区后勤车辆出入口。"
+        },
+        {
+          "id": "service-yard",
+          "name": "员工维护场",
+          "oneLine": "园区后勤道路交汇处。"
+        },
+        {
+          "id": "side-gate",
+          "name": "侧面检修门",
+          "oneLine": "园区北侧的检修出口。"
+        },
+        {
+          "id": "canal-walk",
+          "name": "排水渠检修道",
+          "oneLine": "沿园区边缘延伸的狭窄通道。"
+        },
+        {
+          "id": "ride-depot",
+          "name": "游乐设施车库",
+          "oneLine": "园区大型游乐设施的维护车库。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "park-loop-broadcast",
+          "name": "循环广播",
+          "oneLine": "反复播放的闭园通知。"
+        },
+        {
+          "id": "park-costume-movement",
+          "name": "移动的演出服",
+          "oneLine": "主题区出现异常移动目标。"
+        },
+        {
+          "id": "park-outer-lights",
+          "name": "外围救援灯",
+          "oneLine": "围栏外的救援信号。"
+        }
+      ]
+    }
+  }
+}

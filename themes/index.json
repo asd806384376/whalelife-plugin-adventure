@@ -1,167 +1,257 @@
 {
- "version": 2,
- "categories": [
-  {
-   "category": "末日",
-   "name": "丧尸",
-   "scripts": [
+  "version": 2,
+  "categories": [
     {
-     "id": "doomsday-zombie-hospital",
-     "title": "末日·丧尸·医院",
-     "intro": "逃进县医院，走廊里的输液架还在晃。",
-     "path": "末日/丧尸-医院"
+      "category": "末日",
+      "name": "丧尸",
+      "scripts": [
+        {
+          "id": "doomsday-zombie-hospital",
+          "title": "末日·丧尸·医院",
+          "intro": "逃进县医院，走廊里的输液架还在晃。",
+          "path": "末日/丧尸-医院"
+        },
+        {
+          "id": "doomsday-zombie-county",
+          "title": "末日·丧尸·县城",
+          "intro": "醒来在楼道，同伴失散，线索指向县医院。",
+          "path": "末日/丧尸-县城"
+        }
+      ]
     },
     {
-     "id": "doomsday-zombie-county",
-     "title": "末日·丧尸·县城",
-     "intro": "醒来在楼道，同伴失散，线索指向县医院。",
-     "path": "末日/丧尸-县城"
-    }
-   ]
-  },
-  {
-   "category": "末日",
-   "name": "变异怪兽",
-   "scripts": [
+      "category": "末日",
+      "name": "变异怪兽",
+      "scripts": [
+        {
+          "id": "doomsday-mutant",
+          "title": "末日·变异怪兽",
+          "intro": "林场里的东西开始学人说话。",
+          "path": "末日/变异怪兽"
+        }
+      ]
+    },
     {
-     "id": "doomsday-mutant",
-     "title": "末日·变异怪兽",
-     "intro": "林场里的东西开始学人说话。",
-     "path": "末日/变异怪兽"
-    }
-   ]
-  },
-  {
-   "category": "末日",
-   "name": "自然灾害",
-   "scripts": [
+      "category": "末日",
+      "name": "自然灾害",
+      "scripts": [
+        {
+          "id": "doomsday-natural-disaster-2",
+          "title": "末日·自然灾害",
+          "intro": "城市、人、路线都换了一遍，还是那场地震。",
+          "path": "末日/自然灾害-新"
+        }
+      ]
+    },
     {
-     "id": "doomsday-natural-disaster-2",
-     "title": "末日·自然灾害",
-     "intro": "城市、人、路线都换了一遍，还是那场地震。",
-     "path": "末日/自然灾害-新"
-    }
-   ]
-  },
-  {
-   "category": "末日",
-   "name": "核冬天废土",
-   "scripts": [
+      "category": "末日",
+      "name": "核冬天废土",
+      "scripts": [
+        {
+          "id": "doomsday-nuclear-winter",
+          "title": "末日·核冬天废土",
+          "intro": "灰雪落了三年，盖子下面还有人。",
+          "path": "末日/核冬天废土"
+        }
+      ]
+    },
     {
-     "id": "doomsday-nuclear-winter",
-     "title": "末日·核冬天废土",
-     "intro": "灰雪落了三年，盖子下面还有人。",
-     "path": "末日/核冬天废土"
-    }
-   ]
-  },
-  {
-   "category": "恐怖",
-   "name": "民俗",
-   "scripts": [
+      "category": "末日",
+      "name": "末日",
+      "scripts": [
+        {
+          "id": "zombie-amusement-park",
+          "title": "丧尸主题游乐园",
+          "intro": "封园后的丧尸主题乐园里，工作人员仍穿着制服巡场，但有些演员不再需要化妆。",
+          "path": "末日/丧尸主题游乐园"
+        },
+        {
+          "id": "supermarket-shelter",
+          "title": "超市安全屋",
+          "intro": "一间超市被改成临时安全屋，物资足够维持数日，真正失控的却是逐渐变化的人心。",
+          "path": "末日/超市安全屋"
+        },
+        {
+          "id": "doomsday-highrise-descent",
+          "title": "末日高楼",
+          "intro": "城市陷入灾变，电梯停摆，幸存者被困在高层，只能从楼顶一路向下寻找出口。",
+          "path": "末日/末日高楼"
+        }
+      ]
+    },
     {
-     "id": "horror-folklore",
-     "title": "恐怖·民俗",
-     "intro": "村口的井，七月半的门。",
-     "path": "恐怖/民俗"
-    }
-   ]
-  },
-  {
-   "category": "恐怖",
-   "name": "医院",
-   "scripts": [
+      "category": "恐怖",
+      "name": "民俗",
+      "scripts": [
+        {
+          "id": "horror-folklore",
+          "title": "恐怖·民俗",
+          "intro": "村口的井，七月半的门。",
+          "path": "恐怖/民俗"
+        }
+      ]
+    },
     {
-     "id": "horror-hospital",
-     "title": "恐怖·医院",
-     "intro": "夜班走廊的灯，一盏一盏灭。",
-     "path": "恐怖/医院"
-    }
-   ]
-  },
-  {
-   "category": "恐怖",
-   "name": "校园怪谈",
-   "scripts": [
+      "category": "恐怖",
+      "name": "医院",
+      "scripts": [
+        {
+          "id": "horror-hospital",
+          "title": "恐怖·医院",
+          "intro": "夜班走廊的灯，一盏一盏灭。",
+          "path": "恐怖/医院"
+        }
+      ]
+    },
     {
-     "id": "horror-school",
-     "title": "恐怖·校园怪谈",
-     "intro": "放学后的教学楼，多了一间教室。",
-     "path": "恐怖/校园怪谈"
-    }
-   ]
-  },
-  {
-   "category": "恐怖",
-   "name": "都市怪谈",
-   "scripts": [
+      "category": "恐怖",
+      "name": "校园怪谈",
+      "scripts": [
+        {
+          "id": "horror-school",
+          "title": "恐怖·校园怪谈",
+          "intro": "放学后的教学楼，多了一间教室。",
+          "path": "恐怖/校园怪谈"
+        }
+      ]
+    },
     {
-     "id": "horror-urban-last-bus",
-     "title": "恐怖·都市怪谈·末班车",
-     "intro": "凌晨之后，别坐上没有终点站的末班车。",
-     "path": "恐怖/都市怪谈-末班车"
-    }
-   ]
-  },
-  {
-   "category": "恐怖",
-   "name": "深海孤船",
-   "scripts": [
+      "category": "恐怖",
+      "name": "都市怪谈",
+      "scripts": [
+        {
+          "id": "horror-urban-last-bus",
+          "title": "恐怖·都市怪谈·末班车",
+          "intro": "凌晨之后，别坐上没有终点站的末班车。",
+          "path": "恐怖/都市怪谈-末班车"
+        }
+      ]
+    },
     {
-     "id": "horror-deep-sea",
-     "title": "恐怖·深海孤船",
-     "intro": "无线电里只有自己的回声。",
-     "path": "恐怖/深海孤船"
-    }
-   ]
-  },
-  {
-   "category": "恐怖",
-   "name": "古墓",
-   "scripts": [
+      "category": "恐怖",
+      "name": "深海孤船",
+      "scripts": [
+        {
+          "id": "horror-deep-sea",
+          "title": "恐怖·深海孤船",
+          "intro": "无线电里只有自己的回声。",
+          "path": "恐怖/深海孤船"
+        }
+      ]
+    },
     {
-     "id": "horror-tomb",
-     "title": "恐怖·古墓",
-     "intro": "墓道尽头，墙上有你的名字。",
-     "path": "恐怖/古墓"
-    }
-   ]
-  },
-  {
-   "category": "恐怖",
-   "name": "老宅",
-   "scripts": [
+      "category": "恐怖",
+      "name": "古墓",
+      "scripts": [
+        {
+          "id": "horror-tomb",
+          "title": "恐怖·古墓",
+          "intro": "墓道尽头，墙上有你的名字。",
+          "path": "恐怖/古墓"
+        }
+      ]
+    },
     {
-     "id": "horror-old-house",
-     "title": "恐怖·老宅",
-     "intro": "二楼的房间，从来没人住过。",
-     "path": "恐怖/老宅"
-    }
-   ]
-  },
-  {
-   "category": "科幻",
-   "name": "空间站失联",
-   "scripts": [
+      "category": "恐怖",
+      "name": "老宅",
+      "scripts": [
+        {
+          "id": "horror-old-house",
+          "title": "恐怖·老宅",
+          "intro": "二楼的房间，从来没人住过。",
+          "path": "恐怖/老宅"
+        }
+      ]
+    },
     {
-     "id": "scifi-station-lost",
-     "title": "科幻·空间站失联",
-     "intro": "地面沉默了，舱外有人敲窗。",
-     "path": "科幻/空间站失联"
-    }
-   ]
-  },
-  {
-   "category": "科幻",
-   "name": "外星降临",
-   "scripts": [
+      "category": "恐怖",
+      "name": "恐怖",
+      "scripts": [
+        {
+          "id": "blackout-subway-evacuation",
+          "title": "停电后的地铁站",
+          "intro": "全线停电、列车停运，你和几名滞留者必须沿隧道找到仍能开启的地面出口。",
+          "path": "恐怖/停电后的地铁站"
+        },
+        {
+          "id": "adrift-cargo-ship",
+          "title": "漂流货轮",
+          "intro": "货轮失去动力并偏离航线，淡水和食物逐渐见底，封闭货舱里传出不该存在的声响。",
+          "path": "恐怖/漂流货轮"
+        }
+      ]
+    },
     {
-     "id": "scifi-alien-arrival",
-     "title": "科幻·外星降临",
-     "intro": "它们没有入侵，只是来了。",
-     "path": "科幻/外星降临"
+      "category": "怪谈",
+      "name": "围炉怪谈",
+      "scripts": [
+        {
+          "id": "horror-kaidan",
+          "title": "围炉怪谈",
+          "intro": "深夜围炉讲的怪谈，听完最后一个故事的人，得替它把结尾补上。",
+          "path": "怪谈/围炉怪谈"
+        }
+      ]
+    },
+    {
+      "category": "怪谈",
+      "name": "怪谈",
+      "scripts": [
+        {
+          "id": "paper-offering-shop",
+          "title": "镇上的纸扎铺",
+          "intro": "纸扎铺整夜赶制纸人，订单上的收件人却在第二天接连失踪。",
+          "path": "怪谈/镇上的纸扎铺"
+        },
+        {
+          "id": "ancestral-hall-genealogy",
+          "title": "山村祠堂",
+          "intro": "村中祠堂的族谱上多出一串无人认识的名字，村民却坚持那是祖先留下的旧支系。",
+          "path": "怪谈/山村祠堂"
+        },
+        {
+          "id": "highway-gas-station",
+          "title": "省道上的加油站",
+          "intro": "省道边的加油站半夜仍营业，油枪只为车辆加油，店员却拒绝承认车里有人。",
+          "path": "怪谈/省道上的加油站"
+        },
+        {
+          "id": "double-ceremony-house",
+          "title": "红白喜事",
+          "intro": "同一户人家在同一天办婚宴与丧事，宾客必须分清两边的礼数，否则会被留下。",
+          "path": "怪谈/红白喜事"
+        },
+        {
+          "id": "night-opera-stage",
+          "title": "老戏台",
+          "intro": "废弃戏台每晚仍有人排戏，台下观众座无虚席，却没有一个人记得自己买过票。",
+          "path": "怪谈/老戏台"
+        }
+      ]
+    },
+    {
+      "category": "科幻",
+      "name": "空间站失联",
+      "scripts": [
+        {
+          "id": "scifi-station-lost",
+          "title": "科幻·空间站失联",
+          "intro": "地面沉默了，舱外有人敲窗。",
+          "path": "科幻/空间站失联"
+        }
+      ]
+    },
+    {
+      "category": "科幻",
+      "name": "外星降临",
+      "scripts": [
+        {
+          "id": "scifi-alien-arrival",
+          "title": "科幻·外星降临",
+          "intro": "它们没有入侵，只是来了。",
+          "path": "科幻/外星降临"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

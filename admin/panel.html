@@ -5,158 +5,332 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文字冒险 · 题材面板</title>
 <style>
-  :root { --bg:#f6f7f9; --panel:#fff; --line:#e3e6ea; --ink:#1f2937; --muted:#6b7280; --accent:#2563eb; --ok:#0f766e; --warn:#b45309; }
+  :root {
+    --header-h:58px;
+    --bg:#f1eee7; --panel:#fffdf8; --panel-2:#faf6ee;
+    --line:#e5dfd2; --line-strong:#d7d0c0;
+    --ink:#272636; --muted:#76758a; --faint:#a09eae;
+    --accent:#5b52d6; --accent-2:#7d72f0; --accent-soft:#eeebff; --accent-line:#c9c2fb;
+    --gold:#b8892f; --ok:#0f766e; --warn:#b45309; --danger:#c2413b;
+    --shadow-sm:0 1px 2px rgba(48,40,24,.05), 0 2px 8px rgba(48,40,24,.05);
+    --shadow-md:0 10px 28px rgba(48,40,24,.08), 0 2px 6px rgba(48,40,24,.04);
+    --sans:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    --mono:"Cascadia Code","SFMono-Regular",Consolas,ui-monospace,monospace;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font:14px/1.5 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
-  header { display:flex; align-items:center; gap:12px; padding:12px 18px; background:var(--panel); border-bottom:1px solid var(--line); }
-  header h1 { font-size:16px; margin:0; }
+  html { height:100%; }
+  body {
+    margin:0; min-height:100%; color:var(--ink);
+    font:14px/1.55 var(--sans);
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(900px 500px at 4% -12%, rgba(91,82,214,.16), transparent 62%),
+      radial-gradient(760px 440px at 104% -6%, rgba(214,166,80,.18), transparent 60%),
+      radial-gradient(900px 600px at 60% 118%, rgba(15,118,110,.10), transparent 62%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='2' cy='2' r='1.1' fill='%235b52d6' fill-opacity='.10'/%3E%3C/svg%3E");
+    background-attachment:fixed;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 右下角一枚很淡的 D20 骰子水印，给页面一点“冒险”的味道。 */
+  body::before {
+    content:""; position:fixed; right:-96px; bottom:-120px; width:520px; height:520px;
+    pointer-events:none; z-index:0; opacity:.06;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23433a9c' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M50 4 91 27v46L50 96 9 73V27L50 4Z'/%3E%3Cpath d='M50 24 76 69H24L50 24Z'/%3E%3Cpath d='M50 4v20M91 27 76 69M91 73 76 69M9 73 24 69M9 27 24 69'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  header, main { position:relative; z-index:1; }
+  header {
+    height:var(--header-h); display:flex; align-items:center; gap:10px; padding:0 20px;
+    background:rgba(255,253,248,.86); backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line); box-shadow:0 6px 20px rgba(48,40,24,.04);
+  }
+  header::after {
+    content:""; position:absolute; left:0; right:0; bottom:-1px; height:2px; opacity:.8;
+    background:linear-gradient(90deg, var(--accent), #9a8cff 36%, #e0b25e 68%, transparent);
+  }
+  .brand { display:flex; align-items:center; gap:11px; min-width:0; }
+  .brand-mark {
+    width:36px; height:36px; flex:none; border-radius:11px; display:grid; place-items:center; color:#fff;
+    background:linear-gradient(145deg, #7167ea, #5148c4 58%, #3d359f);
+    box-shadow:0 6px 16px rgba(91,82,214,.32), inset 0 1px 0 rgba(255,255,255,.28);
+  }
+  .brand-mark svg { width:22px; height:22px; display:block; }
+  .brand-text { min-width:0; }
+  header h1 { font-size:17px; font-weight:700; line-height:1.2; margin:0; letter-spacing:.03em; color:#23213a; }
+  header .tag { display:block; font-size:11px; color:var(--muted); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   header .spacer { flex:1; }
-  header .tag { font-size:12px; color:var(--muted); }
-  button { font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:6px; padding:5px 11px; cursor:pointer; }
-  button:hover { border-color:var(--accent); color:var(--accent); }
-  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-  button.primary:hover { filter:brightness(.94); color:#fff; }
-  main { display:flex; height:calc(100vh - 53px); }
-  aside { width:290px; flex:0 0 290px; overflow:auto; background:var(--panel); border-right:1px solid var(--line); padding:12px; }
-  aside h2 { font-size:12px; color:var(--muted); letter-spacing:.5px; margin:14px 4px 6px; }
-  aside h2:first-child { margin-top:2px; }
-  .entry { display:block; width:100%; text-align:left; border:1px solid transparent; background:transparent; border-radius:7px; padding:7px 9px; margin:2px 0; }
-  .entry:hover { background:#f3f6fc; }
-  .entry.active { background:#eaf1ff; border-color:#bcd0f7; }
+  button {
+    font:inherit; border:1px solid var(--line-strong); color:var(--ink); border-radius:9px; padding:5px 12px;
+    background:linear-gradient(180deg, #fffefb, #fbf8f1); cursor:pointer; box-shadow:var(--shadow-sm);
+    transition:border-color .15s, color .15s, background .15s, box-shadow .15s, transform .06s;
+  }
+  button:hover { border-color:var(--accent); color:var(--accent); background:#fff; }
+  button:active { transform:translateY(1px); }
+  button.primary {
+    background:linear-gradient(135deg, #6a61e2, #4c43bd); color:#fff; border-color:transparent;
+    box-shadow:0 4px 12px rgba(91,82,214,.28), inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  button.primary:hover { filter:brightness(1.06); color:#fff; border-color:transparent; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  *::-webkit-scrollbar { width:10px; height:10px; }
+  *::-webkit-scrollbar-track { background:transparent; }
+  *::-webkit-scrollbar-thumb { background:#d6cfc0; border-radius:8px; border:2px solid transparent; background-clip:content-box; }
+  *::-webkit-scrollbar-thumb:hover { background:#bdb4a2; border:2px solid transparent; background-clip:content-box; }
+  main { display:flex; height:calc(100vh - var(--header-h)); }
+  aside {
+    width:296px; flex:0 0 296px; overflow:auto; padding:12px 12px 20px;
+    background:linear-gradient(180deg, rgba(255,253,248,.88), rgba(255,252,245,.70));
+    backdrop-filter:blur(10px); border-right:1px solid var(--line);
+  }
+  .side-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin:0 2px 12px; }
+  .stat {
+    display:flex; flex-direction:column; gap:1px; padding:7px 10px; border:1px solid var(--line);
+    border-radius:10px; background:rgba(255,253,248,.80); box-shadow:var(--shadow-sm);
+  }
+  .stat b { font-size:18px; font-weight:700; line-height:1.15; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .stat span { font-size:10px; color:var(--muted); letter-spacing:.04em; }
+  .stat.ok b { color:var(--ok); }
+  .stat.warn b { color:var(--warn); }
+  #tree h2 {
+    display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:.14em;
+    color:var(--muted); margin:16px 6px 7px;
+  }
+  #tree h2::before {
+    content:""; width:7px; height:7px; border-radius:2px; transform:rotate(45deg);
+    background:linear-gradient(135deg, var(--accent), #9a8cff); box-shadow:0 0 0 3px rgba(91,82,214,.10);
+  }
+  #tree h2:nth-of-type(3n+2)::before { background:linear-gradient(135deg, #b8892f, #e0b25e); box-shadow:0 0 0 3px rgba(184,137,47,.12); }
+  #tree h2:nth-of-type(3n)::before { background:linear-gradient(135deg, #0f766e, #4fb3a4); box-shadow:0 0 0 3px rgba(15,118,110,.10); }
+  #tree h2:first-child { margin-top:2px; }
+  .entry {
+    display:block; width:100%; text-align:left; border:1px solid transparent; background:transparent;
+    border-radius:10px; padding:8px 10px; margin:2px 0; box-shadow:none;
+    transition:background .15s, border-color .15s, box-shadow .15s, transform .12s, color .15s;
+  }
+  .entry:hover { background:rgba(255,255,255,.92); border-color:var(--line); color:var(--ink); box-shadow:var(--shadow-sm); transform:translateY(-1px); }
+  .entry:hover .name { color:var(--accent); }
+  .entry.active {
+    background:linear-gradient(135deg, #f1eeff, #fbf9ff); border-color:var(--accent-line);
+    box-shadow:0 4px 14px rgba(91,82,214,.12), inset 3px 0 0 var(--accent); color:var(--ink);
+  }
+  .entry.active .name { color:#3c34a8; }
   .entry .row { display:flex; align-items:center; gap:7px; }
-  .entry .name { flex:1; font-weight:600; }
-  .badge { font-size:11px; border-radius:10px; padding:1px 7px; border:1px solid var(--line); color:var(--muted); }
-  .badge.完整 { color:var(--ok); border-color:#a7d7cf; background:#eefaf7; }
-  .badge.空壳 { color:var(--warn); border-color:#f0d2a8; background:#fff8ec; }
-  .badge.停用 { color:#6b7280; background:#f3f4f6; }
+  .entry .name { flex:1; font-weight:600; transition:color .15s; }
+  .badge { font-size:11px; border-radius:999px; padding:1px 8px; border:1px solid var(--line); color:var(--muted); background:#faf8f3; white-space:nowrap; }
+  .badge.完整 { color:#0b6b5f; border-color:#a7d7cf; background:#eaf8f4; }
+  .badge.空壳 { color:#9a5b12; border-color:#f0d2a8; background:#fff6e6; }
+  .badge.停用 { color:#6b7280; background:#f1f0ec; border-color:#e3e1da; }
   .entry .intro { font-size:12px; color:var(--muted); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .entry .prog { font-size:11px; color:#9a6700; }
   .file-strip { display:flex; flex-wrap:wrap; gap:3px; margin-top:4px; }
-  .file-strip .fc { font:10px ui-monospace,Consolas,monospace; border-radius:8px; padding:0 5px; border:1px solid #d8f0e6; color:var(--ok); background:#f0fbf6; }
-  .file-strip .fc.miss { color:var(--warn); border-color:#f0d2a8; background:#fff8ec; }
-  .group { margin:2px 0 10px 4px; padding-left:8px; border-left:2px solid #edf1f6; }
+  .file-strip .fc { font:10px var(--mono); border-radius:6px; padding:1px 6px; border:1px solid #d3ece4; color:var(--ok); background:#f0fbf6; }
+  .file-strip .fc.miss { color:var(--warn); border-color:#f0d2a8; background:#fff6e6; }
+  .group { margin:2px 0 12px 6px; padding-left:9px; border-left:2px dashed #e6e1d6; }
   .group-title { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--muted); margin:7px 0 3px; padding:0 2px; }
-  .group-title .count { margin-left:auto; font-size:11px; font-weight:400; color:#9ca3af; }
-  section { flex:1; min-width:0; display:flex; flex-direction:column; padding:14px 18px; overflow:auto; }
+  .group-title .count { margin-left:auto; font-size:11px; font-weight:400; color:var(--faint); }
+  section { flex:1; min-width:0; display:flex; flex-direction:column; padding:14px 20px 18px; overflow:auto; }
   .meta { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:10px; }
-  .meta label { display:flex; flex-direction:column; font-size:12px; color:var(--muted); gap:3px; }
-  .meta input { width:190px; padding:6px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
-  .meta input.path { width:280px; color:var(--muted); background:#f8f9fb; }
-  .bundle-bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:-2px 0 10px; padding:7px 9px; background:#f8fafc; border:1px solid var(--line); border-radius:8px; font-size:12px; }
-  .bundle-bar .lab { color:var(--muted); }
-  .bundle-bar button { padding:2px 8px; font-size:12px; border-radius:5px; }
-  .bundle-bar button.on { border-color:var(--accent); color:var(--accent); background:#eef4ff; }
+  .meta label { display:flex; flex-direction:column; font-size:11px; color:var(--muted); gap:4px; letter-spacing:.03em; }
+  .meta input {
+    width:190px; padding:6px 9px; border:1px solid var(--line); border-radius:8px; font:13px var(--sans);
+    color:var(--ink); background:rgba(255,253,248,.92); box-shadow:inset 0 1px 2px rgba(48,40,24,.04);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .meta input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(91,82,214,.14); }
+  .meta input.path { width:280px; color:var(--muted); background:#f7f3ea; box-shadow:none; }
+  .bundle-bar {
+    display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:-2px 0 10px; padding:8px 10px;
+    background:rgba(255,253,248,.78); border:1px solid var(--line); border-radius:10px; font-size:12px; box-shadow:var(--shadow-sm);
+  }
+  .bundle-bar .lab { color:var(--muted); font-weight:600; }
+  .bundle-bar button { padding:2px 8px; font-size:12px; border-radius:6px; box-shadow:none; }
+  .bundle-bar button.on { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
   .bundle-bar .warn { color:var(--warn); }
   .bundle-bar .ok { color:var(--ok); }
-  .lore-body { white-space:pre-wrap; font:12px/1.6 ui-monospace,Consolas,monospace; background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; max-height:calc(100vh - 300px); }
-  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:10px; }
-  .tab { border:0; border-bottom:2px solid transparent; border-radius:0; padding:7px 12px; color:var(--muted); }
-  .tab.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
-  .editor-wrap { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fff; height:calc(100vh - 290px); min-height:260px; }
-  .script-cols { display:flex; gap:10px; }
+  .lore-body {
+    white-space:pre-wrap; font:12px/1.65 var(--mono); background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:14px; overflow:auto; max-height:calc(100vh - 310px); box-shadow:var(--shadow-sm);
+  }
+  .tabs {
+    display:inline-flex; align-self:flex-start; gap:3px; padding:4px; margin-bottom:12px;
+    background:rgba(234,229,217,.85); border:1px solid var(--line); border-radius:12px;
+  }
+  .tab { border:0; background:transparent; border-radius:9px; padding:6px 14px; color:var(--muted); box-shadow:none; font-size:13px; }
+  .tab:hover { color:var(--accent); background:rgba(255,255,255,.62); border-color:transparent; }
+  .tab.active { background:var(--panel); color:var(--accent); font-weight:700; box-shadow:0 2px 6px rgba(48,40,24,.10); }
+  .editor-wrap {
+    display:flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--panel);
+    height:calc(100vh - 300px); min-height:260px; box-shadow:var(--shadow-md);
+    transition:border-color .15s, box-shadow .15s;
+  }
+  .editor-wrap:focus-within { border-color:var(--accent-line); box-shadow:0 0 0 3px rgba(91,82,214,.10), var(--shadow-md); }
+  .script-cols { display:flex; gap:12px; }
   .script-cols .editor-wrap { flex:1; min-width:0; }
-  .lore-panel { width:340px; flex:0 0 340px; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:8px; background:#fff; overflow:hidden; height:calc(100vh - 290px); min-height:260px; }
-  .lore-panel-head { padding:7px 10px; font-size:12px; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line); background:#fafbfc; display:flex; align-items:center; gap:8px; }
-  .lore-panel-head .hint2 { margin-left:auto; font-weight:400; color:#9ca3af; }
-  .lore-scroll { flex:1; overflow:auto; padding:6px; }
-  .lore-kind { margin-bottom:9px; }
+  .lore-panel {
+    width:340px; flex:0 0 340px; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px;
+    background:rgba(255,253,248,.94); overflow:hidden; height:calc(100vh - 300px); min-height:260px; box-shadow:var(--shadow-md);
+  }
+  .lore-panel-head {
+    padding:8px 11px; font-size:12px; font-weight:600; color:var(--muted); border-bottom:1px solid var(--line);
+    background:var(--panel-2); display:flex; align-items:center; gap:8px;
+  }
+  .lore-panel-head .hint2 { margin-left:auto; font-weight:400; color:var(--faint); }
+  .lore-scroll { flex:1; overflow:auto; padding:7px; }
+  .lore-kind { margin-bottom:10px; }
   .lore-kind-title { font-size:12px; font-weight:600; padding:4px 6px; color:var(--ink); display:flex; gap:6px; align-items:center; }
-  .lore-kind-title .fname { font:11px ui-monospace,Consolas,monospace; color:#9ca3af; font-weight:400; }
+  .lore-kind-title .fname { font:11px var(--mono); color:var(--faint); font-weight:400; }
   .lore-kind-title .miss { color:var(--warn); font-size:11px; font-weight:600; }
-  .lore-item { display:block; width:100%; text-align:left; border:0; border-left:3px solid #e5e7eb; background:#fafbfc; border-radius:0 5px 5px 0; padding:5px 8px; margin:2px 0; cursor:pointer; color:var(--ink); }
-  .lore-item:hover { background:#f3f6fc; border-left-color:var(--accent); }
-  .lore-item.on { background:#eaf1ff; border-left-color:var(--accent); }
-  .lore-item .iid { font:11px ui-monospace,Consolas,monospace; color:#2563eb; }
+  .lore-item {
+    display:block; width:100%; text-align:left; border:0; border-left:3px solid #e3ddd0; background:#fbf9f4;
+    border-radius:8px; padding:6px 9px; margin:2px 0; cursor:pointer; color:var(--ink); box-shadow:none;
+    transition:background .15s, border-color .15s;
+  }
+  .lore-item:hover { background:#f4f1ff; border-left-color:var(--accent); color:var(--ink); }
+  .lore-item.on { background:var(--accent-soft); border-left-color:var(--accent); }
+  .lore-item .iid { font:11px var(--mono); color:var(--accent); }
   .lore-item .iname { font-weight:600; margin-left:6px; }
   .lore-item .ione { font-size:11px; color:var(--muted); margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .lore-none { font-size:12px; color:var(--muted); padding:3px 8px; }
-  .lore-detail { border-top:1px solid var(--line); background:#fff; max-height:48%; overflow:auto; padding:8px 10px; }
+  .lore-detail { border-top:1px solid var(--line); background:var(--panel); max-height:48%; overflow:auto; padding:9px 11px; }
   .lore-detail h4 { margin:0 0 6px; font-size:13px; }
-  .lore-detail .close { float:right; padding:1px 7px; font-size:11px; }
-  .lore-detail .who { font:11px ui-monospace,Consolas,monospace; color:#2563eb; margin-bottom:6px; }
-  .lore-detail .body { white-space:pre-wrap; font:12px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); }
+  .lore-detail .close { float:right; padding:1px 7px; font-size:11px; box-shadow:none; }
+  .lore-detail .who { font:11px var(--mono); color:var(--accent); margin-bottom:6px; }
+  .lore-detail .body { white-space:pre-wrap; font:12px/1.65 var(--sans); color:var(--ink); }
   .lore-detail .tags { margin-top:8px; }
-  /* 「设定与资料」tab：读文件的四段列表，占满主区；正文就地展开、只读。 */
-  .lore-full { border:1px solid var(--line); border-radius:8px; background:#fff; overflow:auto; height:calc(100vh - 300px); min-height:260px; padding:10px 12px; }
+  .lore-full {
+    border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:auto;
+    height:calc(100vh - 310px); min-height:260px; padding:11px 13px; box-shadow:var(--shadow-md);
+  }
   .lore-full .lore-kind { margin-bottom:14px; }
-  .lore-full .lore-kind-title { font-size:13px; padding:6px 8px; background:#f8fafc; border-radius:5px; border-left:3px solid var(--accent); }
+  .lore-full .lore-kind-title {
+    font-size:13px; padding:6px 9px; background:var(--panel-2); border-radius:8px;
+    border-left:3px solid var(--accent); margin-bottom:3px;
+  }
   .lore-full .lore-kind-title .cnt { margin-left:auto; font-weight:400; color:var(--muted); font-size:11px; }
-  .lore-full .lore-item { background:#fff; border:1px solid var(--line); border-left:3px solid #e5e7eb; border-radius:5px; padding:7px 10px; margin:3px 0; }
-  .lore-full .lore-item:hover { border-left-color:var(--accent); background:#f9fbff; }
-  .lore-full .lore-item.on { border-left-color:var(--accent); background:#eaf1ff; }
+  .lore-full .lore-item { background:var(--panel); border:1px solid var(--line); border-left:3px solid #e3ddd0; border-radius:8px; padding:7px 10px; margin:3px 0; }
+  .lore-full .lore-item:hover { border-color:var(--line); border-left-color:var(--accent); background:#f9f8ff; }
+  .lore-full .lore-item.on { border-color:var(--accent-line); border-left-color:var(--accent); background:var(--accent-soft); }
   .lore-full .lore-item .ione { white-space:normal; }
-  .lore-inline { border:1px solid #dbe6f7; background:#f7faff; border-radius:5px; padding:9px 11px; margin:2px 0 6px; }
-  .lore-inline .who { font:11px ui-monospace,Consolas,monospace; color:#2563eb; margin-bottom:5px; }
-  .lore-inline .body { white-space:pre-wrap; font:12px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; color:var(--ink); }
+  .lore-inline { border:1px solid #d9d4fa; background:#f8f7ff; border-radius:8px; padding:10px 12px; margin:2px 0 6px; }
+  .lore-inline .who { font:11px var(--mono); color:var(--accent); margin-bottom:5px; }
+  .lore-inline .body { white-space:pre-wrap; font:12px/1.7 var(--sans); color:var(--ink); }
   .lore-inline .tags { margin-top:7px; }
   .lore-none-band { font-size:12px; color:var(--muted); padding:4px 8px; }
-  /* notes 挪到底下另起一栏，不占主区。 */
-  .notes-fold { margin-top:12px; border:1px solid var(--line); border-radius:8px; background:#fff; }
-  .notes-fold summary { cursor:pointer; padding:8px 12px; font-size:12px; color:var(--muted); font-weight:600; user-select:none; }
-  .notes-fold .notes-in { padding:0 12px 12px; }
-  .notes-fold textarea#notes { width:100%; height:120px; border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:12px/1.5 ui-monospace,Consolas,monospace; resize:vertical; }
-  #gutter { margin:0; padding:10px 8px; background:#f8f9fb; color:#9ca3af; text-align:right; font:12px/1.55 ui-monospace,Consolas,monospace; border-right:1px solid var(--line); overflow:hidden; user-select:none; min-width:46px; }
-  #code, #notes { flex:1; width:100%; border:0; outline:0; resize:none; padding:10px 12px; font:13px/1.55 ui-monospace,Consolas,monospace; tab-size:2; }
-  #notes { border:1px solid var(--line); border-radius:8px; height:calc(100vh - 290px); min-height:260px; }
-  #reference { white-space:pre-wrap; font:12px/1.6 ui-monospace,Consolas,monospace; background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; overflow:auto; height:calc(100vh - 290px); min-height:260px; }
+  .notes-fold { margin-top:12px; border:1px solid var(--line); border-radius:12px; background:rgba(255,253,248,.86); box-shadow:var(--shadow-sm); }
+  .notes-fold summary { cursor:pointer; padding:9px 13px; font-size:12px; color:var(--muted); font-weight:600; user-select:none; }
+  .notes-fold .notes-in { padding:0 13px 13px; }
+  .notes-fold textarea#notes {
+    width:100%; height:120px; border:1px solid var(--line); border-radius:8px; padding:9px 11px;
+    font:12px/1.6 var(--mono); resize:vertical; background:var(--panel); color:var(--ink);
+  }
+  #gutter {
+    margin:0; padding:12px 9px; background:#f8f4ec; color:#a6a293; text-align:right;
+    font:12px/21px var(--mono); border-right:1px solid var(--line); overflow:hidden; user-select:none; min-width:48px;
+  }
+  #code, #notes {
+    flex:1; width:100%; border:0; outline:0; resize:none; padding:12px 14px;
+    font:13px/21px var(--mono); tab-size:2; background:transparent; color:#2b2a3a;
+  }
+  #notes { border:1px solid var(--line); border-radius:12px; height:calc(100vh - 300px); min-height:260px; background:var(--panel); }
+  #reference {
+    white-space:pre-wrap; font:12px/1.7 var(--mono); background:var(--panel); border:1px solid var(--line);
+    border-radius:12px; padding:15px; overflow:auto; height:calc(100vh - 300px); min-height:260px; box-shadow:var(--shadow-md);
+  }
   .bar { display:flex; gap:8px; align-items:center; margin-top:10px; }
   .bar .hint { color:var(--muted); font-size:12px; margin-left:6px; }
   #problems { margin-top:12px; }
-  .problem { display:flex; gap:10px; padding:6px 10px; border-left:3px solid #dc2626; background:#fff5f5; margin:4px 0; border-radius:0 5px 5px 0; cursor:pointer; }
-  .problem .loc { font:12px ui-monospace,Consolas,monospace; color:#b91c1c; white-space:nowrap; }
+  .problem {
+    display:flex; gap:10px; padding:7px 11px; border-left:3px solid var(--danger); background:#fff5f4;
+    margin:4px 0; border-radius:0 8px 8px 0; cursor:pointer;
+  }
+  .problem .loc { font:12px var(--mono); color:#b91c1c; white-space:nowrap; }
   .ok { color:var(--ok); padding:8px 0; }
-  .modal-mask { position:fixed; inset:0; background:rgba(15,23,42,.35); display:none; align-items:center; justify-content:center; }
+  .modal-mask { position:fixed; inset:0; background:rgba(30,26,48,.38); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:100; }
   .modal-mask.show { display:flex; }
-  .modal { background:#fff; border-radius:10px; padding:20px; width:360px; box-shadow:0 12px 40px rgba(0,0,0,.18); }
+  .modal { background:var(--panel); border-radius:14px; padding:22px; width:370px; box-shadow:0 18px 50px rgba(30,26,48,.24); border:1px solid var(--line); }
   .modal h3 { margin:0 0 12px; font-size:15px; }
   .modal label { display:block; font-size:12px; color:var(--muted); margin:8px 0 3px; }
-  .modal input { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  .modal input { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fffdf9; }
   .modal .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
   .msg { margin-top:10px; white-space:pre-wrap; font-size:12px; color:var(--muted); }
-  .settings-wrap { display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap; }
-  .players-bar { display:flex; gap:8px; align-items:center; margin-bottom:10px; }
-  .players-bar input { width:280px; padding:6px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
-  .table-wrap { border:1px solid var(--line); border-radius:8px; overflow:auto; background:#fff; }
+  .settings-wrap { display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap; }
+  #tab-settings .settings {
+    background:rgba(255,253,248,.88); border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:var(--shadow-sm);
+  }
+  .players-bar { display:flex; gap:8px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+  .players-bar input {
+    width:280px; padding:6px 9px; border:1px solid var(--line); border-radius:8px; font:inherit;
+    background:rgba(255,253,248,.92); color:var(--ink);
+  }
+  .players-bar input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(91,82,214,.14); }
+  .table-wrap { border:1px solid var(--line); border-radius:12px; overflow:auto; background:var(--panel); box-shadow:var(--shadow-md); }
   table { border-collapse:collapse; width:100%; font-size:13px; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:12px; color:var(--muted); font-weight:600; background:#fafbfc; position:sticky; top:0; z-index:1; }
-  tbody tr:hover { background:#f9fbff; }
-  td.qq { font:12px ui-monospace,Consolas,monospace; }
+  th, td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.04em; background:var(--panel-2); position:sticky; top:0; z-index:1; }
+  tbody tr:hover { background:#faf9ff; }
+  td.qq { font:12px var(--mono); }
   td .who { font-weight:600; }
   td .sub { font-size:11px; color:var(--muted); margin-top:2px; }
-  td .sid { font:11px ui-monospace,Consolas,monospace; color:#2563eb; }
+  td .sid { font:11px var(--mono); color:var(--accent); }
   td .acts { display:flex; gap:6px; flex-wrap:wrap; }
-  td .acts button { padding:3px 9px; font-size:12px; }
-  td .acts button:disabled { color:#c3c8d0; border-color:#eceef1; cursor:not-allowed; }
-  .flag { display:inline-block; font-size:11px; border-radius:10px; padding:0 6px; margin:2px 4px 0 0; border:1px solid var(--line); color:var(--muted); }
-  .flag.busy { color:#b45309; border-color:#f0d2a8; background:#fff8ec; }
-  .flag.shelved { color:#6b7280; background:#f3f4f6; }
-  .flag.ended { color:#0f766e; border-color:#a7d7cf; background:#eefaf7; }
-  .flag.changed { color:#b91c1c; border-color:#f5c6c6; background:#fff5f5; }
-  .empty { padding:22px; text-align:center; color:var(--muted); font-size:13px; }
+  td .acts button { padding:3px 9px; font-size:12px; box-shadow:none; }
+  td .acts button:disabled { color:#c3c0cc; border-color:#ece8de; background:#faf8f3; cursor:not-allowed; box-shadow:none; }
+  .flag { display:inline-block; font-size:11px; border-radius:999px; padding:0 7px; margin:2px 4px 0 0; border:1px solid var(--line); color:var(--muted); background:#faf8f3; }
+  .flag.busy { color:#9a5b12; border-color:#f0d2a8; background:#fff6e6; }
+  .flag.shelved { color:#6b7280; background:#f1f0ec; }
+  .flag.ended { color:#0b6b5f; border-color:#a7d7cf; background:#eaf8f4; }
+  .flag.changed { color:#b91c1c; border-color:#f5c6c6; background:#fff5f4; }
+  .flag.web { color:#5b52d6; border-color:#cfcaf5; background:#f1efff; margin-left:6px; }
+  .flag.tts-on { color:#0b6b5f; border-color:#a7d7cf; background:#eaf8f4; }
+  .flag.tts-off { color:#6b7280; background:#f1f0ec; }
+  .tts-status {
+    font-size:12px; line-height:1.7; padding:9px 12px; margin-bottom:12px; white-space:pre-wrap;
+    border:1px solid var(--line); border-radius:10px; background:var(--panel-2); color:var(--muted);
+  }
+  .tts-status b { color:var(--ink); }
+  .tts-status.ok { border-color:#a7d7cf; background:#eaf8f4; color:#0b6b5f; }
+  .tts-status.ok b { color:#0b6b5f; }
+  .tts-status.warn { border-color:#f0d2a8; background:#fff6e6; color:#9a5b12; }
+  .tts-status.warn b { color:#9a5b12; }
+  .tts-status .sub { font-size:11px; opacity:.85; }
+  .empty { padding:24px; text-align:center; color:var(--muted); font-size:13px; }
   .settings { flex:1; min-width:300px; }
-  .settings h3 { font-size:13px; margin:4px 0 10px; }
+  .settings.settings-wide { flex:1 1 100%; min-width:0; }
+  .settings h3 { font-size:13px; margin:4px 0 10px; color:#2c2a45; }
   .settings h3:not(:first-child) { margin-top:20px; }
   .settings label { display:block; font-size:12px; color:var(--muted); margin:0 0 12px; }
-  .settings label > input, .settings label > textarea { display:block; width:100%; margin-top:5px; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; color:var(--ink); background:#fff; resize:vertical; }
+  .settings label > input, .settings label > select, .settings label > textarea {
+    display:block; width:100%; margin-top:5px; padding:7px 9px; border:1px solid var(--line); border-radius:8px;
+    font:inherit; color:var(--ink); background:#fffdf9; resize:vertical;
+  }
+  .settings label > input:focus, .settings label > select:focus, .settings label > textarea:focus {
+    outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(91,82,214,.14);
+  }
   .fields { display:flex; gap:12px; flex-wrap:wrap; }
   .fields label { flex:1; min-width:130px; }
-  textarea.raw { width:100%; height:380px; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:13px/1.55 ui-monospace,Consolas,monospace; }
-  .note { font-size:12px; color:var(--muted); line-height:1.6; margin-top:14px; }
+  textarea.raw {
+    width:100%; height:380px; padding:11px 13px; border:1px solid var(--line); border-radius:10px;
+    font:13px/1.6 var(--mono); background:#fffdf9; color:var(--ink);
+  }
+  .note { font-size:12px; color:var(--muted); line-height:1.65; margin-top:14px; }
   [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <header>
-  <h1>文字冒险 · 题材面板</h1>
-  <span class="tag">仅本机 127.0.0.1 · 改完即生效，不用重启宿主</span>
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.6 20 7v10l-8 4.4L4 17V7l8-4.4Z"/><path d="M12 7.2 16.4 15H7.6L12 7.2Z"/><path d="M12 2.6v4.6M20 17l-3.6-2M4 17l3.6-2"/></svg></span>
+    <div class="brand-text">
+      <h1>文字冒险</h1>
+      <span class="tag">题材面板 · 仅本机 127.0.0.1 · 改完即生效，不用重启宿主</span>
+    </div>
+  </div>
   <span class="spacer"></span>
   <button id="btnRefresh">刷新列表</button>
   <button id="btnNew">新建空壳</button>
   <button id="btnCopy">复制成空壳</button>
 </header>
 <main>
-  <aside id="tree"></aside>
+  <aside><div id="sideStats" class="side-stats"></div><div id="tree"></div></aside>
   <section>
     <div class="meta" id="metaBar">
       <label>大分类<input id="mCategory" list="cats"></label>
@@ -211,26 +385,45 @@
     </div>
     <div id="tab-players" hidden>
       <div class="players-bar">
-        <input id="pSearch" placeholder="搜 QQ 号 / 剧本 id 或标题（只读查询用）">
+        <input id="pSearch" placeholder="搜 QQ 号 / 网页名 / 剧本 id 或标题（只读查询用）">
         <button id="pRefresh">刷新</button>
         <span class="hint" id="pSummary"></span>
       </div>
       <div class="table-wrap">
         <table id="pTable">
           <thead><tr>
-            <th>玩家 QQ</th><th>剧本</th><th>当前节点</th><th>世界时间 / 阶段</th><th>体力 · 负重 · 伤口</th>
+            <th>玩家（QQ / 网页）</th><th>剧本</th><th>当前节点</th><th>世界时间 / 阶段</th><th>体力 · 负重 · 伤口</th>
             <th>最后动过手</th><th>状态</th><th>这一局</th>
           </tr></thead>
           <tbody></tbody>
         </table>
       </div>
       <div class="msg" id="pMsg"></div>
-      <p class="note">玩家只按 QQ 号显示（不读取宿主会话资料）。改前会把这个号的存档备份到 data/theme-history/。刚还在玩（默认 10 分钟内动过手）的那局不让改，等一会儿再来。<br>
+      <p class="note">玩家只按存档目录名显示（不读取宿主会话资料）：QQ 玩家是数字号，网页版玩家目录名是 <code>web-&lt;名字&gt;</code> 并标一个 <span class="flag web">web</span> 来源。改前会把这个号的存档备份到 data/theme-history/。刚还在玩（默认 10 分钟内动过手）的那局不让改，等一会儿再来。<br>
         「放弃」把这一局清空但留着档位和抽签历史；「删除」连目录一起清掉。<br>
-        两个动作都会往 data/archive/summaries.jsonl 追加一句摘要，不会静默抹掉。</p>
+        两个动作都会往 data/archive/summaries.jsonl 追加一句摘要，不会静默抹掉。<br>
+        状态列的「朗读 开/关」和「开朗读/关朗读」按钮只切这一局的朗读开关（写进 state.json，进度不动）；朗读用的本机 TTS 在「设置」页里探测和试听。</p>
     </div>
     <div id="tab-settings" hidden>
       <div class="settings-wrap">
+        <div class="settings settings-wide">
+          <h3>朗读（本机 TTS）</h3>
+          <p class="note" style="margin-top:-4px">玩家在对话里说「朗读 开 / 朗读 关」（或开局选档后回「听 / 不听」）开关朗读；这里管朗读用的本机 TTS。启动时自动探测一次本机常见地址，探不到就静默跳过，不影响游戏。只念每回合叙事正文，选项列表不念。</p>
+          <div class="tts-status" id="ttsStatus">加载中…</div>
+          <div class="fields">
+            <label>手填地址（留空 = 自动探测；填了就覆盖探测结果）<input id="sTtsUrl" placeholder="http://主机:端口" spellcheck="false" autocomplete="off"></label>
+            <label>音色 id（留空 = 由服务或探测结果决定）<input id="sTtsVoice" placeholder="留空" spellcheck="false" autocomplete="off"></label>
+            <label>扬声器输出（留空 = 系统默认设备）<select id="sTtsDevice"><option value="">系统默认输出设备</option></select></label>
+          </div>
+          <div class="bar">
+            <button class="primary" id="btnTtsProbe">重新探测</button>
+            <button id="btnTtsPreview">试听一句</button>
+            <button id="btnTtsDevices">刷新设备列表</button>
+            <span class="hint" id="ttsHint">点上面按钮前会先把未保存的改动存进 config.json；扬声器列表来自本机，选中的设备不可用时会回退系统默认。</span>
+          </div>
+          <div class="msg" id="ttsMsg"></div>
+          <div class="msg" id="ttsDevMsg"></div>
+        </div>
         <div class="settings">
           <h3>玩家与权限</h3>
           <label>白名单（每行一个 QQ；留空表示谁都能玩）<textarea id="sWhitelist" rows="4" spellcheck="false"></textarea></label>
@@ -311,7 +504,101 @@ function buildConfigText() {
   cfg.rerollCost = Object.assign({}, cfg.rerollCost, { stamina: Number($("sRerollStamina").value) });
   cfg.idleShelveDays = Number($("sShelve").value);
   cfg.idlePurgeDays = Number($("sPurge").value);
+  cfg.tts = Object.assign({}, cfg.tts, {
+    url: $("sTtsUrl").value.trim(),
+    voice: $("sTtsVoice").value.trim(),
+    outputDevice: $("sTtsDevice").value.trim(),
+  });
   return JSON.stringify(cfg, null, 2) + "\n";
+}
+function renderTtsStatus(c) {
+  const box = $("ttsStatus"); if (!box) return;
+  const tts = (c && c.tts) || {};
+  const det = tts.detected && typeof tts.detected === "object" ? tts.detected : null;
+  const manual = String(tts.url || "").trim();
+  box.textContent = "";
+  if (manual) {
+    box.className = "tts-status ok";
+    const b = document.createElement("b");
+    b.textContent = "正在用「手填地址」覆盖自动探测";
+    const l1 = document.createElement("div");
+    l1.textContent = manual + (tts.voice ? ` · 音色 ${tts.voice}` : " · 音色：未指定（由服务决定）") +
+      " · 扬声器 " + (String(tts.outputDevice || "").trim() || "系统默认");
+    const l2 = document.createElement("div"); l2.className = "sub";
+    l2.textContent = "改地址、音色或扬声器后点「试听一句」确认能出声；想回到自动探测，把手填地址清空并保存，再点「重新探测」。";
+    box.append(b, l1, l2);
+    return;
+  }
+  if (!det) {
+    box.className = "tts-status";
+    box.textContent = "还没探测过。点「重新探测」扫一遍本机常见地址，或在下面手填地址。";
+    return;
+  }
+  box.className = "tts-status " + (det.ok ? "ok" : "warn");
+  const head = document.createElement("b");
+  head.textContent = det.ok
+    ? `启动探测：可用${det.url ? " · " + det.url : ""}`
+    : "启动探测：没探到本机 TTS（朗读会静默跳过，不影响游戏）";
+  box.appendChild(head);
+  const parts = [];
+  if (det.ok) {
+    if (tts.voice || det.voice) parts.push("音色 " + (tts.voice || det.voice));
+    if (det.model) parts.push("模型 " + det.model);
+    if (det.via) parts.push("探到方式 " + det.via);
+  }
+  if (det.ok) parts.push("扬声器 " + (String(tts.outputDevice || "").trim() || "系统默认"));
+  if (det.checkedAt) parts.push("检查于 " + relTime(det.checkedAt));
+  if (parts.length) {
+    const sub = document.createElement("div"); sub.className = "sub";
+    sub.textContent = parts.join(" · ");
+    box.appendChild(sub);
+  }
+  const tip = document.createElement("div"); tip.className = "sub";
+  tip.textContent = det.ok
+    ? "改完或在别处点过「重新探测」，下一回合起生效；想听声就点「试听一句」。"
+    : "如果 TTS 开在别处，在下面手填地址（可带端口）再点「重新探测」或「试听一句」。";
+  box.appendChild(tip);
+}
+let ttsDevices = [], ttsDevicesLoaded = false;
+function renderTtsDeviceOptions(selected) {
+  const sel = $("sTtsDevice"); if (!sel) return;
+  const want = selected !== undefined ? String(selected || "").trim() : String(sel.value || "").trim();
+  sel.innerHTML = "";
+  const def = document.createElement("option"); def.value = ""; def.textContent = "系统默认输出设备"; sel.appendChild(def);
+  const seen = new Set([""]);
+  for (const d of ttsDevices) {
+    const name = d && typeof d.name === "string" ? d.name.trim() : "";
+    if (!name || seen.has(name)) continue;
+    seen.add(name);
+    const o = document.createElement("option"); o.value = name; o.textContent = name; sel.appendChild(o);
+  }
+  if (want && !seen.has(want)) {
+    const o = document.createElement("option"); o.value = want; o.textContent = want + "（当前配置，未在设备列表里）"; sel.appendChild(o);
+  }
+  sel.value = want;
+}
+async function loadTtsDevices(force) {
+  if (ttsDevicesLoaded && !force) { renderTtsDeviceOptions(); return; }
+  const btn = $("btnTtsDevices"), msg = $("ttsDevMsg");
+  if (btn) btn.disabled = true;
+  if (msg) msg.textContent = "正在查本机音频输出设备（首次约 1–2 秒）…";
+  try {
+    const r = await api("/api/tts/devices", {});
+    if (r && r.ok) {
+      ttsDevices = Array.isArray(r.devices) ? r.devices : [];
+      ttsDevicesLoaded = true;
+      renderTtsDeviceOptions();
+      if (msg) msg.textContent = ttsDevices.length
+        ? `找到 ${ttsDevices.length} 个输出设备；留空用系统默认。选好后点「试听一句」确认声音从哪边出。`
+        : "本机没列出输出设备；留空用系统默认。";
+    } else {
+      renderTtsDeviceOptions();
+      if (msg) msg.textContent = "查输出设备失败：" + ((r && r.message) || "未知原因") + "（仍可用系统默认设备）";
+    }
+  } catch (e) {
+    renderTtsDeviceOptions();
+    if (msg) msg.textContent = "查输出设备失败：" + ((e && e.message) || e) + "（仍可用系统默认设备）";
+  } finally { if (btn) btn.disabled = false; }
 }
 async function loadConfig() {
   const d = await api("/api/config");
@@ -323,6 +610,12 @@ async function loadConfig() {
   $("sRerollStamina").value = c.rerollCost?.stamina ?? 12;
   $("sShelve").value = c.idleShelveDays ?? 2;
   $("sPurge").value = c.idlePurgeDays ?? 7;
+  const tts = c.tts || {};
+  $("sTtsUrl").value = tts.url || "";
+  $("sTtsVoice").value = tts.voice || "";
+  renderTtsDeviceOptions(tts.outputDevice || "");
+  void loadTtsDevices(false);
+  renderTtsStatus(c);
   $("cfgProblems").innerHTML = ""; $("cfgMsg").textContent = ""; $("cfgDirty").textContent = "";
   cfgLoaded = true;
 }
@@ -344,7 +637,27 @@ function showConfigProblems(r) {
   }
   return false;
 }
+function renderStats() {
+  const box = $("sideStats"); if (!box || !state) return;
+  const scripts = (state.groups || []).flatMap(g => g.scripts || []);
+  const count = (fn) => scripts.filter(fn).length;
+  const playing = scripts.reduce((n, s) => n + ((s.progress && s.progress.states) || 0), 0);
+  const tiles = [
+    [scripts.length, "个题材", ""],
+    [count(s => s.status === "完整"), "可玩完整", "ok"],
+    [count(s => s.status === "空壳"), "空壳待写", "warn"],
+    [playing, "局在玩", ""],
+  ];
+  box.innerHTML = "";
+  for (const [num, label, cls] of tiles) {
+    const d = document.createElement("div"); d.className = "stat" + (cls ? " " + cls : "");
+    const b = document.createElement("b"); b.textContent = String(num);
+    const sp = document.createElement("span"); sp.textContent = label;
+    d.append(b, sp); box.appendChild(d);
+  }
+}
 function renderTree() {
+  renderStats();
   const tree = $("tree"); tree.innerHTML = "";
   const cats = {};
   for (const g of state.groups) (cats[g.category] ||= []).push(g);
@@ -670,8 +983,10 @@ $("btnNotes").onclick = async () => {
   const r = await api("/api/notes", { path: current.path, notes: $("notes").value });
   $("notesMsg").textContent = r.ok ? "设定已保存，旧版已备份。" : (r.message || "保存失败");
 };
-["sWhitelist", "sAdmins", "sMaxSlots", "sRerollStamina", "sShelve", "sPurge"].forEach(id =>
+["sWhitelist", "sAdmins", "sMaxSlots", "sRerollStamina", "sShelve", "sPurge", "sTtsUrl", "sTtsVoice"].forEach(id =>
   $(id).addEventListener("input", () => { $("cfgDirty").textContent = "未保存"; }));
+$("sTtsDevice").addEventListener("change", () => { $("cfgDirty").textContent = "未保存"; });
+$("btnTtsDevices").onclick = () => loadTtsDevices(true);
 $("sRaw").addEventListener("input", () => {
   $("cfgDirty").textContent = "未保存";
   try {
@@ -682,16 +997,46 @@ $("sRaw").addEventListener("input", () => {
     $("sRerollStamina").value = c.rerollCost?.stamina ?? 12;
     $("sShelve").value = c.idleShelveDays ?? 2;
     $("sPurge").value = c.idlePurgeDays ?? 7;
+    const t = c.tts || {};
+    $("sTtsUrl").value = t.url || "";
+    $("sTtsVoice").value = t.voice || "";
+    renderTtsDeviceOptions(t.outputDevice || "");
   } catch { /* 原文还在编辑中，先不覆盖表单 */ }
 });
 $("btnConfigValidate").onclick = configValidate;
-$("btnConfigSave").onclick = async () => {
+async function saveConfigFromUi() {
   const r = await api("/api/config/save", { text: buildConfigText() });
-  if (!r.ok) { showConfigProblems(r); $("cfgMsg").textContent = r.message || "保存被拦住了，配置没有改动。"; return; }
+  if (!r.ok) { showConfigProblems(r); $("cfgMsg").textContent = r.message || "保存被拦住了，配置没有改动。"; return false; }
   showConfigProblems({ ok: true });
-  $("cfgMsg").textContent = "已保存，即时生效（不用重启宿主）。\n备份：" + (r.backups || []).join("\n");
+  const saved = "已保存，即时生效（不用重启宿主）。\n备份：" + (r.backups || []).join("\n");
   $("cfgDirty").textContent = "";
   cfgLoaded = false; await loadConfig();
+  $("cfgMsg").textContent = saved;
+  return true;
+}
+$("btnConfigSave").onclick = saveConfigFromUi;
+async function saveTtsFieldsFirst() {
+  if ($("cfgDirty").textContent !== "未保存") return true;
+  return await saveConfigFromUi();
+}
+$("btnTtsProbe").onclick = async () => {
+  if (!(await saveTtsFieldsFirst())) { $("ttsMsg").textContent = "上面的设置没存成，先按提示改好再探测。"; return; }
+  $("ttsMsg").textContent = "正在探测本机 TTS（挨个试候选地址，每个几百毫秒）…";
+  $("btnTtsProbe").disabled = true;
+  try {
+    const r = await api("/api/tts/probe", {});
+    $("ttsMsg").textContent = r.message || (r.ok ? "探测完成。" : "探测失败。");
+    cfgLoaded = false; await loadConfig();
+  } finally { $("btnTtsProbe").disabled = false; }
+};
+$("btnTtsPreview").onclick = async () => {
+  if (!(await saveTtsFieldsFirst())) { $("ttsMsg").textContent = "上面的设置没存成，先按提示改好再试听。"; return; }
+  $("ttsMsg").textContent = "正在合成试听…";
+  $("btnTtsPreview").disabled = true;
+  try {
+    const r = await api("/api/tts/preview", {});
+    $("ttsMsg").textContent = r.message || (r.ok ? "已送出试听，听听扬声器有没有声音。" : "试听失败。");
+  } finally { $("btnTtsPreview").disabled = false; }
 };
 document.querySelectorAll(".tab").forEach(t => t.onclick = () => setTab(t.dataset.tab));
 
@@ -711,7 +1056,7 @@ async function loadPlayers() {
 }
 function playerMatches(p, q) {
   if (!q) return true;
-  const hay = [p.qq, p.name || "", p.scriptId, p.scriptTitle, p.group, p.node].join(" ").toLowerCase();
+  const hay = [p.qq, p.name || "", p.source || "", p.sourceLabel || "", p.scriptId, p.scriptTitle, p.group, p.node].join(" ").toLowerCase();
   return hay.includes(q.toLowerCase());
 }
 function flag(text, cls) {
@@ -743,7 +1088,9 @@ function renderPlayers() {
 
     const qqTd = document.createElement("td");
     qqTd.className = "qq";
-    const who = document.createElement("div"); who.className = "who"; who.textContent = p.name || p.qq;
+    const who = document.createElement("div"); who.className = "who";
+    who.appendChild(document.createTextNode(p.name || p.qq));
+    if (p.source === "web") who.appendChild(flag("web", "web"));
     const qsub = document.createElement("div"); qsub.className = "sub"; qsub.textContent = p.qq;
     qqTd.append(who, qsub);
 
@@ -785,9 +1132,15 @@ function renderPlayers() {
     }
 
     const bodyTd = document.createElement("td");
-    bodyTd.textContent = p.hasState && p.scriptId
-      ? `体力 ${p.stamina} · 负重 ${p.load} · 伤口 ${p.wounds}`
-      : "—";
+    if (p.hasState && p.scriptId) {
+      const b1 = document.createElement("div");
+      b1.textContent = p.bodyEnabled === false ? "—（无血条）" : `体力 ${p.stamina} · 负重 ${p.load} · 伤口 ${p.wounds}`;
+      const b2 = document.createElement("div"); b2.className = "sub";
+      b2.textContent = (p.mode === "none" ? "怪谈" : "档位：" + (p.modeLabel || p.difficulty || "普通")) + (p.rescueUsed ? " · 救援已用" : "");
+      bodyTd.append(b1, b2);
+    } else {
+      bodyTd.textContent = "—";
+    }
 
     const timeTd = document.createElement("td");
     const tt = document.createElement("div"); tt.textContent = relTime(p.lastActiveAt);
@@ -799,6 +1152,7 @@ function renderPlayers() {
     const statusTd = document.createElement("td");
     const stt = document.createElement("div"); stt.textContent = p.statusLabel;
     statusTd.appendChild(stt);
+    if (p.hasState) statusTd.appendChild(flag(p.readAloud ? "朗读 开" : "朗读 关", p.readAloud ? "tts-on" : "tts-off"));
     if (p.busy) statusTd.appendChild(flag("正在玩", "busy"));
     if (p.shelved) statusTd.appendChild(flag("搁置", "shelved"));
     if (p.ended) statusTd.appendChild(flag("已结局", "ended"));
@@ -819,8 +1173,9 @@ function renderPlayers() {
       return b;
     };
     acts.append(
-      mk("重开到开局", "restart", "把这一局拉回剧本开头，体力/伤口重置，档位和历史不动",
-        `把 ${label} 这局拉回开局？\n\n这条线：${line}\n当前节点：${p.node || "—"} → 剧本开头\n\n体力 ${p.stamina}、负重 ${p.load}、伤口 ${p.wounds} 会重置成剧本初始值。` +
+      mk("重开到开局", "restart", p.bodyEnabled === false ? "把这一局拉回剧本开头，存档和历史不动" : "把这一局拉回剧本开头，体力/伤口重置，存档和历史不动",
+        `把 ${label} 这局拉回开局？\n\n这条线：${line}\n当前节点：${p.node || "—"} → 剧本开头\n\n` +
+          (p.bodyEnabled === false ? "这一局没有体力/伤口数值，只回到剧本开头。" : `体力 ${p.stamina}、负重 ${p.load}、伤口 ${p.wounds} 会重置成剧本初始值。`) +
           (p.world ? `\n世界钟也会回到第 ${p.world.startDay || 1} 天开局时刻，水位/气温这些回到初始值，经历清零，每处翻过的记录也清零。` : "") +
           `\n档位和历史记录不动。`, true),
       mk("放弃这局", "abandon", "清空这一局，留着档位和抽签历史，归档留一句",
@@ -828,12 +1183,32 @@ function renderPlayers() {
       mk("删除", "delete", "连 data 下这个号的目录一起删掉，归档留一句",
         `删除 ${label} 的存档？\n\n这条线：${line}\n当前节点：${p.node || "—"}\n最后动过手：${relTime(p.lastActiveAt)}\n\n删掉后 data/${p.qq}/ 整个目录都会没（含档位和历史），只在 archive 里留一句摘要。`, false),
     );
+    const ttsBtn = document.createElement("button");
+    ttsBtn.textContent = p.readAloud ? "关朗读" : "开朗读";
+    ttsBtn.disabled = p.busy || !p.hasState;
+    ttsBtn.title = busyHint || (!p.hasState ? "这号没有存档" : (p.readAloud
+      ? "关掉这号的朗读（只是开关，进度不动）"
+      : "打开这号的朗读（只念每回合正文，用本机 TTS；探不到会静默跳过）"));
+    ttsBtn.onclick = () => toggleReadAloud(p);
+    acts.appendChild(ttsBtn);
     actTd.appendChild(acts);
     if (p.busy) { const h = document.createElement("div"); h.className = "sub"; h.textContent = busyHint; actTd.appendChild(h); }
 
     tr.append(qqTd, scriptTd, nodeTd, worldTd, bodyTd, timeTd, statusTd, actTd);
     body.appendChild(tr);
   }
+}
+async function toggleReadAloud(p) {
+  $("pMsg").textContent = "处理中…";
+  const r = await api("/api/player/readaloud", { qq: p.qq, enabled: !p.readAloud });
+  if (r.ok) {
+    $("pMsg").textContent = (r.message || "") + ((r.backups && r.backups.length) ? "\n备份：" + r.backups.join("\n") : "");
+  } else {
+    $("pMsg").textContent = r.message || "操作失败，存档没动。";
+  }
+  await loadPlayers();
+  await refresh();
+  renderPlayers();
 }
 async function playerAction(kind, p, confirmText) {
   if (!window.confirm(confirmText)) return;
@@ -890,17 +1265,17 @@ $("nOk").onclick = async () => {
   if (created) await openTheme(created);
   note("已创建空壳：" + r.path + "（剧本 id " + r.id + "）。填三段节点后点「校验并保存」。");
 };
-refresh().then(() => {
+refresh().then(async () => {
   // 打开面板先落到第一份故事上，省得对着空编辑器猜。
   if (!current) {
     const first = state.groups.flatMap(g => g.scripts).find(s => s.status === "完整") ||
       state.groups.flatMap(g => g.scripts)[0];
-    if (first) openTheme(first);
+    if (first) await openTheme(first);
   }
+  // 支持 #players 这样的直链，刷新后停在指定页签（等首份故事载完再切，别被 openTheme 抢回剧本页）。
+  const hashTab = (location.hash || "").replace("#", "");
+  if (["script", "notes", "players", "settings", "ref"].includes(hashTab)) setTab(hashTab);
 });
-// 支持 #players 这样的直链，刷新后停在指定页签。
-const hashTab = (location.hash || "").replace("#", "");
-if (["script", "notes", "players", "settings", "ref"].includes(hashTab)) setTab(hashTab);
 </script>
 </body>
 </html>

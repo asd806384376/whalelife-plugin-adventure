@@ -15,7 +15,10 @@ import {
 import { readManifest, manifestDrift } from "../manifest.ts";
 import { worldOf } from "../world.ts";
 import { resolveRuntimeDirs, RESERVED_DATA_DIRS } from "../storage.ts";
-import { listPlayers, restartPlayer, abandonPlayer, deletePlayer } from "./players.ts";
+import { listPlayers, restartPlayer, abandonPlayer, deletePlayer, setReadAloud } from "./players.ts";
+import { TtsLocator, normalizeBaseUrl } from "../tts-probe.ts";
+import { Narrator } from "../narrator.ts";
+import { listOutputDevices } from "../audio-out.ts";
 
 const adminDir = path.dirname(fileURLToPath(import.meta.url));
 const pluginDir = path.resolve(adminDir, "..");
@@ -328,7 +331,7 @@ function listThemes(): any {
     group.scripts.push(script);
   }
 
-  const categories = ["末日", "恐怖", "科幻"];
+  const categories = ["末日", "恐怖", "怪谈", "科幻"];
   for (const g of groups) if (!categories.includes(g.category)) categories.push(g.category);
   return { categories, groups, historyDir, dataReadOnly: true };
 }
@@ -369,12 +372,61 @@ export type PanelOptions = {
   hostCheck?: boolean;
   token?: string;
   onPlayerChanged?: (qq: string) => void;
+  /** 宿主侧实时探测本机 TTS（用引擎里的定位器，能读语音模块配置）；不传则用独立定位器。 */
+  onTtsProbe?: () => Promise<{ target?: any; detected?: any; manual?: string } | any>;
+  /** 宿主侧试听一句（用引擎里的朗读器）；不传则用临时朗读器。 */
+  onTtsPreview?: (text?: string) => Promise<{ ok: boolean; reason?: string }>;
+  /** 后台枚举本机输出设备（扬声器/耳机）；不传则用 audio-out.ts 现查。 */
+  onTtsDevices?: () => Promise<{ ok?: boolean; devices?: any[]; message?: string } | any>;
+  /** 测试用：覆盖 config.json 路径（默认插件目录下的 config.json）。 */
+  configFile?: string;
 };
+
+/* 独立面板服务没有引擎：懒建一份定位器/朗读器跑探测和试听；源码里不写死任何地址音色。 */
+let standaloneTts: { locator: TtsLocator; narrator: Narrator } | null = null;
+function fallbackTts(): { locator: TtsLocator; narrator: Narrator } {
+  if (!standaloneTts) {
+    const quiet = { info: () => {}, warn: () => {} };
+    const locator = new TtsLocator({
+      pluginDir,
+      getConfig: () => (readJsonSafe(configPath) || {})?.tts,
+      logger: quiet,
+    });
+    const narrator = new Narrator({
+      getTarget: () => locator.resolve(),
+      getConfig: () => (readJsonSafe(configPath) || {})?.tts,
+      logger: quiet,
+    });
+    standaloneTts = { locator, narrator };
+  }
+  return standaloneTts;
+}
+
+/* 探测结果 → 给界面看的一句话 + 结构化字段。 */
+function ttsProbeReply(target: any, detected: any, manual: string): any {
+  if (manual) {
+    return {
+      ok: true, found: false, manual: true, url: manual, detected,
+      message: `手填地址 ${manual} 已生效，会覆盖自动探测。点「试听一句」确认能出声；想恢复自动探测就把手填地址清空再点「重新探测」。`,
+    };
+  }
+  if (target?.url) {
+    return {
+      ok: true, found: true, url: target.url, voice: target.voice || "", via: target.via || "", detected,
+      message: `探到了本机 TTS：${target.url}${target.voice ? `（音色 ${target.voice}）` : ""}${target.via ? `，探到方式 ${target.via}` : ""}。点「试听一句」确认能出声。`,
+    };
+  }
+  return {
+    ok: true, found: false, detected,
+    message: "没探到本机 TTS（候选地址都连不上）。朗读会静默跳过，不影响游戏；如果服务开在别处，在下面手填地址再点「重新探测」或直接「试听一句」。",
+  };
+}
 
 export function createPanelHandler(opts: PanelOptions = {}) {
   const base = opts.base || "";
   const needToken = typeof opts.token === "string";
   const checkHost = opts.hostCheck === true;
+  const cfgFile = opts.configFile || configPath;
   const playerCtx = {
     pluginDir, themesDir, dataDir, archiveDir, historyDir,
     readIndex, onChanged: opts.onPlayerChanged,
@@ -408,9 +460,9 @@ export function createPanelHandler(opts: PanelOptions = {}) {
     if (req.method === "GET" && pathname === "/api/state") { json(res, 200, listThemes()); return; }
     if (req.method === "GET" && pathname === "/api/players") { json(res, 200, listPlayers(playerCtx)); return; }
     if (req.method === "GET" && pathname === "/api/config") {
-      const cfg = readJsonSafe(configPath) || {};
+      const cfg = readJsonSafe(cfgFile) || {};
       json(res, 200, {
-        text: fs.existsSync(configPath) ? fs.readFileSync(configPath, "utf8") : "",
+        text: fs.existsSync(cfgFile) ? fs.readFileSync(cfgFile, "utf8") : "",
         config: cfg,
         historyDir,
       });
@@ -474,6 +526,64 @@ export function createPanelHandler(opts: PanelOptions = {}) {
 
     const body = JSON.parse((await readBody(req)) || "{}");
 
+    /* 朗读：枚举本机音频输出设备（只返回设备名/编号，不写死任何设备）。 */
+    if (pathname === "/api/tts/devices") {
+      try {
+        const r: any = opts.onTtsDevices ? await opts.onTtsDevices() : await listOutputDevices();
+        const devices = Array.isArray(r?.devices)
+          ? r.devices.filter((d: any) => d && typeof d.name === "string" && d.name.trim())
+            .map((d: any) => ({ id: Number(d.id), name: String(d.name).trim() }))
+          : [];
+        json(res, 200, { ok: r?.ok !== false, devices, message: String(r?.message || "") });
+      } catch (e: any) {
+        json(res, 200, { ok: false, devices: [], message: String(e?.message || e) });
+      }
+      return;
+    }
+    /* 朗读：后台「重新探测本机 TTS」「试听一句」。探不到/合成失败都返回 ok:false 提示，不抛错。 */
+    if (pathname === "/api/tts/probe") {
+      let target: any = null;
+      let detected: any = null;
+      let hookManual = "";
+      try {
+        if (opts.onTtsProbe) {
+          const r: any = await opts.onTtsProbe();
+          target = r?.target || null;
+          detected = r?.detected ?? null;
+          hookManual = String(r?.manual || "");
+        } else {
+          const { locator } = fallbackTts();
+          target = await locator.locate(true).catch(() => null);
+        }
+      } catch (e: any) {
+        json(res, 200, { ok: false, message: "探测失败：" + String(e?.message || e) });
+        return;
+      }
+      const after = readJsonSafe(cfgFile) || {};
+      detected = detected || after?.tts?.detected || null;
+      const manual = normalizeBaseUrl(hookManual) || normalizeBaseUrl(after?.tts?.url);
+      json(res, 200, ttsProbeReply(target, detected, manual));
+      return;
+    }
+    if (pathname === "/api/tts/preview") {
+      try {
+        let r: { ok: boolean; reason?: string };
+        const text = String(body.text || "");
+        if (opts.onTtsPreview) r = await opts.onTtsPreview(text);
+        else r = await fallbackTts().narrator.preview(text);
+        json(res, 200, r.ok
+          ? { ok: true, message: "已送出试听，听听扬声器有没有声音（没声就检查地址、服务或播放器设置）。" }
+          : { ok: false, reason: r.reason || "", message: (r.reason || "试听失败") + "。朗读不可用时游戏照常能玩。" });
+      } catch (e: any) {
+        json(res, 200, { ok: false, message: "试听失败：" + String(e?.message || e) });
+      }
+      return;
+    }
+    if (pathname === "/api/player/readaloud") {
+      json(res, 200, setReadAloud(playerCtx, String(body.qq ?? ""), body.enabled === true));
+      return;
+    }
+
     const playerOps: Record<string, (ctx: any, qq: any) => any> = {
       "/api/player/restart": restartPlayer,
       "/api/player/abandon": abandonPlayer,
@@ -513,14 +623,14 @@ export function createPanelHandler(opts: PanelOptions = {}) {
       const check = validateConfigText(text);
       if (!check.ok) { json(res, 200, { ok: false, stage: "设置", ...check }); return; }
       // 只覆盖设置页开放编辑的字段；目录类字段保留原值，防止写到 data/ 之外的地方、也避免绕过迁移。
-      const current = readJsonSafe(configPath) || {};
+      const current = readJsonSafe(cfgFile) || {};
       const next = Object.assign({}, current, JSON.parse(text));
       for (const key of ["dataDir", "archiveDir", "backupDir", "themeHistoryDir"]) {
         if (next[key] !== current[key]) next[key] = current[key];
       }
       const nextText = JSON.stringify(next, null, 2) + "\n";
-      const backups = backupFiles([configPath]);
-      atomicWrite(configPath, nextText);
+      const backups = backupFiles([cfgFile]);
+      atomicWrite(cfgFile, nextText);
       json(res, 200, { ok: true, backups, config: next });
       return;
     }

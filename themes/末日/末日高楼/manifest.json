@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "storyId": "doomsday-highrise-descent",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "highrise-outbreak",
+          "name": "城区灾变",
+          "oneLine": "高楼所在街区的灾难背景。"
+        },
+        {
+          "id": "highrise-fire-system",
+          "name": "大楼消防分区",
+          "oneLine": "高楼内部的安全系统。"
+        },
+        {
+          "id": "highrise-rescue",
+          "name": "楼外救援行动",
+          "oneLine": "救援队的行动限制。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "cheng-yu",
+          "name": "程屿",
+          "oneLine": "大楼物业工程师。"
+        },
+        {
+          "id": "luo-qing",
+          "name": "罗晴",
+          "oneLine": "住在高层的建筑设计师。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "upper-corridor",
+          "name": "高层走廊",
+          "oneLine": "幸存者最初聚集的楼层走廊。"
+        },
+        {
+          "id": "fire-stairs",
+          "name": "消防楼梯",
+          "oneLine": "连接各楼层的主要垂直通道。"
+        },
+        {
+          "id": "elevator-lobby",
+          "name": "电梯厅",
+          "oneLine": "停运电梯所在的公共区域。"
+        },
+        {
+          "id": "machine-room",
+          "name": "电梯机房",
+          "oneLine": "电梯曳引机与控制柜所在区域。"
+        },
+        {
+          "id": "shaft-platform",
+          "name": "电梯井检修平台",
+          "oneLine": "可进入电梯井的窄平台。"
+        },
+        {
+          "id": "apartment-floor",
+          "name": "住户楼层",
+          "oneLine": "多个住户仍被困在房间内。"
+        },
+        {
+          "id": "water-room",
+          "name": "水泵房",
+          "oneLine": "高层供水与消防水泵区域。"
+        },
+        {
+          "id": "skybridge",
+          "name": "连廊",
+          "oneLine": "连接主楼与副楼的封闭连廊。"
+        },
+        {
+          "id": "roof-access",
+          "name": "屋顶门厅",
+          "oneLine": "通往屋顶与通信天线的门厅。"
+        },
+        {
+          "id": "roof",
+          "name": "主楼屋顶",
+          "oneLine": "高楼顶部的通信和救援信号区域。"
+        },
+        {
+          "id": "helipad",
+          "name": "直升机停机平台",
+          "oneLine": "楼顶边缘的设备平台。"
+        },
+        {
+          "id": "ground-lobby",
+          "name": "一层大厅",
+          "oneLine": "整栋楼的主出口与门厅。"
+        },
+        {
+          "id": "loading-ramp",
+          "name": "地下装卸坡道",
+          "oneLine": "连接地下车库和地面的车辆坡道。"
+        },
+        {
+          "id": "security-room",
+          "name": "保安室",
+          "oneLine": "一层门禁与消防控制中心。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "highrise-radio-call",
+          "name": "断续的楼内广播",
+          "oneLine": "广播系统传来不完整求救信息。"
+        },
+        {
+          "id": "highrise-stair-impact",
+          "name": "楼梯间撞击",
+          "oneLine": "消防门后出现连续撞击。"
+        },
+        {
+          "id": "highrise-roof-signal",
+          "name": "屋顶灯光回应",
+          "oneLine": "楼外救援人员回应屋顶信号。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1032 @@
+{
+  "id": "doomsday-highrise-descent",
+  "title": "末日高楼",
+  "summary": "城市陷入灾变，电梯停摆，幸存者被困在高层，只能从楼顶一路向下寻找出口。",
+  "intro": "整栋楼突然失去电力。电梯停在两层之间，楼道应急灯只剩一盏。楼下传来连续撞门声，楼顶的无线电却收到求救回应。",
+  "start": "start",
+  "draft": false,
+  "initial": {
+    "stamina": 82,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "高层走廊",
+      "text": "整栋楼突然失去电力，电梯停在两层之间。程屿建议先确认消防楼梯，罗晴却听见父亲在低层留下的求救语音。楼顶无线电也传来回应。",
+      "place": "upper-corridor",
+      "cast": [
+        "cheng-yu",
+        "luo-qing"
+      ],
+      "lookup": [
+        "world:highrise-outbreak",
+        "world:highrise-fire-system"
+      ],
+      "choices": [
+        {
+          "text": "检查消防楼梯，建立逐层下撤路线",
+          "to": "fire-stairs"
+        },
+        {
+          "text": "去电梯厅寻找被困乘客",
+          "to": "elevator-lobby"
+        },
+        {
+          "text": "逐户敲门，先救出住户",
+          "to": "apartment-floor"
+        },
+        {
+          "text": "上屋顶确认救援信号",
+          "to": "roof-access"
+        }
+      ]
+    },
+    "upper-corridor": {
+      "title": "高层走廊回撤点",
+      "text": "走廊里还有几户住户没有离开。你们可以重新组织队伍，也可以沿墙边的消防标识继续寻找下撤通道。",
+      "place": "upper-corridor",
+      "cast": [
+        "cheng-yu",
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "重新进入消防楼梯",
+          "to": "fire-stairs"
+        },
+        {
+          "text": "敲开相邻住户的门",
+          "to": "apartment-floor"
+        },
+        {
+          "text": "去电梯厅查看轿厢情况",
+          "to": "elevator-lobby"
+        }
+      ]
+    },
+    "fire-stairs": {
+      "title": "消防楼梯间",
+      "text": "楼梯间应急灯只亮了一半。防火门上的温度贴纸已经变色，门后传来断断续续的撞击声。",
+      "place": "fire-stairs",
+      "cast": [
+        "cheng-yu"
+      ],
+      "lookup": [
+        "events:highrise-stair-impact"
+      ],
+      "choices": [
+        {
+          "text": "逐层检查防火门温度",
+          "to": "fire-door-check"
+        },
+        {
+          "text": "沿扶手快速下到中层平台",
+          "to": "mid-landing"
+        }
+      ]
+    },
+    "fire-door-check": {
+      "title": "防火门检查",
+      "text": "程屿指出门缝里的烟尘正在向上流，说明低层某处发生了火情。继续下行必须避开烟气集中的楼层。",
+      "place": "fire-stairs",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "判断烟气流向",
+          "check": {
+            "label": "判断烟气流向",
+            "attr": "perception",
+            "difficulty": 53,
+            "outcomes": {
+              "great": {
+                "text": "你找到安全楼梯段，烟气暂时被隔开。",
+                "to": "mid-landing"
+              },
+              "pass": {
+                "text": "你确认这一层不能停留，改走设备层。",
+                "to": "utility-corridor"
+              },
+              "partial": {
+                "text": "烟雾刺激眼睛，你们需要短暂休息。",
+                "to": "smoke-control",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "门后温度过高，只能退回走廊。",
+                "to": "upper-corridor",
+                "status": {
+                  "stamina": -6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "smoke-control": {
+      "title": "排烟控制箱",
+      "text": "排烟控制箱的标签被撕掉一半。程屿记得消防系统有手动旁路，但不能确定哪个阀门对应当前分区。",
+      "place": "fire-stairs",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "切换排烟旁路",
+          "check": {
+            "label": "切换排烟旁路",
+            "attr": "will",
+            "difficulty": 56,
+            "outcomes": {
+              "great": {
+                "text": "回风阀关闭，楼梯间烟气明显变淡。",
+                "to": "utility-corridor"
+              },
+              "pass": {
+                "text": "旁路只运行了几分钟，足够通过。",
+                "to": "utility-corridor"
+              },
+              "partial": {
+                "text": "风机反转，烟气被吹向平台。",
+                "to": "smoke-retreat",
+                "status": {
+                  "stamina": -7
+                }
+              },
+              "fail": {
+                "text": "控制箱跳闸，必须撤离。",
+                "to": "smoke-retreat",
+                "status": {
+                  "stamina": -6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "smoke-retreat": {
+      "title": "烟气回涌",
+      "text": "楼梯间突然灌入浓烟。你们退回走廊，改走住户区的连通通道。",
+      "place": "upper-corridor",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "穿过住户走廊到水泵房",
+          "to": "apartment-floor"
+        },
+        {
+          "text": "绕回中层平台",
+          "to": "mid-landing"
+        }
+      ]
+    },
+    "mid-landing": {
+      "title": "中层平台",
+      "text": "平台上堆着几张折叠床和水桶。墙上的疏散图显示设备层有一条横向通道，可以绕开烟层。",
+      "place": "fire-stairs",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "走设备层横向通道",
+          "to": "utility-corridor"
+        },
+        {
+          "text": "继续下行到电梯机房",
+          "to": "machine-room"
+        }
+      ]
+    },
+    "utility-corridor": {
+      "title": "设备层走廊",
+      "text": "设备层走廊的灯忽明忽暗，地面有一条被拖拽的电缆。程屿确认电缆通往一层保安室。",
+      "place": "machine-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "沿电缆去保安室",
+          "to": "security-room"
+        },
+        {
+          "text": "从检修梯下到一层大厅",
+          "to": "ground-lobby"
+        }
+      ]
+    },
+    "elevator-lobby": {
+      "title": "电梯厅",
+      "text": "电梯轿厢卡在两层之间，里面有人敲击轿厢门。楼层显示屏停在“18”，但楼层指示灯没有亮。",
+      "place": "elevator-lobby",
+      "cast": [
+        "cheng-yu"
+      ],
+      "lookup": [
+        "events:highrise-radio-call"
+      ],
+      "choices": [
+        {
+          "text": "去机房确认轿厢位置",
+          "to": "machine-room"
+        },
+        {
+          "text": "从门缝与被困者沟通",
+          "to": "stuck-car"
+        }
+      ]
+    },
+    "machine-room": {
+      "title": "电梯机房",
+      "text": "曳引机还在缓慢转动，制动器温度偏高。程屿提醒，不能直接断电，否则轿厢可能继续下坠。",
+      "place": "machine-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "固定电梯制动器",
+          "check": {
+            "label": "固定电梯制动器",
+            "attr": "strength",
+            "difficulty": 54,
+            "outcomes": {
+              "great": {
+                "text": "制动器锁定，轿厢不再移动。",
+                "to": "brake-lock"
+              },
+              "pass": {
+                "text": "制动器暂时稳定，但不能承载太久。",
+                "to": "shaft-platform"
+              },
+              "partial": {
+                "text": "工具滑脱，手指被夹伤。",
+                "to": "machine-injury",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "制动器温度过高，只能撤离机房。",
+                "to": "elevator-lobby",
+                "status": {
+                  "stamina": -7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "machine-injury": {
+      "title": "机房夹伤",
+      "text": "程屿替你包扎手指，提醒你之后不能再用受伤的手攀爬。检修梯就在机房侧面。",
+      "place": "machine-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "沿检修梯去电梯井平台",
+          "to": "shaft-platform",
+          "status": {
+            "stamina": -2
+          }
+        },
+        {
+          "text": "回电梯厅与被困者沟通",
+          "to": "stuck-car"
+        }
+      ]
+    },
+    "brake-lock": {
+      "title": "制动器锁定",
+      "text": "轿厢终于停稳。被困者说轿厢里还有一名老人，必须从上方检修口才能安全救出。",
+      "place": "machine-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "进入电梯井检修平台",
+          "to": "shaft-platform"
+        },
+        {
+          "text": "让被困者按指示从轿厢顶门出来",
+          "to": "stuck-car"
+        }
+      ]
+    },
+    "stuck-car": {
+      "title": "轿厢门外",
+      "text": "你隔着门听见里面的人回应。轿厢地板倾斜，不能让所有人同时移动。",
+      "place": "elevator-lobby",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "稳定轿厢内乘客",
+          "check": {
+            "label": "稳定轿厢内乘客",
+            "attr": "will",
+            "difficulty": 51,
+            "outcomes": {
+              "great": {
+                "text": "乘客按顺序移动，轿厢保持平衡。",
+                "to": "shaft-platform"
+              },
+              "pass": {
+                "text": "老人被扶到安全位置，但仍需要协助。",
+                "to": "shaft-platform"
+              },
+              "partial": {
+                "text": "轿厢晃动，必须暂时停止救援。",
+                "to": "machine-room",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "轿厢突然下沉，所有人退离门口。",
+                "to": "elevator-lobby",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shaft-platform": {
+      "title": "电梯井检修平台",
+      "text": "检修平台只有一人宽，井底深处传来金属碰撞声。固定梯可以通往设备层，也能向下接近轿厢顶部。",
+      "place": "shaft-platform",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "通过狭窄检修平台",
+          "check": {
+            "label": "通过狭窄检修平台",
+            "attr": "move",
+            "difficulty": 57,
+            "outcomes": {
+              "great": {
+                "text": "你稳稳通过，抵达轿厢顶部。",
+                "to": "car-roof"
+              },
+              "pass": {
+                "text": "你通过了，但工具掉进井底。",
+                "to": "car-roof",
+                "status": {
+                  "stamina": -3
+                }
+              },
+              "partial": {
+                "text": "脚下打滑，抓住梯子后退回机房。",
+                "to": "machine-room",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "平台固定件松动，只能退回机房。",
+                "to": "machine-room",
+                "status": {
+                  "stamina": -7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "car-roof": {
+      "title": "轿厢顶部",
+      "text": "轿厢顶门可以打开，但里面的人必须先移到靠近井壁的一侧。罗晴通过对讲机安抚他们。",
+      "place": "shaft-platform",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "打开顶门，把乘客引到检修平台",
+          "to": "ground-lobby"
+        },
+        {
+          "text": "先把轿厢升到最近楼层再开门",
+          "to": "machine-room"
+        }
+      ]
+    },
+    "apartment-floor": {
+      "title": "住户楼层",
+      "text": "走廊里有几户人家用家具顶住防盗门。罗晴认出父亲的门牌，门下却塞出一张写着“不要走楼梯”的纸条。",
+      "place": "apartment-floor",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "先救隔壁被困的老人",
+          "to": "neighbor-flat"
+        },
+        {
+          "text": "去父亲家确认留言来源",
+          "to": "father-flat"
+        }
+      ]
+    },
+    "neighbor-flat": {
+      "title": "邻居家门口",
+      "text": "门内是一位行动不便的老人和他的孙女。老人说楼下水泵房还有水，但消防门已经打不开。",
+      "place": "apartment-floor",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "打开邻居家的防盗门",
+          "check": {
+            "label": "打开邻居家的防盗门",
+            "attr": "strength",
+            "difficulty": 49,
+            "outcomes": {
+              "great": {
+                "text": "门锁打开，老人和孩子安全出来。",
+                "to": "water-room"
+              },
+              "pass": {
+                "text": "门被打开，但老人需要搀扶。",
+                "to": "skybridge",
+                "status": {
+                  "stamina": -2
+                }
+              },
+              "partial": {
+                "text": "门链卡住，你只能从门缝递入工具。",
+                "to": "father-flat",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "门后家具倒塌，必须退开。",
+                "to": "apartment-floor",
+                "status": {
+                  "stamina": -6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "father-flat": {
+      "title": "父亲的住处",
+      "text": "屋里没有人，桌上留着一张手绘路线图，标出水泵房和副楼连廊。罗晴确认父亲可能已经下楼。",
+      "place": "apartment-floor",
+      "cast": [
+        "luo-qing"
+      ],
+      "lookup": [
+        "world:highrise-fire-system"
+      ],
+      "choices": [
+        {
+          "text": "沿路线去水泵房",
+          "to": "water-room"
+        },
+        {
+          "text": "通过连廊去副楼寻找父亲",
+          "to": "skybridge"
+        }
+      ]
+    },
+    "water-room": {
+      "title": "水泵房",
+      "text": "消防水泵仍有压力，但一只阀门被锁住。水箱旁放着一只写有楼层号的工具箱。",
+      "place": "water-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "判断水泵阀门的正确顺序",
+          "check": {
+            "label": "判断水泵阀门的正确顺序",
+            "attr": "perception",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "水泵恢复运行，消防管线重新有水。",
+                "to": "pump-control"
+              },
+              "pass": {
+                "text": "只有一条支路恢复供水。",
+                "to": "skybridge"
+              },
+              "partial": {
+                "text": "阀门回弹，水溅湿设备层电缆。",
+                "to": "water-spill",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "阀门锁死，必须改走连廊。",
+                "to": "skybridge",
+                "status": {
+                  "stamina": -4
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "pump-control": {
+      "title": "消防泵恢复",
+      "text": "水压恢复后，楼梯间的温度下降，低层烟气也开始被喷淋压住。程屿认为可以重新使用消防楼梯。",
+      "place": "water-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "沿消防楼梯下到一层大厅",
+          "to": "ground-lobby"
+        },
+        {
+          "text": "带着水泵记录去保安室",
+          "to": "security-room"
+        }
+      ]
+    },
+    "water-spill": {
+      "title": "设备层积水",
+      "text": "阀门回弹导致积水漫过地面，电缆必须绕开。你们从另一侧的连廊门撤离。",
+      "place": "water-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "从连廊绕去副楼",
+          "to": "skybridge"
+        },
+        {
+          "text": "退回消防楼梯",
+          "to": "fire-stairs"
+        }
+      ]
+    },
+    "roof-access": {
+      "title": "屋顶门厅",
+      "text": "屋顶门的电磁锁已经失电，但机械锁从里面反锁。门外的无线电持续发出短促噪声。",
+      "place": "roof-access",
+      "cast": [
+        "luo-qing"
+      ],
+      "lookup": [
+        "events:highrise-roof-signal"
+      ],
+      "choices": [
+        {
+          "text": "拆开门厅侧面的检修面板",
+          "to": "roof-door-panel"
+        },
+        {
+          "text": "从设备层绕到屋顶维护梯",
+          "to": "roof-maintenance"
+        }
+      ]
+    },
+    "roof-door-panel": {
+      "title": "门禁检修面板",
+      "text": "面板里有三组接线，标签被烟熏黑。程屿认出其中一组是消防联动，不能随便短接。",
+      "place": "roof-access",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "恢复屋顶门禁",
+          "check": {
+            "label": "恢复屋顶门禁",
+            "attr": "perception",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "门锁恢复，屋顶门顺利打开。",
+                "to": "roof"
+              },
+              "pass": {
+                "text": "门锁只释放一次，必须马上通过。",
+                "to": "roof"
+              },
+              "partial": {
+                "text": "线路短路，门厅灯全部熄灭。",
+                "to": "roof-maintenance",
+                "status": {
+                  "stamina": -4
+                }
+              },
+              "fail": {
+                "text": "消防联动启动，防火门自动闭合。",
+                "to": "upper-corridor",
+                "status": {
+                  "stamina": -6
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "roof-maintenance": {
+      "title": "屋顶维护梯",
+      "text": "维护梯外侧暴露在风里，梯子通向天线平台。下方城市道路有救援灯光移动。",
+      "place": "roof-access",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "攀过屋顶维护梯",
+          "check": {
+            "label": "攀过屋顶维护梯",
+            "attr": "climb",
+            "difficulty": 53,
+            "outcomes": {
+              "great": {
+                "text": "你抓稳扶手，安全抵达天线平台。",
+                "to": "roof"
+              },
+              "pass": {
+                "text": "你抵达平台，但体力消耗明显。",
+                "to": "roof",
+                "status": {
+                  "stamina": -3
+                }
+              },
+              "partial": {
+                "text": "梯子晃动，你滑回门厅平台。",
+                "to": "roof-access",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "固定点松脱，只能退回设备层。",
+                "to": "utility-corridor",
+                "status": {
+                  "stamina": -7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "roof": {
+      "title": "主楼屋顶",
+      "text": "屋顶风很大，天线电源指示灯仍亮着。楼外救援灯以两短一长闪烁，罗晴发现父亲的手机定位曾从副楼发出。",
+      "place": "roof",
+      "cast": [
+        "luo-qing"
+      ],
+      "lookup": [
+        "world:highrise-rescue",
+        "events:highrise-roof-signal"
+      ],
+      "choices": [
+        {
+          "text": "启动天线，向救援队报告楼内人数",
+          "to": "roof-radio"
+        },
+        {
+          "text": "去副楼连廊寻找父亲",
+          "to": "skybridge"
+        }
+      ]
+    },
+    "roof-radio": {
+      "title": "天线平台",
+      "text": "无线电接通后，救援队要求你们标明可承重的接应位置。屋顶维护平台可以承受少数人，但不能让所有住户集中上来。",
+      "place": "roof",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "通过无线电传达楼体情况",
+          "check": {
+            "label": "通过无线电传达楼体情况",
+            "attr": "will",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "救援队确认屋顶接应计划。",
+                "to": "helipad"
+              },
+              "pass": {
+                "text": "救援队收到信息，但要求再确认平台人数。",
+                "to": "ground-lobby"
+              },
+              "partial": {
+                "text": "无线电受到干扰，信号中断。",
+                "to": "roof",
+                "status": {
+                  "stamina": -3
+                }
+              },
+              "fail": {
+                "text": "屋顶天线过载，必须切断电源。",
+                "to": "skybridge",
+                "status": {
+                  "stamina": -5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "skybridge": {
+      "title": "副楼连廊",
+      "text": "连廊玻璃有一道裂纹，风压让门扇不断回弹。副楼走廊里亮着一盏手电，像是在等人。",
+      "place": "skybridge",
+      "cast": [
+        "luo-qing"
+      ],
+      "lookup": [
+        "events:highrise-radio-call"
+      ],
+      "choices": [
+        {
+          "text": "通过受损连廊",
+          "check": {
+            "label": "通过受损连廊",
+            "attr": "move",
+            "difficulty": 56,
+            "outcomes": {
+              "great": {
+                "text": "你抓住门框，顺利穿过连廊。",
+                "to": "annex-floor"
+              },
+              "pass": {
+                "text": "你通过了，但连廊门无法再从这一侧打开。",
+                "to": "annex-floor",
+                "status": {
+                  "stamina": -3
+                }
+              },
+              "partial": {
+                "text": "玻璃碎片划伤腿部。",
+                "to": "bridge-injury",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "风压将门扇撞回，只能退回主楼。",
+                "to": "roof",
+                "status": {
+                  "stamina": -5
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "bridge-injury": {
+      "title": "连廊擦伤",
+      "text": "罗晴替你包扎腿部，副楼门已经被风压吹开一条缝。",
+      "place": "skybridge",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "趁风势减弱穿过连廊",
+          "to": "annex-floor",
+          "status": {
+            "stamina": -2
+          }
+        },
+        {
+          "text": "退回主楼走消防楼梯",
+          "to": "fire-stairs"
+        }
+      ]
+    },
+    "annex-floor": {
+      "title": "副楼走廊",
+      "text": "副楼的灯光来自一间没有关门的住户家。屋里有人回应罗晴的呼唤，声音正是她父亲。",
+      "place": "skybridge",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "进入房间接应父亲",
+          "to": "father-rescue"
+        },
+        {
+          "text": "先从副楼楼梯下到一层",
+          "to": "ground-lobby"
+        }
+      ]
+    },
+    "father-rescue": {
+      "title": "父女重逢",
+      "text": "罗晴的父亲腿部受伤，但还能行走。他说副楼地下装卸坡道没有被车辆堵死，可能是最稳妥的出口。",
+      "place": "skybridge",
+      "cast": [
+        "luo-qing"
+      ],
+      "choices": [
+        {
+          "text": "带父亲从地下装卸坡道撤离",
+          "to": "loading-ramp"
+        },
+        {
+          "text": "回主楼大厅与其他住户汇合",
+          "to": "ground-lobby"
+        }
+      ]
+    },
+    "security-room": {
+      "title": "一层保安室",
+      "text": "保安室的消防控制屏显示主楼大厅、地下坡道和屋顶平台三处仍可使用。程屿把各层住户名单交给你，必须选一条能容纳更多人的路线。",
+      "place": "security-room",
+      "cast": [
+        "cheng-yu"
+      ],
+      "lookup": [
+        "world:highrise-rescue",
+        "events:highrise-radio-call"
+      ],
+      "choices": [
+        {
+          "text": "打开大厅消防卷帘，走主出口",
+          "to": "ground-lobby"
+        },
+        {
+          "text": "解锁地下装卸坡道",
+          "to": "loading-ramp"
+        },
+        {
+          "text": "通知救援队从屋顶平台接应",
+          "to": "helipad"
+        }
+      ]
+    },
+    "ground-lobby": {
+      "title": "一层大厅",
+      "text": "一层大厅的玻璃门被一辆失控车辆顶住，旋转门变形卡死。门外救援灯已经照进大厅，保安室的手动开关仍可操作。",
+      "place": "ground-lobby",
+      "cast": [
+        "cheng-yu"
+      ],
+      "lookup": [
+        "world:highrise-rescue"
+      ],
+      "choices": [
+        {
+          "text": "清理大厅主出口",
+          "check": {
+            "label": "清理大厅主出口",
+            "attr": "strength",
+            "difficulty": 57,
+            "outcomes": {
+              "great": {
+                "text": "车辆被拖离，主门恢复通行。",
+                "to": "main-exit"
+              },
+              "pass": {
+                "text": "清出一条单人通道，能分批撤出。",
+                "to": "main-exit"
+              },
+              "partial": {
+                "text": "卷帘装置卡住，玻璃门仍无法移动。",
+                "to": "loading-ramp",
+                "status": {
+                  "stamina": -6
+                }
+              },
+              "fail": {
+                "text": "车辆再次滑动，必须退到保安室。",
+                "to": "security-room",
+                "status": {
+                  "stamina": -8
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "loading-ramp": {
+      "title": "地下装卸坡道",
+      "text": "坡道上有浅水，防火卷帘门停在半空。外面传来救援队敲击金属护栏的声音。",
+      "place": "loading-ramp",
+      "cast": [
+        "cheng-yu"
+      ],
+      "choices": [
+        {
+          "text": "升起地下坡道卷帘门",
+          "check": {
+            "label": "升起地下坡道卷帘门",
+            "attr": "strength",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "卷帘门升起，坡道恢复通行。",
+                "to": "ramp-exit"
+              },
+              "pass": {
+                "text": "门只升到车辆能通过的高度。",
+                "to": "ramp-exit"
+              },
+              "partial": {
+                "text": "手动链条脱落，必须从侧梯撤退。",
+                "to": "ground-lobby",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "积水淹过电机，卷帘门无法启动。",
+                "to": "security-room",
+                "status": {
+                  "stamina": -7
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "helipad": {
+      "title": "屋顶接应平台",
+      "text": "救援队的绳索已经固定在维护平台，但平台空间有限，只能先接应伤员和行动不便的人。",
+      "place": "helipad",
+      "cast": [
+        "luo-qing"
+      ],
+      "lookup": [
+        "events:highrise-roof-signal"
+      ],
+      "choices": [
+        {
+          "text": "先送伤员和老人上平台",
+          "to": "ending-roof"
+        },
+        {
+          "text": "让救援队把绳索转接到副楼",
+          "to": "ending-annex"
+        }
+      ]
+    },
+    "main-exit": {
+      "title": "主出口",
+      "text": "大厅主出口终于打开。救援人员进入楼内，开始按楼层逐批引导住户撤离。",
+      "place": "ground-lobby",
+      "ending": "主楼疏散成功"
+    },
+    "ramp-exit": {
+      "title": "地下坡道出口",
+      "text": "地下坡道通向后街，救援队用车辆接走了先行撤出的住户。你们带出了重要的住户名单和设备记录。",
+      "place": "loading-ramp",
+      "ending": "地下坡道撤离"
+    },
+    "ending-roof": {
+      "title": "屋顶接应",
+      "text": "救援队先接走伤员和老人。罗晴与父亲留在平台边缘，直到最后一批住户也完成转移。",
+      "place": "helipad",
+      "ending": "屋顶救援"
+    },
+    "ending-annex": {
+      "title": "副楼转接",
+      "text": "救援队把绳索转到副楼连廊，更多住户得以从相对安全的副楼撤出。主楼仍有区域被封锁，但幸存者获得了接应。",
+      "place": "skybridge",
+      "ending": "副楼接应"
+    }
+  }
+}

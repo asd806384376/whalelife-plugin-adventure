@@ -4,6 +4,8 @@
 
 加故事 = 新建一个目录 + 在 `themes/index.json` 里加一条。**不要改引擎代码。**
 
+> **给 GPT 的写作流程**：每写完一本，先在 `plugins/adventure` 目录下跑一遍校验 `D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --verify`（自动重建 manifest + 整包校验，见第 12 节），**全部通过后再交文件**；如果有报错，把完整报错一起贴回来，别只交文件。
+
 ## 1. 目录结构
 
 ```
@@ -66,7 +68,7 @@ themes/
 
 ## 3. story.json
 
-节点式剧本，字段和以前**完全一样**，一个都不要加（写半开放剧本的话多一个 `defaultTime` 和 `world`，见第 4 节）：
+节点式剧本，字段和以前**完全一样**，一个都不要加（写半开放剧本的话多一个 `defaultTime` 和 `world`，见第 4 节；**新写的恐怖题材**才用下面的 `genre` / `oneLife` / `noHealthBar` / `rescueOnHigh`，旧题材一个字不改）：
 
 ```json
 {
@@ -85,6 +87,19 @@ themes/
 ```
 
 `draft` / `rerollCost` / `initial` / `items` / `loot` 都可以省；`id` 必须和索引里的 `id` 一致。
+
+**新恐怖题材的两个剧本级开关**（只给新写的恐怖题材用，旧题材不写、一个字不改）：
+
+- `"genre": "…"`：新分类名，自定义，别和现有分类重名。
+- `"noHealthBar": true`：整篇不显示也不使用身体三项——不显示「体力 · 负重 · 伤口」状态行，D100 不加身体修正，选项/事件/判定结果里的 `stamina` / `load` / `addWound` / `removeWound` 一律忽略，搜刮和搏一把拿到的东西不记负重，重掷免费；正文里的 `{stamina}` / `{load}` / `{wounds}` 变成空串。旧的 `"body": false` 等价，继续兼容。
+- `"oneLife": true`：一条命。判定/搏一把只要不是成功（`partial` / `fail` 或 `bad`），或者失败分支原本通向非结局节点，都直接进死亡结局节点；优先用失败分支指向的结局节点，否则用 `deathEnding` 指定的节点 / 标了 `"death": true` 的结局节点 / 结局名带「死/亡」的结局节点。正文写法：**选错就直接 `to` 或 `failTo` 死亡结局节点，别再写扣血那套；死亡节点必须写 `"ending": "…"`，别悬空**。建议同时在顶层写 `"deathEnding": "节点id"`，或在死亡结局节点上标 `"death": true`。
+- 节点级骰子救援 `rescueOnHigh: { "min": 90, "event": "节点id" }`：挂在会掷骰的节点上。一条命剧本（或失败分支通向死亡结局的节点）里，失败时如果这次 D100 **掷出值**（原值，不含修正）≥ `min`，且本局还没用过救援，就不判死，改跳去 `event` 节点继续剧情；每局最多一次。`event` 必须是能继续玩的普通节点，不能是结局节点。没到 `min` 时正文会说明「骰子救援没触发：掷出 X，要到 N 才行」。哪几个节点挂了救援，在题材说明或本文件里写清楚。
+- `oneLife` 剧本以剧本为准：开局四档（无血条 / 简单 / 普通 / 困难）里选哪档，选错都会进死亡结局（无血条档也一样），除非触发节点救援；四档只调判定线和失败惩罚。
+- 老规矩：人物先登记 `characters.json`，再在节点上用 `cast` 引用，不要把设定原文抄进 `story.json`。
+
+**四档（无血条 / 简单 / 普通 / 困难）**是玩家开局时自己选的，不需要在 `story.json` 里写；旧存档没有 `mode` 按普通算。剧本里 `check` / `gamble` 的 `difficulty` 仍是基准难度：简单/普通/困难在合计上 `+10 / 0 / -10`，失败惩罚 `×0.5 / ×1 / ×1.5`，重掷代价 `半价 / 原价 / 加半`。无血条档对没写 `oneLife` 的剧本：失败不结束也不判死，失败分支若通向结局就改走另一个非结局失败分支，没有就留在原处。
+
+**怪谈类不走四档**：`"genre": "怪谈"` 的剧本（或放在顶层 `怪谈/` 分类下的剧本），开局不弹选档，直接进剧情；判定固定按普通规则（合计 `+0`、失败惩罚 `×1`、重掷原价），没有无血条（无敌）档，「换档」也不生效。存档 `mode` 记 `none`；第一回合正文之后才会问一次「要不要听朗读（听 / 不听）」，回答写进同一个朗读开关；本机没探到 TTS 就不问。`oneLife` / `noHealthBar` / `rescueOnHigh` 照旧生效。旧「恐怖」分类的剧本（即使名字带「怪谈」）不受影响，照旧四档。
 
 ### 节点
 
@@ -107,6 +122,8 @@ themes/
 | `place` | 地点 id | 这一幕在哪，来自 `locations.json`；写了就自动把这条地点设定附在正文后 |
 | `cast` | 人物 id 数组 | 这一幕在场的人物，全部来自 `characters.json` |
 | `lookup` | `"类别:id"` 数组 | 要顺带取出的设定条目，类别是 `characters` / `locations` / `world` / `events` |
+| `rescueOnHigh` | `{ "min": 90, "event": "节点id" }` | 仅新恐怖题材：这个节点上掷骰失败要命时，D100 掷出值 ≥ `min` 且本局没用过救援，就跳去 `event` 节点，不判死（每局一次） |
+| `death` | `true` | 仅新恐怖题材：标记这个 `ending` 节点是死亡结局（`oneLife` 默认往这里送） |
 
 `place` 和 `lookup` 是一条线有设定可取的**主要**入口：不写这两个，`characters.json` / `locations.json` 就等于没接上，玩家永远看不到。节点式剧本和半开放剧本都认。
 
@@ -389,8 +406,8 @@ themes/
 结构速览：
 
 ```bash
-node --experimental-strip-types cli.ts --world            # 全部半开放剧本
-node --experimental-strip-types cli.ts --world 末日/自然灾害
+D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --world            # 全部半开放剧本
+D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --world 末日/自然灾害
 ```
 
 会列阶段表、每段三个池子各有几条、结局条件。
@@ -463,7 +480,7 @@ id 规则：小写字母、数字、连字符，`^[a-z0-9-]+$`，同一文件内
 生成方式，任选其一：
 
 ```bash
-node --experimental-strip-types cli.ts --manifest     # 重建全部故事的清单
+D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --manifest     # 重建全部故事的清单
 ```
 
 或者后台面板打开故事后点那条 `manifest.json（清单 N 条）` 按钮；保存 story 时也会自动重建一次。
@@ -480,14 +497,14 @@ node --experimental-strip-types cli.ts --manifest     # 重建全部故事的清
   - 半开放剧本里不这么写：用 `"event": "search"` + 节点的 `searchLoot`，掉落表由那一处决定，这样同一处连翻才会掉档（见 4.6）。
 - 物品在顶层 `items` 里：`{ "water": { "name": "矿泉水", "load": 1 } }`。
 
-身体只有三项：`stamina` 0–100、`load`、`wounds`（`leg` / `arm` / `head` / `chest`）。体力 <30 减 15、<60 减 5；负重 >12 减 15、>6 减 5。
+身体只有三项：`stamina` 0–100、`load`、`wounds`（`leg` / `arm` / `head` / `chest`）。体力 <30 减 15、<60 减 5；负重 >12 减 15、>6 减 5。`story.json` 写 `"noHealthBar": true`（或旧的 `"body": false`）时这三项整篇关闭（见第 3 节）。
 
 ## 8. 校验
 
 ```bash
 cd plugins/adventure
-node --experimental-strip-types cli.ts --check     # 全部故事
-node --experimental-strip-types cli.ts --manifest  # 重建清单
+D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --check     # 全部故事
+D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --manifest  # 重建清单
 ```
 
 报错格式：`文件相对路径: [故事 id] 第 N 行 [字段路径] 说明`，例如
@@ -553,7 +570,28 @@ node --experimental-strip-types cli.ts --manifest  # 重建清单
 ## 11. 自测
 
 ```bash
-node --experimental-strip-types cli.ts --selftest
+D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --selftest
 ```
 
 改过插件代码后要**重启整个宿主**让 `scan()` 重新载入；只改 JSON 走面板保存即可，不用重启。后台面板还会自动处理索引备份与写路径隔离，详见 [README.md](README.md) 的「后台面板」一节。
+
+## 12. 常见错误（写完自查）
+
+交稿前逐条对照。`cli.ts --verify` 能拦下的会直接报错（缺 `start`、id 对不上、孤岛节点、两条选项所有档都落到同一组节点、物品只登记没发出去、怪谈缺 `rescueOnHigh` 或判定少于 6 处、模板句等），拦不下的靠写完自己读一遍；只看某一本可在命令后加故事 id 或目录（例如 `--verify 恐怖/新本子`）：
+
+```bash
+cd plugins/adventure
+D:\whalelife\runtime\node-v24.21.0-win-x64\node.exe --experimental-strip-types cli.ts --verify
+```
+
+1. **缺顶层 `start`**：剧本最外层必须有 `"start": "start"`（第一个节点的 key），缺了校验直接报错。
+2. **`check` / `gamble` 写在节点上**：它们只能写在 `choices` 的选项里；写在节点上引擎不会执行，玩家会卡在「这段没有选项」。
+3. **id 对不上**：剧本最外层的 `id` 要和目录名（`path` 目录）、`manifest.json` 里的 `storyId` 保持一致，别起两个名字。
+4. **孤岛节点**：每个节点都得能走到某个结局；不许留孤岛节点（没有任何选项指过去的节点）。
+5. **同一个模板填内容**：固定句式的四选一（「沿主通道调查现场」「整理现有线索，前往最后现场」）、「·另一侧」「你选择了更谨慎的办法……」这类一律不许出现；每段正文、每个选项都要按当前场景单独写。
+6. **篇幅和判定不够**：每本至少 20–25 个节点、3–5 条岔路；恐怖、怪谈每本至少 6 处判定，难度 40–60；四档 `outcomes`（`great` / `pass` / `partial` / `fail`）要能对上；四档判定尽量各自落到不同节点，两个选项也别指向同一个节点（`--verify` 会报「两条选项所有档都落到同一组节点」的选项）。
+7. **抄设定原文**：`locations` / `world` / `events` 的 `detail` 不许整段抄进节点的 `text`（只写摘要或改写成正文，设定原文留在设定文件里）。
+8. **物品只登记不发**：`items` 里列了名字的物品，必须在某个节点用 `loot` 或 `gamble` 的 `items` 把它发出去；发不出去就把顶层 `items` 删掉。
+9. **怪谈缺开关**：怪谈必须挂上 `oneLife`、`noHealthBar`、`deathEnding`，再在会掷骰的节点挂上 `rescueOnHigh` 留一次救援（每局一次；`event` 指向能继续玩的普通节点，不能是结局节点）。
+10. **人物没登记或没写到**：人物要先登记进 `characters.json` 再上 `cast`；挂了 `cast` 的节点，正文里得真的写到这个人。
+11. **手写 `manifest.json`**：manifest 自动生成，不用手写，也不用改它（`--verify` / `--manifest` 会重建）。

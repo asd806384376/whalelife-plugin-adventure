@@ -32,6 +32,22 @@ const STATUS_LABEL: Record<string, string> = {
 const WOUND_LABEL: Record<string, string> = {
   leg: "腿伤", arm: "手臂伤", head: "头部伤", chest: "胸伤",
 };
+const MODE_LABEL: Record<string, string> = {
+  nobody: "无血条", easy: "简单", normal: "普通", hard: "困难", none: "怪谈",
+};
+function modeKeyOf(state: any): string {
+  const raw = String(state?.mode ?? state?.difficulty ?? "normal").trim().toLowerCase();
+  if (raw === "怪谈" || raw === "kaidan") return "none";
+  return MODE_LABEL[raw] ? raw : "normal";
+}
+function themeNoHealthBar(theme: any): boolean {
+  return theme?.noHealthBar === true || theme?.body === false;
+}
+/* 怪谈类剧本（genre 标怪谈，或所在小分类是顶层「怪谈」）：不走四档，后台显示成「怪谈」。 */
+function themeIsKaidan(theme: any, group?: any): boolean {
+  if (/怪谈/.test(String(theme?.genre || "").trim())) return true;
+  return !!group && String(group.category || "") === "怪谈";
+}
 
 function readJson(file: string): any {
   try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return null; }
@@ -234,6 +250,7 @@ export function listPlayers(ctx: PlayerContext): any {
   for (const entry of entries) {
     if (!entry.isDirectory() || RESERVED_DATA_DIRS.has(entry.name)) continue;
     const qq = entry.name;
+    const web = /^web-/i.test(qq);
     const state = readJson(path.join(qqDir(ctx, qq), "state.json"));
     const slots = readJson(path.join(qqDir(ctx, qq), "slots.json"));
     const history = readJson(path.join(qqDir(ctx, qq), "history.json"));
@@ -243,11 +260,17 @@ export function listPlayers(ctx: PlayerContext): any {
     const live = found ? scriptVersion(ctx, found.script) : "";
     const saved = String(state?.scriptVersion || "");
     const body = bodyOf(state?.body);
+    const modeKey = themeIsKaidan(theme, found?.group) ? "none" : modeKeyOf(state);
+    const bodyOn = modeKey !== "nobody" && !themeNoHealthBar(theme);
     const node = state?.node ? String(state.node) : "";
     const nodeObj = theme && node ? (theme.nodes || {})[node] : null;
     const status = String(state?.status || (state?.theme ? "active" : "—"));
     players.push({
       qq,
+      /* 来源：web-<名字> 是网页版玩家，其余数字号是 QQ 玩家。 */
+      name: web ? qq.replace(/^web-/i, "") : "",
+      source: web ? "web" : "qq",
+      sourceLabel: web ? "网页版" : "QQ",
       hasState: !!state,
       scriptId: String(found?.script.id || ref || ""),
       scriptTitle: String(found?.script.title || state?.themeTitle || ""),
@@ -260,6 +283,13 @@ export function listPlayers(ctx: PlayerContext): any {
       load: body.load,
       wounds: body.wounds,
       woundsRaw: body.woundsRaw,
+      bodyEnabled: bodyOn,
+      mode: modeKey,
+      modeLabel: MODE_LABEL[modeKey] || "普通",
+      difficulty: MODE_LABEL[modeKey] || "普通",
+      rescueUsed: state?.rescueUsed === true,
+      /* 朗读开关：每局跟着 state.json 走；旧档没有这个字段按关。 */
+      readAloud: state?.readAloud === true,
       status,
       statusLabel: STATUS_LABEL[status] || status,
       shelved: status === "shelved",
@@ -294,7 +324,7 @@ export function listPlayers(ctx: PlayerContext): any {
 function guard(ctx: PlayerContext, qqRaw: any): { ok: boolean; message?: string; state?: any; qq?: string } {
   const qq = String(qqRaw || "").trim();
   if (!qq || qq.includes("/") || qq.includes("\\") || qq.includes("..")) {
-    return { ok: false, message: "QQ 号不合法" };
+    return { ok: false, message: "玩家编号不合法" };
   }
   const dir = qqDir(ctx, qq);
   if (!fs.existsSync(dir)) return { ok: false, message: "这个号的存档目录不存在（可能已经清掉了）" };
@@ -321,6 +351,8 @@ export function restartPlayer(ctx: PlayerContext, qqRaw: any): any {
   if (!(theme.nodes || {})[theme.start]) return { ok: false, message: `剧本的 start 节点 ${theme.start} 不存在，先修剧本。` };
 
   const backups = backupPlayer(ctx, qq);
+  const modeKey = themeIsKaidan(theme, found.group) ? "none" : modeKeyOf(state);
+  const bodyOn = modeKey !== "nobody" && !themeNoHealthBar(theme);
   const initial = theme.initial || {};
   const next: any = {
     ...state,
@@ -332,14 +364,17 @@ export function restartPlayer(ctx: PlayerContext, qqRaw: any): any {
     themeTitle: String(found.script.title || theme.title || found.script.id),
     node: String(theme.start),
     flags: [],
-    body: {
+    body: bodyOn ? {
       stamina: Number(initial.stamina ?? 70),
       load: Number(initial.load ?? 0),
       wounds: Array.isArray(initial.wounds) ? [...initial.wounds] : [],
-    },
+    } : {},
     status: "active",
+    mode: modeKey,
+    rescueUsed: false,
     ending: null,
     awaiting: null,
+    pendingStart: null,
     lastAction: null,
     endingArchived: false,
     adminEditedAt: nowIso(),
@@ -365,7 +400,7 @@ export function restartPlayer(ctx: PlayerContext, qqRaw: any): any {
     ok: true, backups,
     message: `已把 ${qq} 这一局拉回开局（${next.themeTitle} · 剧本 ${next.scriptId} · 节点 ${next.node}）` +
       (world ? `，世界钟回到第 ${next.day} 天（${next.stage}）` : "") +
-      "，体力/伤口重置，档位和历史没动。",
+      (bodyOn ? "，体力/伤口重置，档位和历史没动。" : "，没有体力/伤口要重置，档位和历史没动。"),
   };
 }
 
@@ -380,7 +415,9 @@ export function abandonPlayer(ctx: PlayerContext, qqRaw: any): any {
   writeJsonAtomic(path.join(qqDir(ctx, qq), "state.json"), {
     theme: null, scriptId: null, scriptPath: null, scriptVersion: null,
     themeGroup: null, themeTitle: null, node: null, seed: null,
-    flags: [], body: {}, status: "abandoned", ending: null, awaiting: null,
+    flags: [], body: {}, mode: modeKeyOf(state),
+    rescueUsed: false,
+    status: "abandoned", ending: null, awaiting: null, pendingStart: null,
     lastActiveAt: state.lastActiveAt || nowIso(),
     activeSlotId: state.activeSlotId ?? null, endingArchived: false,
     adminEditedAt: nowIso(), abandonedFrom: record.summary,
@@ -389,6 +426,26 @@ export function abandonPlayer(ctx: PlayerContext, qqRaw: any): any {
   return {
     ok: true, backups, archived: record,
     message: `已放弃 ${qq} 这一局，归档里留了一句：${record.summary}。档位和抽签历史还留着，他下次来是新的一局。`,
+  };
+}
+
+/* 后台切某号的朗读开关：只改 state.json 的 readAloud，不碰进度；先备份，再走 onChanged 丢会话。 */
+export function setReadAloud(ctx: PlayerContext, qqRaw: any, enabledRaw: any): any {
+  const checked = guard(ctx, qqRaw);
+  if (!checked.ok) return checked;
+  const qq = checked.qq!;
+  const state = checked.state;
+  const enabled = enabledRaw === true;
+  const backups = backupPlayer(ctx, qq);
+  writeJsonAtomic(path.join(qqDir(ctx, qq), "state.json"), {
+    ...state,
+    readAloud: enabled,
+    adminEditedAt: nowIso(),
+  });
+  after(ctx, qq);
+  return {
+    ok: true, backups, readAloud: enabled,
+    message: `已把 ${qq} 的朗读设为「${enabled ? "开" : "关"}」，进度没动；下一句话起按新开关来。`,
   };
 }
 

@@ -1,0 +1,39 @@
+{
+  "id": "supermarket-shelter",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "shelter-hidden-rations",
+      "name": "重复的领用单",
+      "oneLine": "物资账目出现异常。",
+      "detail": "三张领用单的签名相同，但纸张日期不同；其中一张背面写着地下装卸区的门禁编号。",
+      "tags": [
+        "线索"
+      ],
+      "seeAlso": [
+        "world:shelter-rationing"
+      ]
+    },
+    {
+      "id": "shelter-night-knock",
+      "name": "夜间敲门",
+      "oneLine": "安全门外有人求助。",
+      "detail": "敲门声先是三下，停顿后又连续敲了五下。门外的人没有喊名字，只说自己知道仓库里少了什么。",
+      "tags": [
+        "遭遇"
+      ]
+    },
+    {
+      "id": "shelter-roof-flare",
+      "name": "屋顶闪光",
+      "oneLine": "附近楼顶出现信号。",
+      "detail": "远处楼顶有人用手电连续闪烁，节奏与救援队常用信号接近，但最后一组多了一次短闪。",
+      "tags": [
+        "救援"
+      ],
+      "seeAlso": [
+        "world:shelter-signal"
+      ]
+    }
+  ]
+}
