@@ -1,0 +1,20 @@
+{
+  "id": "horror-kaidan",
+  "title": "围炉怪谈",
+  "genre": "怪谈",
+  "summary": "",
+  "intro": "",
+  "start": "",
+  "draft": true,
+  "rerollCost": {
+    "stamina": 12
+  },
+  "initial": {
+    "stamina": 70,
+    "load": 0,
+    "wounds": []
+  },
+  "items": {},
+  "loot": {},
+  "nodes": {}
+}

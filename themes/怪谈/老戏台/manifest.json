@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "storyId": "night-opera-stage",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "night-opera-stage-world1",
+          "name": "异常背景",
+          "oneLine": "事件发生的背景。"
+        },
+        {
+          "id": "night-opera-stage-world2",
+          "name": "现场规则",
+          "oneLine": "影响现场行动的规则。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "ren-sheng",
+          "name": "任生",
+          "oneLine": "戏班留下来的老琴师。"
+        },
+        {
+          "id": "xia-wei",
+          "name": "夏薇",
+          "oneLine": "来拍摄老戏台的纪录片学生。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "entry",
+          "name": "入口",
+          "oneLine": "入口。"
+        },
+        {
+          "id": "place1",
+          "name": "观众席",
+          "oneLine": "观众席。"
+        },
+        {
+          "id": "r1a",
+          "name": "空座上放着一只刚摘下来的戏靴，里面还残留体温。",
+          "oneLine": "空座上放着一只刚摘下来的戏靴，里面还残留体温。。"
+        },
+        {
+          "id": "r1b",
+          "name": "空座上放着一只刚摘下来的戏靴，里面还残留体温。",
+          "oneLine": "空座上放着一只刚摘下来的戏靴，里面还残留体温。。"
+        },
+        {
+          "id": "place2",
+          "name": "后台",
+          "oneLine": "后台。"
+        },
+        {
+          "id": "r2a",
+          "name": "内衬里有一张旧剧照，照片上的演员都没有脸。",
+          "oneLine": "内衬里有一张旧剧照，照片上的演员都没有脸。。"
+        },
+        {
+          "id": "r2b",
+          "name": "内衬里有一张旧剧照，照片上的演员都没有脸。",
+          "oneLine": "内衬里有一张旧剧照，照片上的演员都没有脸。。"
+        },
+        {
+          "id": "place3",
+          "name": "节目单桌",
+          "oneLine": "节目单桌。"
+        },
+        {
+          "id": "r3a",
+          "name": "批注写着：第二折不得由台下的人念出。",
+          "oneLine": "批注写着：第二折不得由台下的人念出。。"
+        },
+        {
+          "id": "r3b",
+          "name": "批注写着：第二折不得由台下的人念出。",
+          "oneLine": "批注写着：第二折不得由台下的人念出。。"
+        },
+        {
+          "id": "place4",
+          "name": "乐池",
+          "oneLine": "乐池。"
+        },
+        {
+          "id": "r4a",
+          "name": "缺页边缘有新鲜指印，指纹方向朝向舞台。",
+          "oneLine": "缺页边缘有新鲜指印，指纹方向朝向舞台。。"
+        },
+        {
+          "id": "r4b",
+          "name": "缺页边缘有新鲜指印，指纹方向朝向舞台。",
+          "oneLine": "缺页边缘有新鲜指印，指纹方向朝向舞台。。"
+        },
+        {
+          "id": "midplace1",
+          "name": "侧幕通道",
+          "oneLine": "侧幕通道。"
+        },
+        {
+          "id": "midplace2",
+          "name": "放映室",
+          "oneLine": "放映室。"
+        },
+        {
+          "id": "midplace3",
+          "name": "梳妆间",
+          "oneLine": "梳妆间。"
+        },
+        {
+          "id": "midplace4",
+          "name": "票房",
+          "oneLine": "票房。"
+        },
+        {
+          "id": "finalplace",
+          "name": "压轴开场",
+          "oneLine": "压轴开场。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "night-opera-stage-event1",
+          "name": "反复出现的线索",
+          "oneLine": "贯穿调查的异常线索。"
+        },
+        {
+          "id": "night-opera-stage-event2",
+          "name": "临界变化",
+          "oneLine": "局势发生转折。"
+        }
+      ]
+    }
+  }
+}

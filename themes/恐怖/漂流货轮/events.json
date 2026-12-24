@@ -1,0 +1,24 @@
+{
+  "id": "adrift-cargo-ship",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "adrift-cargo-ship-event1",
+      "name": "反复出现的线索",
+      "oneLine": "贯穿调查的异常线索。",
+      "detail": "主机周围温度异常，几根管线被整齐切断，断口没有震动撕裂的毛边。",
+      "tags": [
+        "线索"
+      ]
+    },
+    {
+      "id": "adrift-cargo-ship-event2",
+      "name": "临界变化",
+      "oneLine": "局势发生转折。",
+      "detail": "马宁在导航图上圈出唯一可能的浅滩。顾船长要求你决定：保住动力、发出最后一次求救，还是放弃货轮。",
+      "tags": [
+        "转折"
+      ]
+    }
+  ]
+}

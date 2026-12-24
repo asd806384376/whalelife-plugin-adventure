@@ -1,0 +1,670 @@
+{
+  "id": "double-ceremony-house",
+  "title": "红白喜事",
+  "summary": "同一户人家在同一天办婚宴与丧事，宾客必须分清两边的礼数，否则会被留下。",
+  "intro": "村口挂着红灯笼，也挂着白布幡。请柬写着同一个门牌号，婚宴在东厅，丧席在西厅，主人只说了一句：进门后别坐错桌。",
+  "draft": false,
+  "genre": "怪谈",
+  "oneLife": true,
+  "noHealthBar": true,
+  "deathEnding": "ending3",
+  "initial": {
+    "stamina": 100,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "异常现场",
+      "text": "同一座院子挂着红灯笼和白幡，两份请柬写着同一个时辰。秦婶让你先选一边入席，郭新却低声提醒：不要坐到写着自己名字的那桌。",
+      "place": "entry",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "核对东厅喜席的座次和礼簿",
+          "to": "route1"
+        },
+        {
+          "text": "检查西厅丧席的棺木和供桌",
+          "to": "route2"
+        },
+        {
+          "text": "跟郭新去厨房核对宴席菜单",
+          "to": "route4"
+        }
+      ],
+      "lookup": [
+        "world:double-ceremony-house-world1",
+        "events:double-ceremony-house-event1"
+      ]
+    },
+    "route1": {
+      "title": "核对东厅喜席的座次和礼簿",
+      "text": "主桌摆了两双筷子，却没有新人的姓名牌。",
+      "place": "place1",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "逐桌核对红绸下的姓名牌",
+          "to": "clue1a"
+        },
+        {
+          "text": "翻看主桌座次表背面的铅笔字",
+          "to": "clue1b"
+        },
+        {
+          "text": "确认喜糖包装上的日期",
+          "to": "check2"
+        }
+      ],
+      "lookup": [
+        "locations:place1"
+      ]
+    },
+    "clue1a": {
+      "title": "主桌姓名牌",
+      "text": "每张椅背都系着红绸，只有最靠门的一把系了白线。",
+      "place": "midplace1",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "把姓名牌交给秦婶辨认",
+          "to": "check1"
+        },
+        {
+          "text": "将座次表与请柬名单对照",
+          "to": "check3"
+        }
+      ]
+    },
+    "clue1b": {
+      "title": "红绸白线",
+      "text": "座次表背面的铅笔字写着一条从未举行过的婚约。",
+      "place": "midplace2",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "将座次表与请柬名单对照",
+          "to": "check3"
+        },
+        {
+          "text": "把姓名牌交给秦婶辨认",
+          "to": "check1"
+        }
+      ]
+    },
+    "route2": {
+      "title": "检查西厅丧席的棺木和供桌",
+      "text": "棺木没有封钉，盖板边缘却有一圈新擦痕。",
+      "place": "place2",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "从棺盖擦痕判断是否移动过",
+          "to": "clue2a"
+        },
+        {
+          "text": "检查白烛燃烧方向",
+          "to": "clue2b"
+        },
+        {
+          "text": "把供桌位置与院门方位对齐",
+          "to": "check4"
+        }
+      ],
+      "lookup": [
+        "locations:place2"
+      ]
+    },
+    "clue2a": {
+      "title": "棺盖擦痕",
+      "text": "供桌上的白烛燃得很短，烛泪朝同一个方向流。",
+      "place": "midplace2",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "确认白线是否系在同一把椅子上",
+          "to": "check3"
+        },
+        {
+          "text": "检查红绸背面是否有针脚",
+          "to": "check5"
+        }
+      ]
+    },
+    "clue2b": {
+      "title": "白烛烛泪",
+      "text": "棺盖被重新压稳，里面的敲击声转到了墙后。",
+      "place": "midplace3",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "检查红绸背面是否有针脚",
+          "to": "check5"
+        },
+        {
+          "text": "确认白线是否系在同一把椅子上",
+          "to": "check3"
+        }
+      ]
+    },
+    "route4": {
+      "title": "跟郭新去厨房核对宴席菜单",
+      "text": "两张菜单的菜序相反，最后一道菜却都写着空白。",
+      "place": "place4",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "比对两份菜单最后一道菜",
+          "to": "clue4a"
+        },
+        {
+          "text": "查看临时工名单的涂黑签名",
+          "to": "clue4b"
+        },
+        {
+          "text": "从灶台下取出旧照片",
+          "to": "check6"
+        }
+      ],
+      "lookup": [
+        "locations:place4"
+      ]
+    },
+    "clue4a": {
+      "title": "菜单空栏",
+      "text": "灶台下压着一张临时工名单，签名栏里有一个名字被反复描黑。",
+      "place": "midplace4",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "从烛泪方向反推供桌位置",
+          "to": "check5"
+        },
+        {
+          "text": "把棺盖痕迹与门槛灰尘比对",
+          "to": "check1"
+        }
+      ]
+    },
+    "clue4b": {
+      "title": "厨房旧照片",
+      "text": "厨房温度降下来后，灶台底部露出一张旧照片。",
+      "place": "midplace1",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "把棺盖痕迹与门槛灰尘比对",
+          "to": "check1"
+        },
+        {
+          "text": "从烛泪方向反推供桌位置",
+          "to": "check5"
+        }
+      ]
+    },
+    "check1": {
+      "title": "从座次表辨认真正的主家",
+      "text": "座次表背面的铅笔字写着一条从未举行过的婚约。",
+      "place": "midplace1",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "从座次表辨认真正的主家",
+          "check": {
+            "label": "从座次表辨认真正的主家",
+            "attr": "perception",
+            "difficulty": 49,
+            "outcomes": {
+              "great": {
+                "text": "你发现两份座次表都把同一个人安排在主位。",
+                "to": "result1"
+              },
+              "pass": {
+                "text": "你确认主位相同，但名字被涂去。",
+                "to": "result2"
+              },
+              "partial": {
+                "text": "红纸边缘割破手指，墨迹沾在伤口上。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "厅内所有椅子同时向门口转动。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check2": {
+      "title": "稳住即将倾倒的棺盖",
+      "text": "棺盖被重新压稳，里面的敲击声转到了墙后。",
+      "place": "midplace2",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "稳住即将倾倒的棺盖",
+          "check": {
+            "label": "稳住即将倾倒的棺盖",
+            "attr": "strength",
+            "difficulty": 53,
+            "outcomes": {
+              "great": {
+                "text": "棺盖被你固定，里面没有再传出声响。",
+                "to": "result2"
+              },
+              "pass": {
+                "text": "棺盖暂时卡住，但无法重新封严。",
+                "to": "result3"
+              },
+              "partial": {
+                "text": "木楔断裂，棺盖滑开一掌宽。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "棺内传出敲击，院门随之落锁。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check3": {
+      "title": "辨认红白礼服的针脚差别",
+      "text": "两套礼服的衣襟内侧各有一枚相同的旧纽扣。",
+      "place": "midplace3",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "辨认红白礼服的针脚差别",
+          "check": {
+            "label": "辨认红白礼服的针脚差别",
+            "attr": "perception",
+            "difficulty": 46,
+            "outcomes": {
+              "great": {
+                "text": "你发现两套衣服由同一块布料裁成。",
+                "to": "result3"
+              },
+              "pass": {
+                "text": "你找到相同的缝线，但缺少领口部分。",
+                "to": "result4"
+              },
+              "partial": {
+                "text": "线头缠住手腕，越挣扎越紧。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "衣架转过来，衣领里露出你的名字。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check4": {
+      "title": "在厨房熄灭同时燃起的两口灶",
+      "text": "厨房温度降下来后，灶台底部露出一张旧照片。",
+      "place": "midplace4",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "在厨房熄灭同时燃起的两口灶",
+          "check": {
+            "label": "在厨房熄灭同时燃起的两口灶",
+            "attr": "will",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "两口灶火都被压下，屋内恢复正常温度。",
+                "to": "result4"
+              },
+              "pass": {
+                "text": "你熄灭一边的火，另一边仍在燃烧。",
+                "to": "result5"
+              },
+              "partial": {
+                "text": "锅盖滑落，热汤溅到门口。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "灶火沿着地面窜向院门。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check5": {
+      "title": "按礼簿日期排列两份请柬",
+      "text": "请柬日期指向多年前同一天，落款却是今天的笔迹。",
+      "place": "midplace1",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "按礼簿日期排列两份请柬",
+          "check": {
+            "label": "按礼簿日期排列两份请柬",
+            "attr": "perception",
+            "difficulty": 51,
+            "outcomes": {
+              "great": {
+                "text": "你找出两份请柬其实来自同一场旧宴。",
+                "to": "result5"
+              },
+              "pass": {
+                "text": "你确认日期有重叠，但无法确定先后。",
+                "to": "result6"
+              },
+              "partial": {
+                "text": "纸页上的日期被水渍遮住。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "礼簿自动翻页，最后一栏出现你的签名。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check6": {
+      "title": "从门房取下两把相同的门钥匙",
+      "text": "门房钥匙打开的不是院门，而是通往后院的窄门。",
+      "place": "midplace2",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "从门房取下两把相同的门钥匙",
+          "check": {
+            "label": "从门房取下两把相同的门钥匙",
+            "attr": "move",
+            "difficulty": 44,
+            "outcomes": {
+              "great": {
+                "text": "你拿到正确钥匙，门闩顺利打开。",
+                "to": "result6"
+              },
+              "pass": {
+                "text": "你打开一道门，但另一道仍锁着。",
+                "to": "result1"
+              },
+              "partial": {
+                "text": "钥匙折断在锁芯里。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "门外响起迎亲乐声，门房的灯全部熄灭。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "result1": {
+      "title": "两份主位名单",
+      "text": "座次表背面的铅笔字写着一条从未举行过的婚约。",
+      "place": "midplace3",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "把两份名单按姓氏排序",
+          "to": "check3"
+        },
+        {
+          "text": "请郭新核对缺席宾客",
+          "to": "check1"
+        }
+      ]
+    },
+    "result2": {
+      "title": "棺木内侧木楔",
+      "text": "棺盖被重新压稳，里面的敲击声转到了墙后。",
+      "place": "midplace4",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "将木楔放回原位",
+          "to": "check5"
+        },
+        {
+          "text": "去西厅确认棺盖是否再次移动",
+          "to": "finale"
+        }
+      ]
+    },
+    "result3": {
+      "title": "礼服纽扣",
+      "text": "两套礼服的衣襟内侧各有一枚相同的旧纽扣。",
+      "place": "midplace1",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "比对红白礼服的纽扣孔",
+          "to": "check1"
+        },
+        {
+          "text": "到新房寻找同款纽扣",
+          "to": "check3"
+        }
+      ]
+    },
+    "result4": {
+      "title": "灶台下的旧照片",
+      "text": "厨房温度降下来后，灶台底部露出一张旧照片。",
+      "place": "midplace2",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "从照片背面找出拍摄日期",
+          "to": "check6"
+        },
+        {
+          "text": "把照片交给秦婶辨认",
+          "to": "finale"
+        }
+      ]
+    },
+    "result5": {
+      "title": "请柬落款日期",
+      "text": "请柬日期指向多年前同一天，落款却是今天的笔迹。",
+      "place": "midplace3",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "用日期核对礼簿页码",
+          "to": "check2"
+        },
+        {
+          "text": "检查两张请柬是否同一笔迹",
+          "to": "finale"
+        }
+      ]
+    },
+    "result6": {
+      "title": "门房双钥匙",
+      "text": "门房钥匙打开的不是院门，而是通往后院的窄门。",
+      "place": "midplace4",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "先试后院窄门",
+          "to": "check4"
+        },
+        {
+          "text": "将另一把钥匙留给郭新",
+          "to": "check6"
+        }
+      ]
+    },
+    "rescue": {
+      "title": "擦肩而过",
+      "text": "你在最后一刻抓住了身边的实物，意识重新接回现场。那次失误没有把你带走，但你知道机会不会再来。",
+      "place": "finalplace",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "趁异常尚未追上，前往最后现场",
+          "to": "finale"
+        },
+        {
+          "text": "退回最近的安全位置，重新整理线索",
+          "to": "result6"
+        }
+      ]
+    },
+    "finale": {
+      "title": "最后现场",
+      "text": "院里的锣鼓声停了。秦婶把两份请柬叠在一起，郭新站在门槛外，始终没有回答屋里传来的敬酒声。",
+      "place": "finalplace",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "choices": [
+        {
+          "text": "按已经确认的线索完成离开步骤",
+          "to": "ending1"
+        },
+        {
+          "text": "留下来确认最后一个疑点",
+          "to": "ending2"
+        }
+      ],
+      "lookup": [
+        "events:double-ceremony-house-event2"
+      ]
+    },
+    "ending1": {
+      "title": "离开现场",
+      "text": "你带着能够互相印证的线索离开。天色恢复正常，身后的异常没有再追上来。",
+      "place": "finalplace",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "ending": "你成功离开了现场。"
+    },
+    "ending2": {
+      "title": "留下的代价",
+      "text": "你没有立即离开，而是把最后一处痕迹记了下来。现场暂时平静，但有些事情仍没有答案。",
+      "place": "finalplace",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "ending": "你活了下来，却留下了未解的疑问。"
+    },
+    "ending3": {
+      "title": "死亡结局",
+      "text": "你没能从这次异常中脱身。现场恢复了原样，只有记录里多出一条无人承认写下的名字。",
+      "place": "finalplace",
+      "cast": [
+        "qin-aunt",
+        "guo-xin"
+      ],
+      "ending": "你死在了这次事件中。"
+    }
+  },
+  "start": "start",
+  "items": {}
+}

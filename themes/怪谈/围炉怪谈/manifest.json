@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "storyId": "horror-kaidan",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": []
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": []
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": []
+    },
+    "events": {
+      "file": "events.json",
+      "entries": []
+    }
+  }
+}

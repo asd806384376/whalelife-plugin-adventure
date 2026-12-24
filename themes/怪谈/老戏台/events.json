@@ -1,0 +1,24 @@
+{
+  "id": "night-opera-stage",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "night-opera-stage-event1",
+      "name": "反复出现的线索",
+      "oneLine": "贯穿调查的异常线索。",
+      "detail": "观众都面向空舞台，手里拿着折好的节目单，最后一页印着你的名字。",
+      "tags": [
+        "线索"
+      ]
+    },
+    {
+      "id": "night-opera-stage-event2",
+      "name": "临界变化",
+      "oneLine": "局势发生转折。",
+      "detail": "锣鼓声突然停下。任生说，戏班从不缺演员，只缺一个愿意在谢幕后离开的人。",
+      "tags": [
+        "转折"
+      ]
+    }
+  ]
+}

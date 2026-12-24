@@ -1,0 +1,24 @@
+{
+  "id": "highway-gas-station",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "highway-gas-station-event1",
+      "name": "反复出现的线索",
+      "oneLine": "贯穿调查的异常线索。",
+      "detail": "号码牌只有车牌后四位，背面写着“不要替车里的人回答”。",
+      "tags": [
+        "线索"
+      ]
+    },
+    {
+      "id": "highway-gas-station-event2",
+      "name": "临界变化",
+      "oneLine": "局势发生转折。",
+      "detail": "吴姐说只要不回答车里人的问题，就还能离开。但现在有人在后座叫你的名字。",
+      "tags": [
+        "转折"
+      ]
+    }
+  ]
+}

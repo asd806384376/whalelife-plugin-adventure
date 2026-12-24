@@ -1,0 +1,24 @@
+{
+  "id": "highway-gas-station",
+  "kind": "world",
+  "entries": [
+    {
+      "id": "highway-gas-station-world1",
+      "name": "异常背景",
+      "oneLine": "事件发生的背景。",
+      "detail": "省道边的加油站半夜仍营业，油枪只为车辆加油，店员却拒绝承认车里有人。",
+      "tags": [
+        "背景"
+      ]
+    },
+    {
+      "id": "highway-gas-station-world2",
+      "name": "现场规则",
+      "oneLine": "影响现场行动的规则。",
+      "detail": "雨刷停在玻璃上。导航显示前方还有四十公里服务区，但路边这座加油站亮着唯一的灯。 现场的异常会随着调查推进而变化，不能仅凭表面现象判断安全。",
+      "tags": [
+        "规则"
+      ]
+    }
+  ]
+}

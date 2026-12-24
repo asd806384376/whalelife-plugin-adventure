@@ -1,0 +1,24 @@
+{
+  "id": "double-ceremony-house",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "double-ceremony-house-event1",
+      "name": "反复出现的线索",
+      "oneLine": "贯穿调查的异常线索。",
+      "detail": "喜糖摆满桌面，主桌没有新人，每把椅子下面都压着一张红纸。",
+      "tags": [
+        "线索"
+      ]
+    },
+    {
+      "id": "double-ceremony-house-event2",
+      "name": "临界变化",
+      "oneLine": "局势发生转折。",
+      "detail": "郭新发现两份礼单其实是同一张纸的正反面，翻过来就会把喜事变成丧事。",
+      "tags": [
+        "转折"
+      ]
+    }
+  ]
+}

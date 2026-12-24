@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "storyId": "blackout-subway-evacuation",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "blackout-subway-evacuation-world1",
+          "name": "异常背景",
+          "oneLine": "事件发生的背景。"
+        },
+        {
+          "id": "blackout-subway-evacuation-world2",
+          "name": "现场规则",
+          "oneLine": "影响现场行动的规则。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "zhou-qi",
+          "name": "周启",
+          "oneLine": "值夜班的地铁站务员。"
+        },
+        {
+          "id": "he-yun",
+          "name": "何芸",
+          "oneLine": "带着急救包的乘客。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "entry",
+          "name": "入口",
+          "oneLine": "入口。"
+        },
+        {
+          "id": "place1",
+          "name": "隧道检修道",
+          "oneLine": "隧道检修道。"
+        },
+        {
+          "id": "r1a",
+          "name": "步道尽头的防火门被撞得变形，门后传来规律的敲击。",
+          "oneLine": "步道尽头的防火门被撞得变形，门后传来规律的敲击。。"
+        },
+        {
+          "id": "r1b",
+          "name": "步道尽头的防火门被撞得变形，门后传来规律的敲击。",
+          "oneLine": "步道尽头的防火门被撞得变形，门后传来规律的敲击。。"
+        },
+        {
+          "id": "place2",
+          "name": "配电间",
+          "oneLine": "配电间。"
+        },
+        {
+          "id": "r2a",
+          "name": "风机重新转动，吹来的却是带着焦味的热风。",
+          "oneLine": "风机重新转动，吹来的却是带着焦味的热风。。"
+        },
+        {
+          "id": "r2b",
+          "name": "风机重新转动，吹来的却是带着焦味的热风。",
+          "oneLine": "风机重新转动，吹来的却是带着焦味的热风。。"
+        },
+        {
+          "id": "place3",
+          "name": "换乘通道",
+          "oneLine": "换乘通道。"
+        },
+        {
+          "id": "r3a",
+          "name": "维修门后是一段封闭的换乘夹层，墙上标着通往地面出口的旧路线。",
+          "oneLine": "维修门后是一段封闭的换乘夹层，墙上标着通往地面出口的旧路线。。"
+        },
+        {
+          "id": "r3b",
+          "name": "维修门后是一段封闭的换乘夹层，墙上标着通往地面出口的旧路线。",
+          "oneLine": "维修门后是一段封闭的换乘夹层，墙上标着通往地面出口的旧路线。。"
+        },
+        {
+          "id": "place4",
+          "name": "地面出口",
+          "oneLine": "地面出口。"
+        },
+        {
+          "id": "r4a",
+          "name": "地面出口的门禁显示已解锁，但门外监控画面里没有任何街景。",
+          "oneLine": "地面出口的门禁显示已解锁，但门外监控画面里没有任何街景。。"
+        },
+        {
+          "id": "r4b",
+          "name": "地面出口的门禁显示已解锁，但门外监控画面里没有任何街景。",
+          "oneLine": "地面出口的门禁显示已解锁，但门外监控画面里没有任何街景。。"
+        },
+        {
+          "id": "midplace1",
+          "name": "站厅交汇处",
+          "oneLine": "站厅交汇处。"
+        },
+        {
+          "id": "midplace2",
+          "name": "通风井平台",
+          "oneLine": "通风井平台。"
+        },
+        {
+          "id": "midplace3",
+          "name": "信号设备室",
+          "oneLine": "信号设备室。"
+        },
+        {
+          "id": "midplace4",
+          "name": "地面楼梯间",
+          "oneLine": "地面楼梯间。"
+        },
+        {
+          "id": "finalplace",
+          "name": "最后一道闸门",
+          "oneLine": "最后一道闸门。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "blackout-subway-evacuation-event1",
+          "name": "反复出现的线索",
+          "oneLine": "贯穿调查的异常线索。"
+        },
+        {
+          "id": "blackout-subway-evacuation-event2",
+          "name": "临界变化",
+          "oneLine": "局势发生转折。"
+        }
+      ]
+    }
+  }
+}

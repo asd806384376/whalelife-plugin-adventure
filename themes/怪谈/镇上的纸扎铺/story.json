@@ -1,0 +1,670 @@
+{
+  "id": "paper-offering-shop",
+  "title": "镇上的纸扎铺",
+  "summary": "纸扎铺整夜赶制纸人，订单上的收件人却在第二天接连失踪。",
+  "intro": "凌晨一点，纸扎铺的灯还亮着。柜台上压着一张新订单，交货时间写着明早，而收货人的名字是你的名字。",
+  "draft": false,
+  "genre": "怪谈",
+  "oneLife": true,
+  "noHealthBar": true,
+  "deathEnding": "ending3",
+  "initial": {
+    "stamina": 100,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "异常现场",
+      "text": "纸扎铺的卷帘门半开，柜台上压着一张未付款的订单。乔师傅说今晚不该有人上门，宋岚却认出订单上的收货地址是镇上已经拆掉的旧街。",
+      "place": "entry",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "逐页核对订单簿上的收货记录",
+          "to": "route1"
+        },
+        {
+          "text": "检查纸扎工作台上的半成品",
+          "to": "route2"
+        },
+        {
+          "text": "跟乔师傅去纸灰炉旁辨认残单",
+          "to": "route4"
+        }
+      ],
+      "lookup": [
+        "world:paper-offering-shop-world1",
+        "events:paper-offering-shop-event1"
+      ]
+    },
+    "route1": {
+      "title": "逐页核对订单簿上的收货记录",
+      "text": "最近几笔订单的纸张厚度不同，像是有人把新纸夹进旧账本。",
+      "place": "place1",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "用印泥颜色区分新旧订单",
+          "to": "clue1a"
+        },
+        {
+          "text": "检查被撕收据的纸纤维",
+          "to": "clue1b"
+        },
+        {
+          "text": "追问乔师傅谁负责夜间签收",
+          "to": "check2"
+        }
+      ],
+      "lookup": [
+        "locations:place1"
+      ]
+    },
+    "clue1a": {
+      "title": "代签收据",
+      "text": "一张被撕掉的收据留下半枚红色印泥，边缘还有指甲压痕。",
+      "place": "midplace1",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "把印泥样本拿给宋岚辨认",
+          "to": "check1"
+        },
+        {
+          "text": "去旧街地址核对门牌",
+          "to": "check3"
+        }
+      ]
+    },
+    "clue1b": {
+      "title": "夜间订单章",
+      "text": "账本上的代签者并非客户，而是替人领取纸扎的铺内伙计。",
+      "place": "midplace2",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "去旧街地址核对门牌",
+          "to": "check3"
+        },
+        {
+          "text": "把印泥样本拿给宋岚辨认",
+          "to": "check1"
+        }
+      ]
+    },
+    "route2": {
+      "title": "检查纸扎工作台上的半成品",
+      "text": "工作台上摆着三只未封口的纸箱，尺寸都与成人肩宽相近。",
+      "place": "place2",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "数清未封口纸箱的尺寸",
+          "to": "clue2a"
+        },
+        {
+          "text": "沿竹篾摆放方向找出最后一道工序",
+          "to": "clue2b"
+        },
+        {
+          "text": "查看工作台下方的压痕",
+          "to": "check4"
+        }
+      ],
+      "lookup": [
+        "locations:place2"
+      ]
+    },
+    "clue2a": {
+      "title": "竹篾上的新鲜划口",
+      "text": "剪刀和竹篾按使用顺序排开，最末一把剪刀仍在轻轻摆动。",
+      "place": "midplace2",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "用纸箱尺寸反推制作顺序",
+          "to": "check3"
+        },
+        {
+          "text": "检查纸衣内侧是否有针脚",
+          "to": "check5"
+        }
+      ]
+    },
+    "clue2b": {
+      "title": "纸箱内衬",
+      "text": "竹架稳住后，工作台下露出一块被压住的旧木牌。",
+      "place": "midplace3",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "检查纸衣内侧是否有针脚",
+          "to": "check5"
+        },
+        {
+          "text": "用纸箱尺寸反推制作顺序",
+          "to": "check3"
+        }
+      ]
+    },
+    "route4": {
+      "title": "跟乔师傅去纸灰炉旁辨认残单",
+      "text": "炉膛温度已经降下，灰烬却保持着完整的方形边缘。",
+      "place": "place4",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "翻开灰斗找出没有烧透的物件",
+          "to": "clue4a"
+        },
+        {
+          "text": "检查炉沿红线留下的结扣",
+          "to": "clue4b"
+        },
+        {
+          "text": "把残单日期与订单簿逐笔核对",
+          "to": "check6"
+        }
+      ],
+      "lookup": [
+        "locations:place4"
+      ]
+    },
+    "clue4a": {
+      "title": "炉灰里的铜钱",
+      "text": "灰斗底部有一枚没烧透的铜钱，穿孔里塞着细细的红线。",
+      "place": "midplace4",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "把铜钱背面的字拓下来",
+          "to": "check5"
+        },
+        {
+          "text": "沿红线寻找另一端的固定点",
+          "to": "check1"
+        }
+      ]
+    },
+    "clue4b": {
+      "title": "红线结扣",
+      "text": "木板后传来短促回应，像有人在另一边学你呼吸。",
+      "place": "midplace1",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "沿红线寻找另一端的固定点",
+          "to": "check1"
+        },
+        {
+          "text": "把铜钱背面的字拓下来",
+          "to": "check5"
+        }
+      ]
+    },
+    "check1": {
+      "title": "从订单笔迹辨认收货人",
+      "text": "账本上的代签者并非客户，而是替人领取纸扎的铺内伙计。",
+      "place": "midplace1",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "从订单笔迹辨认收货人",
+          "check": {
+            "label": "从订单笔迹辨认收货人",
+            "attr": "perception",
+            "difficulty": 48,
+            "outcomes": {
+              "great": {
+                "text": "你看出几张订单由同一人代签，地址却指向不同年代。",
+                "to": "result1"
+              },
+              "pass": {
+                "text": "你确认签名有问题，但无法还原原字。",
+                "to": "result2"
+              },
+              "partial": {
+                "text": "墨迹被潮气晕开，名字变成无法辨认的黑团。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "柜台抽屉自行弹开，里面传出纸张翻动声。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check2": {
+      "title": "稳住正在倾倒的纸扎架",
+      "text": "竹架稳住后，工作台下露出一块被压住的旧木牌。",
+      "place": "midplace2",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "稳住正在倾倒的纸扎架",
+          "check": {
+            "label": "稳住正在倾倒的纸扎架",
+            "attr": "strength",
+            "difficulty": 51,
+            "outcomes": {
+              "great": {
+                "text": "架子被你扶稳，竹篾没有散落。",
+                "to": "result2"
+              },
+              "pass": {
+                "text": "架子停住了，但一只纸人滑到了地上。",
+                "to": "result3"
+              },
+              "partial": {
+                "text": "竹篾刺破掌心，纸架向门口倾斜。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "纸架倒下，铺门被整排纸人挡住。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check3": {
+      "title": "辨认纸衣上的缝线方向",
+      "text": "纸衣被重新挂回原位，镜面里却多出一个没有衣服的人影。",
+      "place": "midplace3",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "辨认纸衣上的缝线方向",
+          "check": {
+            "label": "辨认纸衣上的缝线方向",
+            "attr": "perception",
+            "difficulty": 53,
+            "outcomes": {
+              "great": {
+                "text": "你发现缝线从内侧收口，说明纸衣曾被人穿过。",
+                "to": "result3"
+              },
+              "pass": {
+                "text": "你找到一处反向针脚，但无法判断用途。",
+                "to": "result4"
+              },
+              "partial": {
+                "text": "线头缠住手指，越拉越紧。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "纸衣袖口里传出一声清晰的呼吸。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check4": {
+      "title": "从后屋木板后听出敲击节奏",
+      "text": "木板后传来短促回应，像有人在另一边学你呼吸。",
+      "place": "midplace4",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "从后屋木板后听出敲击节奏",
+          "check": {
+            "label": "从后屋木板后听出敲击节奏",
+            "attr": "will",
+            "difficulty": 46,
+            "outcomes": {
+              "great": {
+                "text": "你用相同节奏回应，木板后传来两下短敲。",
+                "to": "result4"
+              },
+              "pass": {
+                "text": "你确认后面有空腔，却没有得到回应。",
+                "to": "result5"
+              },
+              "partial": {
+                "text": "敲击声突然贴近耳边，木板表面出现新划痕。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "木板向外鼓起，门框开始松动。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check5": {
+      "title": "从灰烬里挑出未烧尽的铜钱",
+      "text": "铜钱背面刻着一串不属于本镇的门牌号。",
+      "place": "midplace1",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "从灰烬里挑出未烧尽的铜钱",
+          "check": {
+            "label": "从灰烬里挑出未烧尽的铜钱",
+            "attr": "move",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "你避开热灰，完整取出铜钱。",
+                "to": "result5"
+              },
+              "pass": {
+                "text": "铜钱取出来了，红线却断在炉口。",
+                "to": "result6"
+              },
+              "partial": {
+                "text": "灰尘扬起遮住视线，你只能退开。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "炉膛里忽然亮起一圈蓝白色火光。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check6": {
+      "title": "核对旧土地龛的供奉顺序",
+      "text": "供奉顺序与订单日期吻合，最后一件纸扎尚未完成。",
+      "place": "midplace2",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "核对旧土地龛的供奉顺序",
+          "check": {
+            "label": "核对旧土地龛的供奉顺序",
+            "attr": "perception",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "你发现供品摆放顺序与订单编号一致。",
+                "to": "result6"
+              },
+              "pass": {
+                "text": "你找到了重复编号，但仍缺最后一项。",
+                "to": "result1"
+              },
+              "partial": {
+                "text": "供桌轻微倾斜，香灰落成一条指向你的线。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "龛门合上，里面传出乔师傅的声音。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "result1": {
+      "title": "订单代签人",
+      "text": "账本上的代签者并非客户，而是替人领取纸扎的铺内伙计。",
+      "place": "midplace3",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "追查代签人留下的钥匙",
+          "to": "check3"
+        },
+        {
+          "text": "把账页带去后院晾棚",
+          "to": "check1"
+        }
+      ]
+    },
+    "result2": {
+      "title": "工作台暗格",
+      "text": "竹架稳住后，工作台下露出一块被压住的旧木牌。",
+      "place": "midplace4",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "打开暗格查看旧木牌",
+          "to": "check5"
+        },
+        {
+          "text": "询问乔师傅木牌的来历",
+          "to": "finale"
+        }
+      ]
+    },
+    "result3": {
+      "title": "纸衣反缝",
+      "text": "纸衣被重新挂回原位，镜面里却多出一个没有衣服的人影。",
+      "place": "midplace1",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "将纸衣挂回原处观察变化",
+          "to": "check1"
+        },
+        {
+          "text": "把针脚样式记在订单背面",
+          "to": "check3"
+        }
+      ]
+    },
+    "result4": {
+      "title": "墙板后的回声",
+      "text": "木板后传来短促回应，像有人在另一边学你呼吸。",
+      "place": "midplace2",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "从木板另一侧寻找通风口",
+          "to": "check6"
+        },
+        {
+          "text": "让宋岚在门外敲出回应",
+          "to": "finale"
+        }
+      ]
+    },
+    "result5": {
+      "title": "旧街门牌",
+      "text": "铜钱背面刻着一串不属于本镇的门牌号。",
+      "place": "midplace3",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "按门牌去旧街确认地址",
+          "to": "check2"
+        },
+        {
+          "text": "回铺里核对收货人的姓名",
+          "to": "finale"
+        }
+      ]
+    },
+    "result6": {
+      "title": "龛前未完成的供物",
+      "text": "供奉顺序与订单日期吻合，最后一件纸扎尚未完成。",
+      "place": "midplace4",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "检查最后一件纸扎的底座",
+          "to": "check4"
+        },
+        {
+          "text": "把未完成的供物放回柜台",
+          "to": "check6"
+        }
+      ]
+    },
+    "rescue": {
+      "title": "擦肩而过",
+      "text": "你在最后一刻抓住了身边的实物，意识重新接回现场。那次失误没有把你带走，但你知道机会不会再来。",
+      "place": "finalplace",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "趁异常尚未追上，前往最后现场",
+          "to": "finale"
+        },
+        {
+          "text": "退回最近的安全位置，重新整理线索",
+          "to": "result6"
+        }
+      ]
+    },
+    "finale": {
+      "title": "最后现场",
+      "text": "天快亮时，宋岚把订单摊在门口。乔师傅没有再看那张纸，只把铺门的门闩从里面插上。",
+      "place": "finalplace",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "choices": [
+        {
+          "text": "按已经确认的线索完成离开步骤",
+          "to": "ending1"
+        },
+        {
+          "text": "留下来确认最后一个疑点",
+          "to": "ending2"
+        }
+      ],
+      "lookup": [
+        "events:paper-offering-shop-event2"
+      ]
+    },
+    "ending1": {
+      "title": "离开现场",
+      "text": "你带着能够互相印证的线索离开。天色恢复正常，身后的异常没有再追上来。",
+      "place": "finalplace",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "ending": "你成功离开了现场。"
+    },
+    "ending2": {
+      "title": "留下的代价",
+      "text": "你没有立即离开，而是把最后一处痕迹记了下来。现场暂时平静，但有些事情仍没有答案。",
+      "place": "finalplace",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "ending": "你活了下来，却留下了未解的疑问。"
+    },
+    "ending3": {
+      "title": "死亡结局",
+      "text": "你没能从这次异常中脱身。现场恢复了原样，只有记录里多出一条无人承认写下的名字。",
+      "place": "finalplace",
+      "cast": [
+        "qiao-shifu",
+        "song-lan"
+      ],
+      "ending": "你死在了这次事件中。"
+    }
+  },
+  "start": "start",
+  "items": {}
+}

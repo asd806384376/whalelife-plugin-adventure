@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "storyId": "adrift-cargo-ship",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "adrift-cargo-ship-world1",
+          "name": "异常背景",
+          "oneLine": "事件发生的背景。"
+        },
+        {
+          "id": "adrift-cargo-ship-world2",
+          "name": "现场规则",
+          "oneLine": "影响现场行动的规则。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "captain-gu",
+          "name": "顾船长",
+          "oneLine": "经验丰富但疲惫的货轮船长。"
+        },
+        {
+          "id": "ma-ning",
+          "name": "马宁",
+          "oneLine": "轮机员，熟悉船舶机械。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "entry",
+          "name": "入口",
+          "oneLine": "入口。"
+        },
+        {
+          "id": "place1",
+          "name": "机舱",
+          "oneLine": "机舱。"
+        },
+        {
+          "id": "r1a",
+          "name": "备用机启动后，机舱深处传来另一台机器的回声。",
+          "oneLine": "备用机启动后，机舱深处传来另一台机器的回声。。"
+        },
+        {
+          "id": "r1b",
+          "name": "备用机启动后，机舱深处传来另一台机器的回声。",
+          "oneLine": "备用机启动后，机舱深处传来另一台机器的回声。。"
+        },
+        {
+          "id": "place2",
+          "name": "物资清单室",
+          "oneLine": "物资清单室。"
+        },
+        {
+          "id": "r2a",
+          "name": "账本夹层里有一张写着未来日期的补给单。",
+          "oneLine": "账本夹层里有一张写着未来日期的补给单。。"
+        },
+        {
+          "id": "r2b",
+          "name": "账本夹层里有一张写着未来日期的补给单。",
+          "oneLine": "账本夹层里有一张写着未来日期的补给单。。"
+        },
+        {
+          "id": "place3",
+          "name": "冷藏舱",
+          "oneLine": "冷藏舱。"
+        },
+        {
+          "id": "r3a",
+          "name": "货架后面传来敲击，节奏与驾驶台收到的三声信号完全相同。",
+          "oneLine": "货架后面传来敲击，节奏与驾驶台收到的三声信号完全相同。。"
+        },
+        {
+          "id": "r3b",
+          "name": "货架后面传来敲击，节奏与驾驶台收到的三声信号完全相同。",
+          "oneLine": "货架后面传来敲击，节奏与驾驶台收到的三声信号完全相同。。"
+        },
+        {
+          "id": "place4",
+          "name": "船员休息区",
+          "oneLine": "船员休息区。"
+        },
+        {
+          "id": "r4a",
+          "name": "值班表上每晚都有一个空缺班次，所有人都声称自己没有值过那班。",
+          "oneLine": "值班表上每晚都有一个空缺班次，所有人都声称自己没有值过那班。。"
+        },
+        {
+          "id": "r4b",
+          "name": "值班表上每晚都有一个空缺班次，所有人都声称自己没有值过那班。",
+          "oneLine": "值班表上每晚都有一个空缺班次，所有人都声称自己没有值过那班。。"
+        },
+        {
+          "id": "midplace1",
+          "name": "航海日志室",
+          "oneLine": "航海日志室。"
+        },
+        {
+          "id": "midplace2",
+          "name": "无线电室",
+          "oneLine": "无线电室。"
+        },
+        {
+          "id": "midplace3",
+          "name": "主货舱",
+          "oneLine": "主货舱。"
+        },
+        {
+          "id": "midplace4",
+          "name": "救生艇甲板",
+          "oneLine": "救生艇甲板。"
+        },
+        {
+          "id": "finalplace",
+          "name": "漂流坐标",
+          "oneLine": "漂流坐标。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "adrift-cargo-ship-event1",
+          "name": "反复出现的线索",
+          "oneLine": "贯穿调查的异常线索。"
+        },
+        {
+          "id": "adrift-cargo-ship-event2",
+          "name": "临界变化",
+          "oneLine": "局势发生转折。"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "double-ceremony-house",
+  "kind": "world",
+  "entries": [
+    {
+      "id": "double-ceremony-house-world1",
+      "name": "异常背景",
+      "oneLine": "事件发生的背景。",
+      "detail": "同一户人家在同一天办婚宴与丧事，宾客必须分清两边礼数，否则会被留下。",
+      "tags": [
+        "背景"
+      ]
+    },
+    {
+      "id": "double-ceremony-house-world2",
+      "name": "现场规则",
+      "oneLine": "影响现场行动的规则。",
+      "detail": "村口挂着红灯笼，也挂着白布幡。请柬写着同一个门牌号，主人只说：进门后别坐错桌。 现场的异常会随着调查推进而变化，不能仅凭表面现象判断安全。",
+      "tags": [
+        "规则"
+      ]
+    }
+  ]
+}

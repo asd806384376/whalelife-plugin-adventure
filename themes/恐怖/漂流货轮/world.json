@@ -1,0 +1,24 @@
+{
+  "id": "adrift-cargo-ship",
+  "kind": "world",
+  "entries": [
+    {
+      "id": "adrift-cargo-ship-world1",
+      "name": "异常背景",
+      "oneLine": "事件发生的背景。",
+      "detail": "货轮失去动力并偏离航线，淡水和食物逐渐见底，封闭货舱里传出不该存在的声响。",
+      "tags": [
+        "背景"
+      ]
+    },
+    {
+      "id": "adrift-cargo-ship-world2",
+      "name": "现场规则",
+      "oneLine": "影响现场行动的规则。",
+      "detail": "海面平静得没有浪，货轮却在缓慢漂移。驾驶台的航向仪停在陌生坐标，船舱深处传来三下沉闷敲击。 现场的异常会随着调查推进而变化，不能仅凭表面现象判断安全。",
+      "tags": [
+        "规则"
+      ]
+    }
+  ]
+}

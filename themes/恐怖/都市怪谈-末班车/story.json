@@ -184,7 +184,12 @@
         {
           "text": "翻收银台的票夹",
           "loot": "counter_slip",
-          "to": "board"
+          "check": {
+            "difficulty": 50,
+            "to": "board",
+            "failText": "收银员按住票夹，抬头提醒你先看手里的车票。",
+            "failTo": "ask_clerk"
+          }
         }
       ]
     },
@@ -417,7 +422,7 @@
         },
         {
           "text": "拒绝钥匙，回到座位",
-          "to": "old_market"
+          "to": "seats"
         }
       ]
     },
@@ -478,7 +483,7 @@
         },
         {
           "text": "松开按钮，回到座位",
-          "to": "tunnel"
+          "to": "seats"
         }
       ]
     },

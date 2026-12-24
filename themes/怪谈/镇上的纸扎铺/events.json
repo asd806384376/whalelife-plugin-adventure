@@ -1,0 +1,24 @@
+{
+  "id": "paper-offering-shop",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "paper-offering-shop-event1",
+      "name": "反复出现的线索",
+      "oneLine": "贯穿调查的异常线索。",
+      "detail": "每页都写着交货日期，收货人一栏被墨水洇开。",
+      "tags": [
+        "线索"
+      ]
+    },
+    {
+      "id": "paper-offering-shop-event2",
+      "name": "临界变化",
+      "oneLine": "局势发生转折。",
+      "detail": "乔师傅承认订单不是给活人准备的。最后一张签收单必须由你亲手处理。",
+      "tags": [
+        "转折"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "paper-offering-shop",
+  "kind": "world",
+  "entries": [
+    {
+      "id": "paper-offering-shop-world1",
+      "name": "异常背景",
+      "oneLine": "事件发生的背景。",
+      "detail": "纸扎铺整夜赶制纸人，订单上的收货人却在第二天接连失踪。",
+      "tags": [
+        "背景"
+      ]
+    },
+    {
+      "id": "paper-offering-shop-world2",
+      "name": "现场规则",
+      "oneLine": "影响现场行动的规则。",
+      "detail": "凌晨一点，铺门没有上锁。柜台上压着一张新订单，交货时间写着明早，收货人的名字却是你。 现场的异常会随着调查推进而变化，不能仅凭表面现象判断安全。",
+      "tags": [
+        "规则"
+      ]
+    }
+  ]
+}

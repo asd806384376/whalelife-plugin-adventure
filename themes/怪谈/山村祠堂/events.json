@@ -1,0 +1,24 @@
+{
+  "id": "ancestral-hall-genealogy",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "ancestral-hall-genealogy-event1",
+      "name": "反复出现的线索",
+      "oneLine": "贯穿调查的异常线索。",
+      "detail": "门槛内侧钉着三枚旧钉，其中一枚的钉头刻着今天的日期。",
+      "tags": [
+        "线索"
+      ]
+    },
+    {
+      "id": "ancestral-hall-genealogy-event2",
+      "name": "临界变化",
+      "oneLine": "局势发生转折。",
+      "detail": "阿枝找到新增名字的共同规律：它们不是祖先，而是每次修谱时没有走出祠堂的人。",
+      "tags": [
+        "转折"
+      ]
+    }
+  ]
+}

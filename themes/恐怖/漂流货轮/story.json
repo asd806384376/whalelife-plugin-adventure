@@ -1,0 +1,648 @@
+{
+  "id": "adrift-cargo-ship",
+  "title": "漂流货轮",
+  "summary": "货轮失去动力并偏离航线，淡水和食物逐渐见底，封闭货舱里传出不该存在的声响。",
+  "intro": "海面没有风，货轮却仍在缓慢漂移。驾驶台的航向仪停在一个陌生坐标，船舱深处传来三下沉闷敲击。",
+  "draft": false,
+  "initial": {
+    "stamina": 80,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "异常现场",
+      "text": "货轮在无风海面缓慢横移，主机停摆后，船员们开始争论谁最后一次值过夜班。顾船长把航海日志锁进抽屉，马宁却说救生艇清单上多了一名乘员。",
+      "place": "entry",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "进入机舱检查停机原因",
+          "to": "route1"
+        },
+        {
+          "text": "到物资清单室核对补给",
+          "to": "route2"
+        },
+        {
+          "text": "打开冷藏舱寻找敲击源",
+          "to": "route3"
+        }
+      ],
+      "lookup": [
+        "world:adrift-cargo-ship-world1",
+        "events:adrift-cargo-ship-event1"
+      ]
+    },
+    "route1": {
+      "title": "进入机舱检查停机原因",
+      "text": "主机外壳没有过热痕迹，几处阀门却被拧到了不可能同时成立的位置。",
+      "place": "place1",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "拆开冷却阀护罩检查锁痕",
+          "to": "clue1a"
+        },
+        {
+          "text": "把备用机记录与主机时钟对齐",
+          "to": "clue1b"
+        },
+        {
+          "text": "手动测试隔离阀是否仍有压力",
+          "to": "check1"
+        }
+      ],
+      "lookup": [
+        "locations:place1"
+      ]
+    },
+    "clue1a": {
+      "title": "冷却阀的反向螺纹",
+      "text": "备用发电机的运行记录多出一段空白，墨迹像刚被海水泡过。",
+      "place": "midplace1",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "沿管线找到另一处异常阀门",
+          "to": "check2"
+        },
+        {
+          "text": "把锁痕交给顾船长辨认",
+          "to": "check3"
+        }
+      ]
+    },
+    "clue1b": {
+      "title": "备用机日志空档",
+      "text": "冷却阀被隔离后，机舱温度下降，主机舱门终于能正常开启。",
+      "place": "midplace2",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "把锁痕交给顾船长辨认",
+          "to": "check3"
+        },
+        {
+          "text": "沿管线找到另一处异常阀门",
+          "to": "check2"
+        }
+      ]
+    },
+    "route2": {
+      "title": "到物资清单室核对补给",
+      "text": "饮水桶封签完整，重量却比装船记录少了许多。",
+      "place": "place2",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "称量封签完整的饮水桶",
+          "to": "clue2a"
+        },
+        {
+          "text": "核对补给单的签收笔迹",
+          "to": "clue2b"
+        },
+        {
+          "text": "从仓门拖痕判断搬运方向",
+          "to": "check3"
+        }
+      ],
+      "lookup": [
+        "locations:place2"
+      ]
+    },
+    "clue2a": {
+      "title": "补给单上的未来日期",
+      "text": "仓库门口有两种不同方向的拖痕，其中一组延伸到墙边便消失。",
+      "place": "midplace2",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "将缺失重量与值班表核对",
+          "to": "check4"
+        },
+        {
+          "text": "检查仓库封签是否被替换",
+          "to": "check5"
+        }
+      ]
+    },
+    "clue2b": {
+      "title": "仓门拖痕终点",
+      "text": "你把工具留在平台边，腾出双手继续检查船体。",
+      "place": "midplace3",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "检查仓库封签是否被替换",
+          "to": "check5"
+        },
+        {
+          "text": "将缺失重量与值班表核对",
+          "to": "check4"
+        }
+      ]
+    },
+    "route3": {
+      "title": "打开冷藏舱寻找敲击源",
+      "text": "冷柜温度稳定，门内侧却凝着一层新霜，形状像几根并拢的手指。",
+      "place": "place3",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "查看冷柜门内侧的结霜形状",
+          "to": "clue3a"
+        },
+        {
+          "text": "沿空货架后方寻找敲击源",
+          "to": "clue3b"
+        },
+        {
+          "text": "用温度记录判断冷藏舱是否开过门",
+          "to": "check5"
+        }
+      ],
+      "lookup": [
+        "locations:place3"
+      ]
+    },
+    "clue3a": {
+      "title": "冷柜内侧的霜线",
+      "text": "最里面的货架空出一个人形宽度，地面没有脚印。",
+      "place": "midplace3",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "从冷柜温度曲线反推开门时刻",
+          "to": "check6"
+        },
+        {
+          "text": "把敲击节奏录下来交给马宁",
+          "to": "check1"
+        }
+      ]
+    },
+    "clue3b": {
+      "title": "货架背后的空隙",
+      "text": "补给单背面的压痕显示有人提前写过明天的日期。",
+      "place": "midplace4",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "把敲击节奏录下来交给马宁",
+          "to": "check1"
+        },
+        {
+          "text": "从冷柜温度曲线反推开门时刻",
+          "to": "check6"
+        }
+      ]
+    },
+    "check1": {
+      "title": "判断主机舱的异常震动",
+      "text": "冷却阀被隔离后，机舱温度下降，主机舱门终于能正常开启。",
+      "place": "midplace1",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "判断主机舱的异常震动",
+          "check": {
+            "label": "判断主机舱的异常震动",
+            "attr": "perception",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "你找到震动源是被人为锁死的冷却阀。",
+                "to": "result1"
+              },
+              "pass": {
+                "text": "你隔离了震动最强的管线，主机仍未启动。",
+                "to": "result2"
+              },
+              "partial": {
+                "text": "阀门回弹，热气烫伤你的手背。",
+                "to": "result3",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "机舱照明突然熄灭，舱门在身后自动合拢。",
+                "to": "result4",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check2": {
+      "title": "在摇晃的舱梯上搬动工具箱",
+      "text": "你把工具留在平台边，腾出双手继续检查船体。",
+      "place": "midplace2",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "在摇晃的舱梯上搬动工具箱",
+          "check": {
+            "label": "在摇晃的舱梯上搬动工具箱",
+            "attr": "strength",
+            "difficulty": 47,
+            "outcomes": {
+              "great": {
+                "text": "你稳住工具箱，顺利把它搬到平台。",
+                "to": "result2"
+              },
+              "pass": {
+                "text": "工具箱滑了半截，箱角撞出一声闷响。",
+                "to": "result3"
+              },
+              "partial": {
+                "text": "舱梯湿滑，你不得不空手退回。",
+                "to": "result4",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "扶手脱焊，整段楼梯发出撕裂声。",
+                "to": "result5",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check3": {
+      "title": "从补给单的笔迹辨认修改者",
+      "text": "补给单背面的压痕显示有人提前写过明天的日期。",
+      "place": "midplace3",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "从补给单的笔迹辨认修改者",
+          "check": {
+            "label": "从补给单的笔迹辨认修改者",
+            "attr": "perception",
+            "difficulty": 49,
+            "outcomes": {
+              "great": {
+                "text": "你认出补给单由同一只手在不同日期补写。",
+                "to": "result3"
+              },
+              "pass": {
+                "text": "你确认记录被改过，却无法判断是谁动的手。",
+                "to": "result4"
+              },
+              "partial": {
+                "text": "纸页被海风卷走，关键一栏无法复原。",
+                "to": "result5",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "仓门后响起连续敲击，像有人在里面催促。",
+                "to": "result6",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check4": {
+      "title": "固定冷藏舱的内侧把手",
+      "text": "冷藏舱门暂时固定，敲击声却转移到了上层甲板。",
+      "place": "midplace4",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "固定冷藏舱的内侧把手",
+          "check": {
+            "label": "固定冷藏舱的内侧把手",
+            "attr": "strength",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "把手被固定，舱门不再自行晃动。",
+                "to": "result4"
+              },
+              "pass": {
+                "text": "你用绑带暂时锁住门，留出撤退空间。",
+                "to": "result5"
+              },
+              "partial": {
+                "text": "绑带断裂，冷气扑出让地面结霜。",
+                "to": "result6",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "舱门从里面被猛地顶开。",
+                "to": "result1",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check5": {
+      "title": "用无线电辨认三声呼叫",
+      "text": "无线电里传来的坐标与船舶当前航向只差一个数字。",
+      "place": "midplace1",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "用无线电辨认三声呼叫",
+          "check": {
+            "label": "用无线电辨认三声呼叫",
+            "attr": "will",
+            "difficulty": 45,
+            "outcomes": {
+              "great": {
+                "text": "你按航海呼号回应，收到一组真实坐标。",
+                "to": "result5"
+              },
+              "pass": {
+                "text": "对方听见了你，但没有给出完整位置。",
+                "to": "result6"
+              },
+              "partial": {
+                "text": "杂音里混入自己的声音，通信被迫中断。",
+                "to": "result1",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "无线电自动播放一段尚未发生的求救录音。",
+                "to": "result2",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check6": {
+      "title": "在救生艇甲板核对乘员数",
+      "text": "救生艇的空位被重新系上缆绳，甲板上的水迹仍在增加。",
+      "place": "midplace2",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "在救生艇甲板核对乘员数",
+          "check": {
+            "label": "在救生艇甲板核对乘员数",
+            "attr": "perception",
+            "difficulty": 54,
+            "outcomes": {
+              "great": {
+                "text": "你确认多出的名字来自一张旧船员名册。",
+                "to": "result6"
+              },
+              "pass": {
+                "text": "你找出重复登记，但仍无法解释空位。",
+                "to": "result1"
+              },
+              "partial": {
+                "text": "救生艇绳索突然绷紧，艇身撞向船舷。",
+                "to": "result2",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "海面上出现一盏与船灯同步移动的灯。",
+                "to": "result3",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "result1": {
+      "title": "主机冷却支路",
+      "text": "冷却阀被隔离后，机舱温度下降，主机舱门终于能正常开启。",
+      "place": "midplace3",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "隔离冷却支路后尝试重启",
+          "to": "check3"
+        },
+        {
+          "text": "去驾驶台确认船速变化",
+          "to": "check6"
+        }
+      ]
+    },
+    "result2": {
+      "title": "工具箱里的旧航图",
+      "text": "你把工具留在平台边，腾出双手继续检查船体。",
+      "place": "midplace4",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "用旧航图校正船舶方向",
+          "to": "check5"
+        },
+        {
+          "text": "把航图交给顾船长",
+          "to": "check1"
+        }
+      ]
+    },
+    "result3": {
+      "title": "补给数量差额",
+      "text": "补给单背面的压痕显示有人提前写过明天的日期。",
+      "place": "midplace1",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "按差额追查最后一次卸货",
+          "to": "check6"
+        },
+        {
+          "text": "去日志室核对签收时间",
+          "to": "finale"
+        }
+      ]
+    },
+    "result4": {
+      "title": "冷藏舱门锁",
+      "text": "冷藏舱门暂时固定，敲击声却转移到了上层甲板。",
+      "place": "midplace2",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "从舱门外侧固定把手",
+          "to": "check2"
+        },
+        {
+          "text": "转到上层甲板寻找新声源",
+          "to": "check5"
+        }
+      ]
+    },
+    "result5": {
+      "title": "无线电回声坐标",
+      "text": "无线电里传来的坐标与船舶当前航向只差一个数字。",
+      "place": "midplace3",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "调整呼号再回应一次",
+          "to": "check1"
+        },
+        {
+          "text": "把坐标输入导航仪",
+          "to": "finale"
+        }
+      ]
+    },
+    "result6": {
+      "title": "救生艇乘员空位",
+      "text": "救生艇的空位被重新系上缆绳，甲板上的水迹仍在增加。",
+      "place": "midplace4",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "重新系紧救生艇缆绳",
+          "to": "check4"
+        },
+        {
+          "text": "核对空位对应的船员编号",
+          "to": "finale"
+        }
+      ]
+    },
+    "finale": {
+      "title": "最后现场",
+      "text": "救生艇甲板上，海面没有浪，船尾却拖着一条笔直的白线。顾船长终于打开日志，最后一页写着下一次靠港的日期。",
+      "place": "finalplace",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "choices": [
+        {
+          "text": "按已经确认的线索完成离开步骤",
+          "to": "ending1"
+        },
+        {
+          "text": "留下来确认最后一个疑点",
+          "to": "ending2"
+        }
+      ],
+      "lookup": [
+        "events:adrift-cargo-ship-event2"
+      ]
+    },
+    "ending1": {
+      "title": "离开现场",
+      "text": "你带着能够互相印证的线索离开。天色恢复正常，身后的异常没有再追上来。",
+      "place": "finalplace",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "ending": "你成功离开了现场。"
+    },
+    "ending2": {
+      "title": "留下的代价",
+      "text": "你没有立即离开，而是把最后一处痕迹记了下来。现场暂时平静，但有些事情仍没有答案。",
+      "place": "finalplace",
+      "cast": [
+        "captain-gu",
+        "ma-ning"
+      ],
+      "ending": "你活了下来，却留下了未解的疑问。"
+    }
+  },
+  "start": "start"
+}

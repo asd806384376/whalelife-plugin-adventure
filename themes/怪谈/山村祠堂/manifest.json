@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "storyId": "ancestral-hall-genealogy",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "ancestral-hall-genealogy-world1",
+          "name": "异常背景",
+          "oneLine": "事件发生的背景。"
+        },
+        {
+          "id": "ancestral-hall-genealogy-world2",
+          "name": "现场规则",
+          "oneLine": "影响现场行动的规则。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "shen-yue",
+          "name": "沈岳",
+          "oneLine": "负责修缮祠堂的村中木匠。"
+        },
+        {
+          "id": "a-zhi",
+          "name": "阿枝",
+          "oneLine": "村里替老人抄录族谱的女孩。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "entry",
+          "name": "入口",
+          "oneLine": "入口。"
+        },
+        {
+          "id": "place1",
+          "name": "门槛木钉",
+          "oneLine": "门槛木钉。"
+        },
+        {
+          "id": "r1a",
+          "name": "沈岳发现钉孔比木钉本身更旧，像是有人反复更换过。",
+          "oneLine": "沈岳发现钉孔比木钉本身更旧，像是有人反复更换过。。"
+        },
+        {
+          "id": "r1b",
+          "name": "沈岳发现钉孔比木钉本身更旧，像是有人反复更换过。",
+          "oneLine": "沈岳发现钉孔比木钉本身更旧，像是有人反复更换过。。"
+        },
+        {
+          "id": "place2",
+          "name": "族谱厅",
+          "oneLine": "族谱厅。"
+        },
+        {
+          "id": "r2a",
+          "name": "纸背透出一串倒写的名字，最后一个仍在慢慢显现。",
+          "oneLine": "纸背透出一串倒写的名字，最后一个仍在慢慢显现。。"
+        },
+        {
+          "id": "r2b",
+          "name": "纸背透出一串倒写的名字，最后一个仍在慢慢显现。",
+          "oneLine": "纸背透出一串倒写的名字，最后一个仍在慢慢显现。。"
+        },
+        {
+          "id": "place3",
+          "name": "偏门长廊",
+          "oneLine": "偏门长廊。"
+        },
+        {
+          "id": "r3a",
+          "name": "刻痕里多出一条不属于任何一代的分支。",
+          "oneLine": "刻痕里多出一条不属于任何一代的分支。。"
+        },
+        {
+          "id": "r3b",
+          "name": "刻痕里多出一条不属于任何一代的分支。",
+          "oneLine": "刻痕里多出一条不属于任何一代的分支。。"
+        },
+        {
+          "id": "place4",
+          "name": "供桌前",
+          "oneLine": "供桌前。"
+        },
+        {
+          "id": "r4a",
+          "name": "空位底下压着一张写有你来路的旧车票。",
+          "oneLine": "空位底下压着一张写有你来路的旧车票。。"
+        },
+        {
+          "id": "r4b",
+          "name": "空位底下压着一张写有你来路的旧车票。",
+          "oneLine": "空位底下压着一张写有你来路的旧车票。。"
+        },
+        {
+          "id": "midplace1",
+          "name": "旧谱夹层",
+          "oneLine": "旧谱夹层。"
+        },
+        {
+          "id": "midplace2",
+          "name": "祠后古井",
+          "oneLine": "祠后古井。"
+        },
+        {
+          "id": "midplace3",
+          "name": "祠堂钟楼",
+          "oneLine": "祠堂钟楼。"
+        },
+        {
+          "id": "midplace4",
+          "name": "祠前石坪",
+          "oneLine": "祠前石坪。"
+        },
+        {
+          "id": "finalplace",
+          "name": "族谱最后一页",
+          "oneLine": "族谱最后一页。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "ancestral-hall-genealogy-event1",
+          "name": "反复出现的线索",
+          "oneLine": "贯穿调查的异常线索。"
+        },
+        {
+          "id": "ancestral-hall-genealogy-event2",
+          "name": "临界变化",
+          "oneLine": "局势发生转折。"
+        }
+      ]
+    }
+  }
+}

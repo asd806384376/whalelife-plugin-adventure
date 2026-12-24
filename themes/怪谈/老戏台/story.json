@@ -1,0 +1,738 @@
+{
+  "id": "night-opera-stage",
+  "title": "老戏台",
+  "summary": "废弃戏台每晚仍有人排戏，台下观众座无虚席，却没有一个人记得自己买过票。",
+  "intro": "戏台的幕布没有拉开，台下却坐满了人。后台有人喊你的名字，说今晚缺一个压轴的角色。",
+  "draft": false,
+  "genre": "怪谈",
+  "oneLife": true,
+  "noHealthBar": true,
+  "deathEnding": "ending3",
+  "initial": {
+    "stamina": 100,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "异常现场",
+      "text": "戏台还没开场，观众席已经坐满。任生说今晚没有排戏，夏薇的摄像机却录到后台有人在空台上谢幕，动作与她本人完全相同。",
+      "place": "entry",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "检查观众席的座位与票根",
+          "to": "route1"
+        },
+        {
+          "text": "进入后台核对戏服和妆箱",
+          "to": "route2"
+        },
+        {
+          "text": "查看节目单桌上的演出记录",
+          "to": "route3"
+        },
+        {
+          "text": "到乐池寻找声音来源",
+          "to": "route4"
+        }
+      ],
+      "lookup": [
+        "world:night-opera-stage-world1",
+        "events:night-opera-stage-event1"
+      ]
+    },
+    "route1": {
+      "title": "检查观众席的座位与票根",
+      "text": "座位号从前排到后排逐渐倒置，最后一排没有编号。",
+      "place": "place1",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "按座位号检查重复票根",
+          "to": "clue1a"
+        },
+        {
+          "text": "将入场时间按先后重新排列",
+          "to": "clue1b"
+        },
+        {
+          "text": "查看最后一排未编号的座位",
+          "to": "check1"
+        }
+      ],
+      "lookup": [
+        "locations:place1"
+      ]
+    },
+    "clue1a": {
+      "title": "重复票根",
+      "text": "几张票根的入场时间写在未来，纸面却已经泛黄。",
+      "place": "midplace1",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "把重复票根交给任生辨认",
+          "to": "check2"
+        },
+        {
+          "text": "去票房核对座位总数",
+          "to": "check5"
+        }
+      ]
+    },
+    "clue1b": {
+      "title": "无编号座位",
+      "text": "票根的入场时间排成一条倒序的时间线。",
+      "place": "midplace2",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "去票房核对座位总数",
+          "to": "check5"
+        },
+        {
+          "text": "把重复票根交给任生辨认",
+          "to": "check2"
+        }
+      ]
+    },
+    "route2": {
+      "title": "进入后台核对戏服和妆箱",
+      "text": "戏服架上留着一套未完成的行头，腰带长度刚好适合夏薇。",
+      "place": "place2",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "检查腰带内侧的缝线",
+          "to": "clue2a"
+        },
+        {
+          "text": "对照妆箱镜背的演员姓名",
+          "to": "clue2b"
+        },
+        {
+          "text": "把戏服尺寸与演员表核对",
+          "to": "check2"
+        }
+      ],
+      "lookup": [
+        "locations:place2"
+      ]
+    },
+    "clue2a": {
+      "title": "戏服腰带",
+      "text": "妆箱里有一面小镜子，镜背刻着一串演员姓名。",
+      "place": "midplace2",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "从最后一排寻找空座对应的入口",
+          "to": "check3"
+        },
+        {
+          "text": "把座位号写在摄像机时间码旁",
+          "to": "check6"
+        }
+      ]
+    },
+    "clue2b": {
+      "title": "镜背姓名",
+      "text": "侧幕通道尽头有一处能从舞台背面看见观众席的缝隙。",
+      "place": "midplace3",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "把座位号写在摄像机时间码旁",
+          "to": "check6"
+        },
+        {
+          "text": "从最后一排寻找空座对应的入口",
+          "to": "check3"
+        }
+      ]
+    },
+    "route3": {
+      "title": "查看节目单桌上的演出记录",
+      "text": "节目单把第三折写成谢幕，下面却还有一页被订书钉压住。",
+      "place": "place3",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "从订书钉下抽出被压住的节目页",
+          "to": "clue3a"
+        },
+        {
+          "text": "对照旧排练表上的日期",
+          "to": "clue3b"
+        },
+        {
+          "text": "查看节目单背面的手写批注",
+          "to": "check3"
+        }
+      ],
+      "lookup": [
+        "locations:place3"
+      ]
+    },
+    "clue3a": {
+      "title": "节目单夹页",
+      "text": "旧排练表的空白栏里出现了今天的日期。",
+      "place": "midplace3",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "将缝线样式与旧剧照对照",
+          "to": "check4"
+        },
+        {
+          "text": "查看戏服是否有二次修改痕迹",
+          "to": "check5"
+        }
+      ]
+    },
+    "clue3b": {
+      "title": "排练表空栏",
+      "text": "放映画面里的多余演员始终没有影子。",
+      "place": "midplace4",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "查看戏服是否有二次修改痕迹",
+          "to": "check5"
+        },
+        {
+          "text": "将缝线样式与旧剧照对照",
+          "to": "check4"
+        }
+      ]
+    },
+    "route4": {
+      "title": "到乐池寻找声音来源",
+      "text": "乐池里没有乐手，地板下却传来断断续续的弦音。",
+      "place": "place4",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "沿琴弦伸出的方向查看地板缝",
+          "to": "clue4a"
+        },
+        {
+          "text": "用指节敲击乐池地板辨认空腔",
+          "to": "clue4b"
+        },
+        {
+          "text": "把弦音与后台锣鼓节拍对照",
+          "to": "check4"
+        }
+      ],
+      "lookup": [
+        "locations:place4"
+      ]
+    },
+    "clue4a": {
+      "title": "乐池暗腔",
+      "text": "一根琴弦从地板缝里伸出，轻轻碰着你的鞋尖。",
+      "place": "midplace4",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "按姓名顺序寻找对应戏服",
+          "to": "check6"
+        },
+        {
+          "text": "让夏薇用摄像机拍下镜面",
+          "to": "check1"
+        }
+      ]
+    },
+    "clue4b": {
+      "title": "琴弦断点",
+      "text": "镜子稳定后，妆台上的粉盒排列成一张座位图。",
+      "place": "midplace1",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "让夏薇用摄像机拍下镜面",
+          "to": "check1"
+        },
+        {
+          "text": "按姓名顺序寻找对应戏服",
+          "to": "check6"
+        }
+      ]
+    },
+    "check1": {
+      "title": "从票根判断观众入场顺序",
+      "text": "票根的入场时间排成一条倒序的时间线。",
+      "place": "midplace1",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "从票根判断观众入场顺序",
+          "check": {
+            "label": "从票根判断观众入场顺序",
+            "attr": "perception",
+            "difficulty": 48,
+            "outcomes": {
+              "great": {
+                "text": "你发现观众不是按时间入场，而是按谢幕顺序落座。",
+                "to": "result1"
+              },
+              "pass": {
+                "text": "你辨认出几张重复票根，但无法确定座位主人。",
+                "to": "result2"
+              },
+              "partial": {
+                "text": "票根上的墨迹转移到指腹，号码开始模糊。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "所有观众同时翻开票面，背面都是你的照片。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check2": {
+      "title": "穿过侧幕通道而不碰响吊杆",
+      "text": "侧幕通道尽头有一处能从舞台背面看见观众席的缝隙。",
+      "place": "midplace2",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "穿过侧幕通道而不碰响吊杆",
+          "check": {
+            "label": "穿过侧幕通道而不碰响吊杆",
+            "attr": "move",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "你贴着墙通过，吊杆没有发出声响。",
+                "to": "result2"
+              },
+              "pass": {
+                "text": "你通过了，但幕布边缘擦过肩膀。",
+                "to": "result3"
+              },
+              "partial": {
+                "text": "吊杆轻响，舞台上的灯光转向你。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "幕布突然落下，把通道封成一条窄缝。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check3": {
+      "title": "从放映室画面辨认多出的演员",
+      "text": "放映画面里的多余演员始终没有影子。",
+      "place": "midplace3",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "从放映室画面辨认多出的演员",
+          "check": {
+            "label": "从放映室画面辨认多出的演员",
+            "attr": "perception",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "你找出画面里多出的身影一直站在镜头后方。",
+                "to": "result3"
+              },
+              "pass": {
+                "text": "你确认人数不符，但无法看清脸。",
+                "to": "result4"
+              },
+              "partial": {
+                "text": "放映机卡带，画面停在你转身的一帧。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "投影画面里的你抬手，现实中的灯随之熄灭。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check4": {
+      "title": "固定梳妆镜的松动支架",
+      "text": "镜子稳定后，妆台上的粉盒排列成一张座位图。",
+      "place": "midplace4",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "固定梳妆镜的松动支架",
+          "check": {
+            "label": "固定梳妆镜的松动支架",
+            "attr": "strength",
+            "difficulty": 46,
+            "outcomes": {
+              "great": {
+                "text": "镜子被固定，镜面不再自行偏转。",
+                "to": "result4"
+              },
+              "pass": {
+                "text": "你卡住支架，但镜子仍有轻微晃动。",
+                "to": "result5"
+              },
+              "partial": {
+                "text": "螺丝滑牙，镜框砸在桌面上。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "镜面裂开，裂纹里映出空荡的观众席。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check5": {
+      "title": "按乐池弦音找出正确音高",
+      "text": "乐池的旋律与节目单上被涂掉的折目相同。",
+      "place": "midplace1",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "按乐池弦音找出正确音高",
+          "check": {
+            "label": "按乐池弦音找出正确音高",
+            "attr": "perception",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "你找到与后台节拍一致的那根弦。",
+                "to": "result5"
+              },
+              "pass": {
+                "text": "你辨认出旋律方向，但缺少最后一个音。",
+                "to": "result6"
+              },
+              "partial": {
+                "text": "琴弦突然绷断，声音从台下传来。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "弦音变成一段人声，准确念出你的名字。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check6": {
+      "title": "在票房账本里核对最后一场人数",
+      "text": "账本末页写着今晚的谢幕时间，旁边留着空白签名栏。",
+      "place": "midplace2",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "在票房账本里核对最后一场人数",
+          "check": {
+            "label": "在票房账本里核对最后一场人数",
+            "attr": "will",
+            "difficulty": 57,
+            "outcomes": {
+              "great": {
+                "text": "你发现最后一场的观众数比座位多一人。",
+                "to": "result6"
+              },
+              "pass": {
+                "text": "你确认人数不对，但账本拒绝翻到末页。",
+                "to": "result1"
+              },
+              "partial": {
+                "text": "账本合拢时夹住手指，灯光开始变暗。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "票房窗口后传来售票声，售票员喊出你的座位号。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "result1": {
+      "title": "倒序入场名单",
+      "text": "票根的入场时间排成一条倒序的时间线。",
+      "place": "midplace3",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "把名单按谢幕顺序重新排列",
+          "to": "check5"
+        },
+        {
+          "text": "去观众席找出第一张票根",
+          "to": "check4"
+        }
+      ]
+    },
+    "result2": {
+      "title": "侧幕吊杆",
+      "text": "侧幕通道尽头有一处能从舞台背面看见观众席的缝隙。",
+      "place": "midplace4",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "沿吊杆编号寻找控制绳",
+          "to": "check3"
+        },
+        {
+          "text": "从侧幕缝隙观察舞台背面",
+          "to": "finale"
+        }
+      ]
+    },
+    "result3": {
+      "title": "放映机多余影像",
+      "text": "放映画面里的多余演员始终没有影子。",
+      "place": "midplace1",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "暂停画面后检查镜头反光",
+          "to": "check6"
+        },
+        {
+          "text": "将多出的人影与演员表对照",
+          "to": "check2"
+        }
+      ]
+    },
+    "result4": {
+      "title": "梳妆镜裂纹",
+      "text": "镜子稳定后，妆台上的粉盒排列成一张座位图。",
+      "place": "midplace2",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "用粉盒位置拼出座位图",
+          "to": "check1"
+        },
+        {
+          "text": "把裂纹方向记录给任生",
+          "to": "finale"
+        }
+      ]
+    },
+    "result5": {
+      "title": "乐池音高",
+      "text": "乐池的旋律与节目单上被涂掉的折目相同。",
+      "place": "midplace3",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "按音高寻找缺失的折目",
+          "to": "check4"
+        },
+        {
+          "text": "到节目单桌核对被删掉的标题",
+          "to": "check1"
+        }
+      ]
+    },
+    "result6": {
+      "title": "票房末页人数",
+      "text": "账本末页写着今晚的谢幕时间，旁边留着空白签名栏。",
+      "place": "midplace4",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "把人数与售票记录逐页比对",
+          "to": "check2"
+        },
+        {
+          "text": "请任生说明最后一场的演员名单",
+          "to": "finale"
+        }
+      ]
+    },
+    "rescue": {
+      "title": "擦肩而过",
+      "text": "你在最后一刻抓住了身边的实物，意识重新接回现场。那次失误没有把你带走，但你知道机会不会再来。",
+      "place": "finalplace",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "趁异常尚未追上，前往最后现场",
+          "to": "finale"
+        },
+        {
+          "text": "退回最近的安全位置，重新整理线索",
+          "to": "result6"
+        }
+      ]
+    },
+    "finale": {
+      "title": "最后现场",
+      "text": "锣鼓声停下，幕布仍没有拉开。任生把旧琴谱合上，夏薇关掉摄像机，观众席却响起了整齐的掌声。",
+      "place": "finalplace",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "choices": [
+        {
+          "text": "按已经确认的线索完成离开步骤",
+          "to": "ending1"
+        },
+        {
+          "text": "留下来确认最后一个疑点",
+          "to": "ending2"
+        }
+      ],
+      "lookup": [
+        "events:night-opera-stage-event2"
+      ]
+    },
+    "ending1": {
+      "title": "离开现场",
+      "text": "你带着能够互相印证的线索离开。天色恢复正常，身后的异常没有再追上来。",
+      "place": "finalplace",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "ending": "你成功离开了现场。"
+    },
+    "ending2": {
+      "title": "留下的代价",
+      "text": "你没有立即离开，而是把最后一处痕迹记了下来。现场暂时平静，但有些事情仍没有答案。",
+      "place": "finalplace",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "ending": "你活了下来，却留下了未解的疑问。"
+    },
+    "ending3": {
+      "title": "死亡结局",
+      "text": "你没能从这次异常中脱身。现场恢复了原样，只有记录里多出一条无人承认写下的名字。",
+      "place": "finalplace",
+      "cast": [
+        "ren-sheng",
+        "xia-wei"
+      ],
+      "ending": "你死在了这次事件中。"
+    }
+  },
+  "start": "start",
+  "items": {}
+}

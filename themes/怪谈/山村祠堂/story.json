@@ -1,0 +1,670 @@
+{
+  "id": "ancestral-hall-genealogy",
+  "title": "山村祠堂",
+  "summary": "村中祠堂的族谱上多出一串无人认识的名字，村民却坚持那是祖先留下的旧支系。",
+  "intro": "雨后，祠堂的门自己开着。供桌上的族谱摊在最新一页，墨迹未干，最末一行写着你的姓氏。",
+  "draft": false,
+  "genre": "怪谈",
+  "oneLife": true,
+  "noHealthBar": true,
+  "deathEnding": "ending3",
+  "initial": {
+    "stamina": 100,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "异常现场",
+      "text": "祠堂门口的积水映着一轮没有云的月亮。沈岳带来的族谱复印件上，最近一页多出一列空白，阿枝却说那一列原本就该写着你的名字。",
+      "place": "entry",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "查看族谱厅的装订和页码",
+          "to": "route1"
+        },
+        {
+          "text": "沿门槛木钉检查祠堂结构",
+          "to": "route2"
+        },
+        {
+          "text": "绕到偏门长廊找刻痕来源",
+          "to": "route3"
+        }
+      ],
+      "lookup": [
+        "world:ancestral-hall-genealogy-world1",
+        "events:ancestral-hall-genealogy-event1"
+      ]
+    },
+    "route1": {
+      "title": "查看族谱厅的装订和页码",
+      "text": "新旧两册族谱的页码完全一致，纸张边缘却有不同的虫蛀孔。",
+      "place": "place1",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "比对两册族谱的虫蛀位置",
+          "to": "clue1a"
+        },
+        {
+          "text": "从书架窄缝查看木匣封口",
+          "to": "clue1b"
+        },
+        {
+          "text": "把缺页编号抄到复印件边缘",
+          "to": "check1"
+        }
+      ],
+      "lookup": [
+        "locations:place1"
+      ]
+    },
+    "clue1a": {
+      "title": "族谱装订线",
+      "text": "书架后侧有一条窄缝，能看见墙内嵌着一只木匣。",
+      "place": "midplace1",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "用页码顺序找出失踪的旁支",
+          "to": "check2"
+        },
+        {
+          "text": "把装订线与旧谱边缘对照",
+          "to": "check3"
+        }
+      ]
+    },
+    "clue1b": {
+      "title": "木匣封口",
+      "text": "修补痕迹指向一份被藏起来的旁支名单。",
+      "place": "midplace2",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "把装订线与旧谱边缘对照",
+          "to": "check3"
+        },
+        {
+          "text": "用页码顺序找出失踪的旁支",
+          "to": "check2"
+        }
+      ]
+    },
+    "route2": {
+      "title": "沿门槛木钉检查祠堂结构",
+      "text": "门槛被反复拆装过，木纹里留着几道方向相反的锯痕。",
+      "place": "place2",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "刮去门槛木纹里的旧泥",
+          "to": "clue2a"
+        },
+        {
+          "text": "从石阶底部取出碑片",
+          "to": "clue2b"
+        },
+        {
+          "text": "沿锯痕方向寻找拆装工具",
+          "to": "check4"
+        }
+      ],
+      "lookup": [
+        "locations:place2"
+      ]
+    },
+    "clue2a": {
+      "title": "门槛锯痕",
+      "text": "石阶底部压着一块磨平的碑片，刻字被泥水盖住。",
+      "place": "midplace2",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "确认木匣是否能从墙内抽出",
+          "to": "check3"
+        },
+        {
+          "text": "去钟楼查找相同木料",
+          "to": "check4"
+        }
+      ]
+    },
+    "clue2b": {
+      "title": "碑片残字",
+      "text": "木匣里没有财物，只有一段与祠堂梁柱同材质的木牌。",
+      "place": "midplace3",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "去钟楼查找相同木料",
+          "to": "check4"
+        },
+        {
+          "text": "确认木匣是否能从墙内抽出",
+          "to": "check3"
+        }
+      ]
+    },
+    "route3": {
+      "title": "绕到偏门长廊找刻痕来源",
+      "text": "长廊墙面每隔三步就有一条竖线，只有最末一条被新灰覆盖。",
+      "place": "place3",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "数清长廊墙面的竖线",
+          "to": "clue3a"
+        },
+        {
+          "text": "检查新灰覆盖的最后一段",
+          "to": "clue3b"
+        },
+        {
+          "text": "追着铜铃转动方向走到檐下",
+          "to": "check5"
+        }
+      ],
+      "lookup": [
+        "locations:place3"
+      ]
+    },
+    "clue3a": {
+      "title": "墙面竖线",
+      "text": "檐下挂着的铜铃没有风却轻轻转向祠堂内侧。",
+      "place": "midplace3",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "将碑片上的笔画拓下来",
+          "to": "check5"
+        },
+        {
+          "text": "把锯痕宽度与门框比对",
+          "to": "check6"
+        }
+      ]
+    },
+    "clue3b": {
+      "title": "檐下铜铃",
+      "text": "刻痕次序与钟楼的旧铃谱相互对应。",
+      "place": "midplace4",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "把锯痕宽度与门框比对",
+          "to": "check6"
+        },
+        {
+          "text": "将碑片上的笔画拓下来",
+          "to": "check5"
+        }
+      ]
+    },
+    "check1": {
+      "title": "辨认族谱页边的修补痕迹",
+      "text": "修补痕迹指向一份被藏起来的旁支名单。",
+      "place": "midplace1",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "辨认族谱页边的修补痕迹",
+          "check": {
+            "label": "辨认族谱页边的修补痕迹",
+            "attr": "perception",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "你发现缺页被从书脊内部抽走，而非撕下。",
+                "to": "result1"
+              },
+              "pass": {
+                "text": "你找到修补线索，但缺少完整页码。",
+                "to": "result2"
+              },
+              "partial": {
+                "text": "纸边划开指尖，墨迹在皮肤上留下黑印。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "书页自行翻到空白处，纸面浮出新的笔画。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check2": {
+      "title": "搬开压住木匣的石板",
+      "text": "木匣里没有财物，只有一段与祠堂梁柱同材质的木牌。",
+      "place": "midplace2",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "搬开压住木匣的石板",
+          "check": {
+            "label": "搬开压住木匣的石板",
+            "attr": "strength",
+            "difficulty": 54,
+            "outcomes": {
+              "great": {
+                "text": "石板被平稳移开，木匣没有受损。",
+                "to": "result2"
+              },
+              "pass": {
+                "text": "你挪开一角，足以取出匣子。",
+                "to": "result3"
+              },
+              "partial": {
+                "text": "石板滑落，砸碎旁边的供器。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "地面突然下陷，石板连同木匣坠入暗处。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check3": {
+      "title": "读出长廊刻痕的排列规律",
+      "text": "刻痕次序与钟楼的旧铃谱相互对应。",
+      "place": "midplace3",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "读出长廊刻痕的排列规律",
+          "check": {
+            "label": "读出长廊刻痕的排列规律",
+            "attr": "perception",
+            "difficulty": 45,
+            "outcomes": {
+              "great": {
+                "text": "刻痕对应着族谱中被删去的三代支系。",
+                "to": "result3"
+              },
+              "pass": {
+                "text": "你看出刻痕分组，却无法确认顺序。",
+                "to": "result4"
+              },
+              "partial": {
+                "text": "新灰落下遮住最后几道刻痕。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "铜铃同时响起，长廊尽头的门自行关闭。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check4": {
+      "title": "在祠堂钟楼固定摇晃的踏板",
+      "text": "钟架停止摇晃后，远处传来一声并不存在的报更。",
+      "place": "midplace4",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "在祠堂钟楼固定摇晃的踏板",
+          "check": {
+            "label": "在祠堂钟楼固定摇晃的踏板",
+            "attr": "move",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "踏板被卡稳，你安全抵达钟架旁。",
+                "to": "result4"
+              },
+              "pass": {
+                "text": "你通过了，但留下了一只鞋。",
+                "to": "result5"
+              },
+              "partial": {
+                "text": "踏板偏转，你只能抓住梁柱退回。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "木板断裂，钟声从脚下传上来。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check5": {
+      "title": "核对供桌牌位的朝向",
+      "text": "空位朝向祠堂后墙，那里有一扇被封住的小门。",
+      "place": "midplace1",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "核对供桌牌位的朝向",
+          "check": {
+            "label": "核对供桌牌位的朝向",
+            "attr": "will",
+            "difficulty": 49,
+            "outcomes": {
+              "great": {
+                "text": "你发现所有牌位都朝向同一块空地。",
+                "to": "result5"
+              },
+              "pass": {
+                "text": "你确认空位有特殊含义，但没有贸然触碰。",
+                "to": "result6"
+              },
+              "partial": {
+                "text": "香炉中的灰被无形的手拨向你的脚边。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "牌位接连倒下，最后一块正对着你。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check6": {
+      "title": "把族谱最后一页放回原位",
+      "text": "最后一页暂时安静下来，纸面留下一个尚未写完的偏旁。",
+      "place": "midplace2",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "把族谱最后一页放回原位",
+          "check": {
+            "label": "把族谱最后一页放回原位",
+            "attr": "will",
+            "difficulty": 56,
+            "outcomes": {
+              "great": {
+                "text": "纸页贴合书脊，墨迹停止扩散。",
+                "to": "result6"
+              },
+              "pass": {
+                "text": "页面暂时稳定，但空白栏仍未消失。",
+                "to": "result1"
+              },
+              "partial": {
+                "text": "装订线突然收紧，纸页夹住你的手。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "族谱自动合拢，封面上出现你的姓氏。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "result1": {
+      "title": "旁支名单",
+      "text": "修补痕迹指向一份被藏起来的旁支名单。",
+      "place": "midplace3",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "按名单寻找最后一位见证人",
+          "to": "check2"
+        },
+        {
+          "text": "把名单交给阿枝确认",
+          "to": "check4"
+        }
+      ]
+    },
+    "result2": {
+      "title": "祠堂木匣",
+      "text": "木匣里没有财物，只有一段与祠堂梁柱同材质的木牌。",
+      "place": "midplace4",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "取出木匣后先不打开",
+          "to": "check4"
+        },
+        {
+          "text": "带木匣去供桌前比对",
+          "to": "finale"
+        }
+      ]
+    },
+    "result3": {
+      "title": "门槛下的旧钉",
+      "text": "刻痕次序与钟楼的旧铃谱相互对应。",
+      "place": "midplace1",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "检查旧钉是否对应空白牌位",
+          "to": "check6"
+        },
+        {
+          "text": "回族谱厅寻找同样的钉孔",
+          "to": "check5"
+        }
+      ]
+    },
+    "result4": {
+      "title": "钟楼踏板",
+      "text": "钟架停止摇晃后，远处传来一声并不存在的报更。",
+      "place": "midplace2",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "固定踏板后查看钟架背面",
+          "to": "check1"
+        },
+        {
+          "text": "从钟楼小窗观察祠堂后墙",
+          "to": "finale"
+        }
+      ]
+    },
+    "result5": {
+      "title": "牌位朝向",
+      "text": "空位朝向祠堂后墙，那里有一扇被封住的小门。",
+      "place": "midplace3",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "按牌位朝向找到墙后空门",
+          "to": "check3"
+        },
+        {
+          "text": "请沈岳核对牌位辈分",
+          "to": "check6"
+        }
+      ]
+    },
+    "result6": {
+      "title": "族谱空栏",
+      "text": "最后一页暂时安静下来，纸面留下一个尚未写完的偏旁。",
+      "place": "midplace4",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "将空栏与碑片残字拼合",
+          "to": "check5"
+        },
+        {
+          "text": "把族谱合上观察墨迹是否消退",
+          "to": "finale"
+        }
+      ]
+    },
+    "rescue": {
+      "title": "擦肩而过",
+      "text": "你在最后一刻抓住了身边的实物，意识重新接回现场。那次失误没有把你带走，但你知道机会不会再来。",
+      "place": "finalplace",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "趁异常尚未追上，前往最后现场",
+          "to": "finale"
+        },
+        {
+          "text": "退回最近的安全位置，重新整理线索",
+          "to": "result6"
+        }
+      ]
+    },
+    "finale": {
+      "title": "最后现场",
+      "text": "祠堂外的鸡鸣迟迟没有响起。沈岳把复印件收进包里，阿枝站在门槛外，始终没有跨过那道木线。",
+      "place": "finalplace",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "choices": [
+        {
+          "text": "按已经确认的线索完成离开步骤",
+          "to": "ending1"
+        },
+        {
+          "text": "留下来确认最后一个疑点",
+          "to": "ending2"
+        }
+      ],
+      "lookup": [
+        "events:ancestral-hall-genealogy-event2"
+      ]
+    },
+    "ending1": {
+      "title": "离开现场",
+      "text": "你带着能够互相印证的线索离开。天色恢复正常，身后的异常没有再追上来。",
+      "place": "finalplace",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "ending": "你成功离开了现场。"
+    },
+    "ending2": {
+      "title": "留下的代价",
+      "text": "你没有立即离开，而是把最后一处痕迹记了下来。现场暂时平静，但有些事情仍没有答案。",
+      "place": "finalplace",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "ending": "你活了下来，却留下了未解的疑问。"
+    },
+    "ending3": {
+      "title": "死亡结局",
+      "text": "你没能从这次异常中脱身。现场恢复了原样，只有记录里多出一条无人承认写下的名字。",
+      "place": "finalplace",
+      "cast": [
+        "shen-yue",
+        "a-zhi"
+      ],
+      "ending": "你死在了这次事件中。"
+    }
+  },
+  "start": "start",
+  "items": {}
+}

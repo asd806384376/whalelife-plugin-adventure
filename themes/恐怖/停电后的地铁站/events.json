@@ -1,0 +1,24 @@
+{
+  "id": "blackout-subway-evacuation",
+  "kind": "events",
+  "entries": [
+    {
+      "id": "blackout-subway-evacuation-event1",
+      "name": "反复出现的线索",
+      "oneLine": "贯穿调查的异常线索。",
+      "detail": "轨道边的检修步道积着浅水，墙上每隔几米才有一盏应急灯。",
+      "tags": [
+        "线索"
+      ]
+    },
+    {
+      "id": "blackout-subway-evacuation-event2",
+      "name": "临界变化",
+      "oneLine": "局势发生转折。",
+      "detail": "站外雨声突然停止。周启把钥匙递给你：门可以打开，但必须有人留在控制台旁维持解锁。",
+      "tags": [
+        "转折"
+      ]
+    }
+  ]
+}

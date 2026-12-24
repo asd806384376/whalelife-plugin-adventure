@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "storyId": "highway-gas-station",
+  "files": {
+    "world": {
+      "file": "world.json",
+      "entries": [
+        {
+          "id": "highway-gas-station-world1",
+          "name": "异常背景",
+          "oneLine": "事件发生的背景。"
+        },
+        {
+          "id": "highway-gas-station-world2",
+          "name": "现场规则",
+          "oneLine": "影响现场行动的规则。"
+        }
+      ]
+    },
+    "characters": {
+      "file": "characters.json",
+      "entries": [
+        {
+          "id": "wu-jie",
+          "name": "吴姐",
+          "oneLine": "加油站夜班员工。"
+        },
+        {
+          "id": "luo-fei",
+          "name": "罗飞",
+          "oneLine": "在站内等人的货车司机。"
+        }
+      ]
+    },
+    "locations": {
+      "file": "locations.json",
+      "entries": [
+        {
+          "id": "entry",
+          "name": "入口",
+          "oneLine": "入口。"
+        },
+        {
+          "id": "place1",
+          "name": "号码牌窗口",
+          "oneLine": "号码牌窗口。"
+        },
+        {
+          "id": "r1a",
+          "name": "几辆车的号码牌顺序与到站顺序相反。",
+          "oneLine": "几辆车的号码牌顺序与到站顺序相反。。"
+        },
+        {
+          "id": "r1b",
+          "name": "几辆车的号码牌顺序与到站顺序相反。",
+          "oneLine": "几辆车的号码牌顺序与到站顺序相反。。"
+        },
+        {
+          "id": "place2",
+          "name": "三号油枪",
+          "oneLine": "三号油枪。"
+        },
+        {
+          "id": "r2a",
+          "name": "计价器显示的不是金额，而是车内座位数。",
+          "oneLine": "计价器显示的不是金额，而是车内座位数。。"
+        },
+        {
+          "id": "r2b",
+          "name": "计价器显示的不是金额，而是车内座位数。",
+          "oneLine": "计价器显示的不是金额，而是车内座位数。。"
+        },
+        {
+          "id": "place3",
+          "name": "便利店",
+          "oneLine": "便利店。"
+        },
+        {
+          "id": "r3a",
+          "name": "记录里每辆车都只有入站时间，没有离站时间。",
+          "oneLine": "记录里每辆车都只有入站时间，没有离站时间。。"
+        },
+        {
+          "id": "r3b",
+          "name": "记录里每辆车都只有入站时间，没有离站时间。",
+          "oneLine": "记录里每辆车都只有入站时间，没有离站时间。。"
+        },
+        {
+          "id": "place4",
+          "name": "货车停车位",
+          "oneLine": "货车停车位。"
+        },
+        {
+          "id": "r4a",
+          "name": "车窗内侧出现一句提醒：不要坐进空座。",
+          "oneLine": "车窗内侧出现一句提醒：不要坐进空座。。"
+        },
+        {
+          "id": "r4b",
+          "name": "车窗内侧出现一句提醒：不要坐进空座。",
+          "oneLine": "车窗内侧出现一句提醒：不要坐进空座。。"
+        },
+        {
+          "id": "midplace1",
+          "name": "员工后门",
+          "oneLine": "员工后门。"
+        },
+        {
+          "id": "midplace2",
+          "name": "值班室",
+          "oneLine": "值班室。"
+        },
+        {
+          "id": "midplace3",
+          "name": "洗车棚",
+          "oneLine": "洗车棚。"
+        },
+        {
+          "id": "midplace4",
+          "name": "省道护栏",
+          "oneLine": "省道护栏。"
+        },
+        {
+          "id": "finalplace",
+          "name": "最后一辆车",
+          "oneLine": "最后一辆车。"
+        }
+      ]
+    },
+    "events": {
+      "file": "events.json",
+      "entries": [
+        {
+          "id": "highway-gas-station-event1",
+          "name": "反复出现的线索",
+          "oneLine": "贯穿调查的异常线索。"
+        },
+        {
+          "id": "highway-gas-station-event2",
+          "name": "临界变化",
+          "oneLine": "局势发生转折。"
+        }
+      ]
+    }
+  }
+}

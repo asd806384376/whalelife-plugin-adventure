@@ -1,0 +1,670 @@
+{
+  "id": "highway-gas-station",
+  "title": "省道上的加油站",
+  "summary": "省道边的加油站半夜仍营业，油枪只为车辆加油，店员却拒绝承认车里有人。",
+  "intro": "雨刷停在玻璃上。导航显示前方还有四十公里服务区，但路边这座加油站亮着唯一的灯。值班员隔着玻璃问：车要加多少？",
+  "draft": false,
+  "genre": "怪谈",
+  "oneLife": true,
+  "noHealthBar": true,
+  "deathEnding": "ending3",
+  "initial": {
+    "stamina": 100,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "异常现场",
+      "text": "雨夜里只有这座加油站亮着灯。吴姐说今晚不接待步行客，罗飞却发现停车区里每辆车的车窗都蒙着同样厚度的雾。",
+      "place": "entry",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "检查号码牌窗口的登记顺序",
+          "to": "route1"
+        },
+        {
+          "text": "进入便利店核对夜间账目",
+          "to": "route3"
+        },
+        {
+          "text": "跟罗飞查看货车停车位",
+          "to": "route4"
+        }
+      ],
+      "lookup": [
+        "world:highway-gas-station-world1",
+        "events:highway-gas-station-event1"
+      ]
+    },
+    "route1": {
+      "title": "检查号码牌窗口的登记顺序",
+      "text": "号码牌按车牌尾号排列，登记簿却按乘客人数排序。",
+      "place": "place1",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "把号码牌按领票时间重新排列",
+          "to": "clue1a"
+        },
+        {
+          "text": "检查作废票上的日期章",
+          "to": "clue1b"
+        },
+        {
+          "text": "询问吴姐为何不接待步行客",
+          "to": "check1"
+        }
+      ],
+      "lookup": [
+        "locations:place1"
+      ]
+    },
+    "clue1a": {
+      "title": "号码牌顺序",
+      "text": "窗口下面塞着一叠作废票，所有票面都盖着同一枚日期章。",
+      "place": "midplace1",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "把号码牌尾号与车窗雾气比对",
+          "to": "check2"
+        },
+        {
+          "text": "查找最早一张作废票",
+          "to": "check4"
+        }
+      ]
+    },
+    "clue1b": {
+      "title": "作废票日期章",
+      "text": "最早到站的车辆没有驾驶员，车门却从里面锁着。",
+      "place": "midplace2",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "查找最早一张作废票",
+          "to": "check4"
+        },
+        {
+          "text": "把号码牌尾号与车窗雾气比对",
+          "to": "check2"
+        }
+      ]
+    },
+    "route3": {
+      "title": "进入便利店核对夜间账目",
+      "text": "收银机里没有现金，抽屉却留着一张未打印完成的小票。",
+      "place": "place3",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "对照收银机和冰柜的反光",
+          "to": "clue3a"
+        },
+        {
+          "text": "查看小票被截断的商品栏",
+          "to": "clue3b"
+        },
+        {
+          "text": "从冰柜后侧寻找第二个电源",
+          "to": "check3"
+        }
+      ],
+      "lookup": [
+        "locations:place3"
+      ]
+    },
+    "clue3a": {
+      "title": "收银小票残行",
+      "text": "冰柜玻璃映出店内的货架，也映出一排不存在的座位。",
+      "place": "midplace3",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "用小票时间核对油枪计价器",
+          "to": "check4"
+        },
+        {
+          "text": "检查冰柜反光中的空座",
+          "to": "check5"
+        }
+      ]
+    },
+    "clue3b": {
+      "title": "冰柜玻璃反影",
+      "text": "账目显示这家店每晚都卖出同一份商品。",
+      "place": "midplace4",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "检查冰柜反光中的空座",
+          "to": "check5"
+        },
+        {
+          "text": "用小票时间核对油枪计价器",
+          "to": "check4"
+        }
+      ]
+    },
+    "route4": {
+      "title": "跟罗飞查看货车停车位",
+      "text": "货车驾驶室空着，副驾驶安全带却扣在座椅上。",
+      "place": "place4",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "检查货车安全带的扣合方向",
+          "to": "clue4a"
+        },
+        {
+          "text": "沿水洼鞋印找到断点",
+          "to": "clue4b"
+        },
+        {
+          "text": "从车底观察是否有新鲜泥土",
+          "to": "check5"
+        }
+      ],
+      "lookup": [
+        "locations:place4"
+      ]
+    },
+    "clue4a": {
+      "title": "安全带扣痕",
+      "text": "后轮旁的水洼里有一串鞋印，走到车底便断了。",
+      "place": "midplace4",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "从安全带长度判断乘客身高",
+          "to": "check6"
+        },
+        {
+          "text": "沿车底泥痕找到停车位边缘",
+          "to": "check2"
+        }
+      ]
+    },
+    "clue4b": {
+      "title": "车底泥水",
+      "text": "后厢里只有一张湿透的座椅套，边缘缝着陌生姓名。",
+      "place": "midplace1",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "沿车底泥痕找到停车位边缘",
+          "to": "check2"
+        },
+        {
+          "text": "从安全带长度判断乘客身高",
+          "to": "check6"
+        }
+      ]
+    },
+    "check1": {
+      "title": "按号码牌找出最早到站的车辆",
+      "text": "最早到站的车辆没有驾驶员，车门却从里面锁着。",
+      "place": "midplace1",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "按号码牌找出最早到站的车辆",
+          "check": {
+            "label": "按号码牌找出最早到站的车辆",
+            "attr": "perception",
+            "difficulty": 47,
+            "outcomes": {
+              "great": {
+                "text": "你从号码顺序中找出最早到站的车。",
+                "to": "result1"
+              },
+              "pass": {
+                "text": "你缩小了范围，但有两辆车无法区分。",
+                "to": "result2"
+              },
+              "partial": {
+                "text": "登记纸被雨水浸透，数字融成一片。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "窗口内的叫号器突然报出你的车牌。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check2": {
+      "title": "扳回卡死的油枪支架",
+      "text": "油枪归位后，计价器终于停下，数字停在一个座位数上。",
+      "place": "midplace2",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "扳回卡死的油枪支架",
+          "check": {
+            "label": "扳回卡死的油枪支架",
+            "attr": "strength",
+            "difficulty": 52,
+            "outcomes": {
+              "great": {
+                "text": "支架复位，油枪回到安全槽。",
+                "to": "result2"
+              },
+              "pass": {
+                "text": "支架松动了，但无法完全锁紧。",
+                "to": "result3"
+              },
+              "partial": {
+                "text": "弹簧回弹，金属边缘划破袖口。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "油枪自行抬起，指向便利店玻璃。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check3": {
+      "title": "从收银记录还原夜间交易",
+      "text": "账目显示这家店每晚都卖出同一份商品。",
+      "place": "midplace3",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "从收银记录还原夜间交易",
+          "check": {
+            "label": "从收银记录还原夜间交易",
+            "attr": "perception",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "你发现所有交易都在同一分钟完成。",
+                "to": "result3"
+              },
+              "pass": {
+                "text": "你找到了重复时间，但商品栏被覆盖。",
+                "to": "result4"
+              },
+              "partial": {
+                "text": "收银机吐出一长串空白小票。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "打印机开始打印一张尚未发生的结账单。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check4": {
+      "title": "打开货车后厢的内侧锁",
+      "text": "后厢里只有一张湿透的座椅套，边缘缝着陌生姓名。",
+      "place": "midplace4",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "打开货车后厢的内侧锁",
+          "check": {
+            "label": "打开货车后厢的内侧锁",
+            "attr": "strength",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "锁舌松开，后厢门可以从外面开启。",
+                "to": "result4"
+              },
+              "pass": {
+                "text": "你撬开一条缝，里面没有货物。",
+                "to": "result5"
+              },
+              "partial": {
+                "text": "锁扣断裂，门板砸向地面。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "后厢内传来三声敲击，随后有人从里面拉门。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check5": {
+      "title": "判断洗车棚水声的距离",
+      "text": "洗车棚的排水沟通向护栏外侧，里面有新鲜泥土。",
+      "place": "midplace1",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "判断洗车棚水声的距离",
+          "check": {
+            "label": "判断洗车棚水声的距离",
+            "attr": "perception",
+            "difficulty": 44,
+            "outcomes": {
+              "great": {
+                "text": "你判断声音来自棚顶水槽，而非车底。",
+                "to": "result5"
+              },
+              "pass": {
+                "text": "你确认声音在移动，却没能定位。",
+                "to": "result6"
+              },
+              "partial": {
+                "text": "水声突然停下，四周变得异常安静。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "棚顶的灯一盏盏亮起，照出地面上多出的影子。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "check6": {
+      "title": "沿省道护栏找到真实路口",
+      "text": "反光桩尽头出现正常路牌，但路牌背面仍写着本站名称。",
+      "place": "midplace2",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "沿省道护栏找到真实路口",
+          "check": {
+            "label": "沿省道护栏找到真实路口",
+            "attr": "move",
+            "difficulty": 58,
+            "outcomes": {
+              "great": {
+                "text": "你顺着反光桩抵达正常的道路岔口。",
+                "to": "result6"
+              },
+              "pass": {
+                "text": "你找到岔口，但路牌被转向。",
+                "to": "result1"
+              },
+              "partial": {
+                "text": "雨势加大，你在护栏边迷失方向。",
+                "to": "ending3"
+              },
+              "fail": {
+                "text": "远处车灯朝你驶来，却始终没有接近。",
+                "to": "ending3"
+              }
+            }
+          }
+        }
+      ],
+      "rescueOnHigh": {
+        "min": 90,
+        "event": "rescue"
+      }
+    },
+    "result1": {
+      "title": "第一辆无人的车",
+      "text": "最早到站的车辆没有驾驶员，车门却从里面锁着。",
+      "place": "midplace3",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "尝试从车内打开中控锁",
+          "to": "check3"
+        },
+        {
+          "text": "回窗口找出对应号码牌",
+          "to": "check1"
+        }
+      ]
+    },
+    "result2": {
+      "title": "三号油枪读数",
+      "text": "油枪归位后，计价器终于停下，数字停在一个座位数上。",
+      "place": "midplace4",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "拔下油枪检查计价器电源",
+          "to": "check5"
+        },
+        {
+          "text": "将数字与停车位数量对照",
+          "to": "finale"
+        }
+      ]
+    },
+    "result3": {
+      "title": "夜间交易记录",
+      "text": "账目显示这家店每晚都卖出同一份商品。",
+      "place": "midplace1",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "从重复交易追查收银员班次",
+          "to": "check1"
+        },
+        {
+          "text": "把小票交给罗飞辨认",
+          "to": "check3"
+        }
+      ]
+    },
+    "result4": {
+      "title": "货车后厢",
+      "text": "后厢里只有一张湿透的座椅套，边缘缝着陌生姓名。",
+      "place": "midplace2",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "从车厢内侧检查拉手",
+          "to": "check6"
+        },
+        {
+          "text": "回停车区找同一组轮胎印",
+          "to": "finale"
+        }
+      ]
+    },
+    "result5": {
+      "title": "洗车棚排水沟",
+      "text": "洗车棚的排水沟通向护栏外侧，里面有新鲜泥土。",
+      "place": "midplace3",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "顺着排水沟走到护栏边",
+          "to": "check2"
+        },
+        {
+          "text": "从棚顶观察整片停车区",
+          "to": "check5"
+        }
+      ]
+    },
+    "result6": {
+      "title": "护栏反光桩",
+      "text": "反光桩尽头出现正常路牌，但路牌背面仍写着本站名称。",
+      "place": "midplace4",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "沿反光桩走向省道岔口",
+          "to": "check4"
+        },
+        {
+          "text": "折回便利店确认灯光是否仍亮",
+          "to": "finale"
+        }
+      ]
+    },
+    "rescue": {
+      "title": "擦肩而过",
+      "text": "你在最后一刻抓住了身边的实物，意识重新接回现场。那次失误没有把你带走，但你知道机会不会再来。",
+      "place": "finalplace",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "趁异常尚未追上，前往最后现场",
+          "to": "finale"
+        },
+        {
+          "text": "退回最近的安全位置，重新整理线索",
+          "to": "result6"
+        }
+      ]
+    },
+    "finale": {
+      "title": "最后现场",
+      "text": "省道尽头的天色开始发灰。吴姐把钥匙放在柜台上，罗飞却坚持要等最后一辆车离开后才关灯。",
+      "place": "finalplace",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "choices": [
+        {
+          "text": "按已经确认的线索完成离开步骤",
+          "to": "ending1"
+        },
+        {
+          "text": "留下来确认最后一个疑点",
+          "to": "ending2"
+        }
+      ],
+      "lookup": [
+        "events:highway-gas-station-event2"
+      ]
+    },
+    "ending1": {
+      "title": "离开现场",
+      "text": "你带着能够互相印证的线索离开。天色恢复正常，身后的异常没有再追上来。",
+      "place": "finalplace",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "ending": "你成功离开了现场。"
+    },
+    "ending2": {
+      "title": "留下的代价",
+      "text": "你没有立即离开，而是把最后一处痕迹记了下来。现场暂时平静，但有些事情仍没有答案。",
+      "place": "finalplace",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "ending": "你活了下来，却留下了未解的疑问。"
+    },
+    "ending3": {
+      "title": "死亡结局",
+      "text": "你没能从这次异常中脱身。现场恢复了原样，只有记录里多出一条无人承认写下的名字。",
+      "place": "finalplace",
+      "cast": [
+        "wu-jie",
+        "luo-fei"
+      ],
+      "ending": "你死在了这次事件中。"
+    }
+  },
+  "start": "start",
+  "items": {}
+}

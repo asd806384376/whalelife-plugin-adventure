@@ -1,0 +1,24 @@
+{
+  "id": "blackout-subway-evacuation",
+  "kind": "world",
+  "entries": [
+    {
+      "id": "blackout-subway-evacuation-world1",
+      "name": "异常背景",
+      "oneLine": "事件发生的背景。",
+      "detail": "全线停电、列车停运，你和滞留者必须沿隧道找到仍能开启的地面出口。",
+      "tags": [
+        "背景"
+      ]
+    },
+    {
+      "id": "blackout-subway-evacuation-world2",
+      "name": "现场规则",
+      "oneLine": "影响现场行动的规则。",
+      "detail": "照明一盏盏熄灭，广播只重复着半句通知。隧道深处传来金属拖行声，站务员周启却说，刚才有一列车从没有供电的区间驶过。 现场的异常会随着调查推进而变化，不能仅凭表面现象判断安全。",
+      "tags": [
+        "规则"
+      ]
+    }
+  ]
+}

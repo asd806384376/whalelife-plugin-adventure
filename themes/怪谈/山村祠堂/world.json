@@ -1,0 +1,24 @@
+{
+  "id": "ancestral-hall-genealogy",
+  "kind": "world",
+  "entries": [
+    {
+      "id": "ancestral-hall-genealogy-world1",
+      "name": "异常背景",
+      "oneLine": "事件发生的背景。",
+      "detail": "祠堂族谱上多出一串无人认识的名字，村民却坚持那是祖先留下的旧支系。",
+      "tags": [
+        "背景"
+      ]
+    },
+    {
+      "id": "ancestral-hall-genealogy-world2",
+      "name": "现场规则",
+      "oneLine": "影响现场行动的规则。",
+      "detail": "雨后祠堂的门自己开着。族谱最新一页墨迹未干，最末一行写着你的姓氏。 现场的异常会随着调查推进而变化，不能仅凭表面现象判断安全。",
+      "tags": [
+        "规则"
+      ]
+    }
+  ]
+}

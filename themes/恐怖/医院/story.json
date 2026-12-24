@@ -166,7 +166,13 @@
       "choices": [
         {
           "text": "要求总机确认护士长工号",
-          "to": "security"
+          "check": {
+            "difficulty": 50,
+            "to": "security",
+            "text": "总机报出了工号，又补了一句值班室的位置，电话随即断了。",
+            "failText": "总机沉默几秒，切断了通话。你只好先退回走廊。",
+            "failTo": "corridor"
+          }
         },
         {
           "text": "停止通话，寻找值班保安",

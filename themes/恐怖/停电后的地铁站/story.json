@@ -1,0 +1,716 @@
+{
+  "id": "blackout-subway-evacuation",
+  "title": "停电后的地铁站",
+  "summary": "全线停电、列车停运，你和几名滞留者必须沿隧道找到仍能开启的地面出口。",
+  "intro": "照明一盏盏熄灭，广播只重复着半句通知。站台尽头的应急灯还亮着，隧道深处传来金属拖行声。",
+  "draft": false,
+  "initial": {
+    "stamina": 80,
+    "load": 0,
+    "wounds": []
+  },
+  "nodes": {
+    "start": {
+      "title": "异常现场",
+      "text": "停电后的站台只剩下应急灯。周启把一张临时线路图摊在售票机上，图上有一段被人用黑笔反复涂过。远处传来列车进站提示音，轨道却没有电。",
+      "place": "entry",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "沿检修步道追查拖行声",
+          "to": "route1"
+        },
+        {
+          "text": "从配电间查找备用照明",
+          "to": "route2"
+        },
+        {
+          "text": "穿过换乘夹层核对路线",
+          "to": "route3"
+        },
+        {
+          "text": "跟着何芸寻找地面出口",
+          "to": "route4"
+        }
+      ],
+      "lookup": [
+        "world:blackout-subway-evacuation-world1",
+        "events:blackout-subway-evacuation-event1"
+      ]
+    },
+    "route1": {
+      "title": "沿检修步道追查拖行声",
+      "text": "轨道边的水痕不是连续的，像有什么沉重物体每隔几米就被抬起一次。",
+      "place": "place1",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "沿着水痕追到防火门",
+          "to": "clue1a"
+        },
+        {
+          "text": "拆看工具箱里留下的检修记录",
+          "to": "clue1b"
+        },
+        {
+          "text": "踩上轨道边缘确认拖行方向",
+          "to": "check1"
+        }
+      ],
+      "lookup": [
+        "locations:place1"
+      ]
+    },
+    "clue1a": {
+      "title": "工具箱里的缺口",
+      "text": "检修门后的工具箱被翻过，扳手摆成朝向站台的箭头。",
+      "place": "midplace1",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "把扳手上的油迹与轨道水痕比对",
+          "to": "check2"
+        },
+        {
+          "text": "顺着防火门底部的划痕继续找",
+          "to": "check3"
+        }
+      ]
+    },
+    "clue1b": {
+      "title": "防火门的敲击节奏",
+      "text": "你在侧线尽头找到一段仍有微光的维护廊，能避开站台中央。",
+      "place": "midplace2",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "顺着防火门底部的划痕继续找",
+          "to": "check3"
+        },
+        {
+          "text": "把扳手上的油迹与轨道水痕比对",
+          "to": "check2"
+        }
+      ]
+    },
+    "route2": {
+      "title": "从配电间查找备用照明",
+      "text": "配电柜的编号被重新贴过，几组开关的标签与线路图对不上。",
+      "place": "place2",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "逐个比对配电柜标签",
+          "to": "clue2a"
+        },
+        {
+          "text": "从风机控制箱读取最后一次启动时间",
+          "to": "clue2b"
+        },
+        {
+          "text": "尝试恢复应急照明回路",
+          "to": "check2"
+        }
+      ],
+      "lookup": [
+        "locations:place2"
+      ]
+    },
+    "clue2a": {
+      "title": "备用照明的残余电量",
+      "text": "风机停转后，通风井里传来像广播测试音一样的短促回声。",
+      "place": "midplace2",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "用风机停机时间反推断电顺序",
+          "to": "check3"
+        },
+        {
+          "text": "检查配电柜背后的备用线槽",
+          "to": "check4"
+        }
+      ]
+    },
+    "clue2b": {
+      "title": "风机井里的回声",
+      "text": "你把湿衣服拧干，借着应急灯辨认出下一处安全标记。",
+      "place": "midplace3",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "检查配电柜背后的备用线槽",
+          "to": "check4"
+        },
+        {
+          "text": "用风机停机时间反推断电顺序",
+          "to": "check3"
+        }
+      ]
+    },
+    "route3": {
+      "title": "穿过换乘夹层核对路线",
+      "text": "换乘层的导向牌指向一条已封闭多年的通道，地面却留着新鲜鞋印。",
+      "place": "place3",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "按旧施工编号寻找封闭夹层",
+          "to": "clue3a"
+        },
+        {
+          "text": "沿换乘层的新鞋印向前追",
+          "to": "clue3b"
+        },
+        {
+          "text": "从导向牌背面确认出口方位",
+          "to": "check4"
+        }
+      ],
+      "lookup": [
+        "locations:place3"
+      ]
+    },
+    "clue3a": {
+      "title": "施工编号的第二层含义",
+      "text": "墙上的施工编号与周启手里的旧图纸相同，日期却晚了十几年。",
+      "place": "midplace3",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "把编号带到信号设备室核对",
+          "to": "check5"
+        },
+        {
+          "text": "从夹层另一端确认脚印是否折返",
+          "to": "check6"
+        }
+      ]
+    },
+    "clue3b": {
+      "title": "门禁记录里的空白时段",
+      "text": "备用灯亮起的一瞬间，站台另一端的影子也跟着移动。",
+      "place": "midplace4",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "从夹层另一端确认脚印是否折返",
+          "to": "check6"
+        },
+        {
+          "text": "把编号带到信号设备室核对",
+          "to": "check5"
+        }
+      ]
+    },
+    "route4": {
+      "title": "跟着何芸寻找地面出口",
+      "text": "何芸坚持说自己刚从出口外回来，可她鞋底沾着的却是站台里的黑色油泥。",
+      "place": "place4",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "检查门禁刷卡记录",
+          "to": "clue4a"
+        },
+        {
+          "text": "从监控盲区寻找门外景象",
+          "to": "clue4b"
+        },
+        {
+          "text": "试着用机械方式松开门锁",
+          "to": "check5"
+        }
+      ],
+      "lookup": [
+        "locations:place4"
+      ]
+    },
+    "clue4a": {
+      "title": "监控画面中的反光",
+      "text": "出口门禁显示有人刚刚刷卡，监控时间比墙上时钟快了整整一小时。",
+      "place": "midplace4",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "把门禁时间与站厅时钟对照",
+          "to": "check1"
+        },
+        {
+          "text": "沿出口外墙寻找监控未覆盖的位置",
+          "to": "check6"
+        }
+      ]
+    },
+    "clue4b": {
+      "title": "出口门缝里的风向",
+      "text": "你从风机平台退回时，听见广播里出现了自己的姓氏。",
+      "place": "midplace1",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "沿出口外墙寻找监控未覆盖的位置",
+          "to": "check6"
+        },
+        {
+          "text": "把门禁时间与站厅时钟对照",
+          "to": "check1"
+        }
+      ]
+    },
+    "check1": {
+      "title": "辨认隧道里回声的方向",
+      "text": "你在侧线尽头找到一段仍有微光的维护廊，能避开站台中央。",
+      "place": "midplace1",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "辨认隧道里回声的方向",
+          "check": {
+            "label": "辨认隧道里回声的方向",
+            "attr": "perception",
+            "difficulty": 48,
+            "outcomes": {
+              "great": {
+                "text": "你从回声间隔判断出声音来自废弃侧线。",
+                "to": "result1"
+              },
+              "pass": {
+                "text": "你找到了最近的检修门，但无法确认门后是否安全。",
+                "to": "result2"
+              },
+              "partial": {
+                "text": "脚下积水让你失去平衡，撞上护栏。",
+                "to": "result3",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "手电掉进轨道沟，黑暗中有东西向你靠近。",
+                "to": "result4",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check2": {
+      "title": "在断电状态下跨过轨道沟",
+      "text": "你把湿衣服拧干，借着应急灯辨认出下一处安全标记。",
+      "place": "midplace2",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "在断电状态下跨过轨道沟",
+          "check": {
+            "label": "在断电状态下跨过轨道沟",
+            "attr": "move",
+            "difficulty": 53,
+            "outcomes": {
+              "great": {
+                "text": "你踩住检修踏板，平稳抵达对侧。",
+                "to": "result2"
+              },
+              "pass": {
+                "text": "你勉强通过，鞋里灌进冷水。",
+                "to": "result3"
+              },
+              "partial": {
+                "text": "踏板松动，你只能抓住电缆架缓慢退回。",
+                "to": "result4",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "金属架突然下沉，你被迫放弃这条路线。",
+                "to": "result5",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check3": {
+      "title": "判断配电柜的真实回路",
+      "text": "备用灯亮起的一瞬间，站台另一端的影子也跟着移动。",
+      "place": "midplace3",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "判断配电柜的真实回路",
+          "check": {
+            "label": "判断配电柜的真实回路",
+            "attr": "perception",
+            "difficulty": 51,
+            "outcomes": {
+              "great": {
+                "text": "你找出备用照明的独立线路。",
+                "to": "result3"
+              },
+              "pass": {
+                "text": "你恢复了局部照明，但站厅仍然漆黑。",
+                "to": "result4"
+              },
+              "partial": {
+                "text": "错误开关触发短路，烟味从柜底冒出。",
+                "to": "result5",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "警报继电器被激活，整条通道响起蜂鸣。",
+                "to": "result6",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check4": {
+      "title": "压住通风井检修盖",
+      "text": "你从风机平台退回时，听见广播里出现了自己的姓氏。",
+      "place": "midplace4",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "压住通风井检修盖",
+          "check": {
+            "label": "压住通风井检修盖",
+            "attr": "strength",
+            "difficulty": 46,
+            "outcomes": {
+              "great": {
+                "text": "盖板固定住，井内的声音渐渐远去。",
+                "to": "result4"
+              },
+              "pass": {
+                "text": "你把盖板卡住，足够一人通过。",
+                "to": "result5"
+              },
+              "partial": {
+                "text": "螺栓崩开，盖板砸在台阶上。",
+                "to": "result6",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "井口突然涌出热风，你只能撤离。",
+                "to": "result1",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check5": {
+      "title": "核对换乘层的旧施工编号",
+      "text": "施工廊的旧门牌指向出口，但门牌背面多了一行新刻的数字。",
+      "place": "midplace1",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "核对换乘层的旧施工编号",
+          "check": {
+            "label": "核对换乘层的旧施工编号",
+            "attr": "perception",
+            "difficulty": 55,
+            "outcomes": {
+              "great": {
+                "text": "编号对应一条仍可通行的维修廊。",
+                "to": "result5"
+              },
+              "pass": {
+                "text": "你确认方向，但还需绕过封闭闸门。",
+                "to": "result6"
+              },
+              "partial": {
+                "text": "墙内传来敲击，像有人从另一侧跟着你移动。",
+                "to": "result1",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "顶灯逐盏亮起，照出一串朝你走来的湿脚印。",
+                "to": "result2",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "check6": {
+      "title": "手动解除地面出口门禁",
+      "text": "门锁短暂释放，门缝外透进来的风带着雨水和汽车尾气的味道。",
+      "place": "midplace2",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "手动解除地面出口门禁",
+          "check": {
+            "label": "手动解除地面出口门禁",
+            "attr": "will",
+            "difficulty": 50,
+            "outcomes": {
+              "great": {
+                "text": "门禁进入机械释放状态。",
+                "to": "result6"
+              },
+              "pass": {
+                "text": "门锁松开，但只能维持很短时间。",
+                "to": "result1"
+              },
+              "partial": {
+                "text": "控制盒冒火花，出口暂时无法操作。",
+                "to": "result2",
+                "status": {
+                  "stamina": -5
+                }
+              },
+              "fail": {
+                "text": "门外传来刷卡声，门锁反而重新闭合。",
+                "to": "result3",
+                "status": {
+                  "stamina": -9
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "result1": {
+      "title": "侧线检修口",
+      "text": "你在侧线尽头找到一段仍有微光的维护廊，能避开站台中央。",
+      "place": "midplace3",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "沿检修口下到维护廊",
+          "to": "check2"
+        },
+        {
+          "text": "回头确认站台广播是否停止",
+          "to": "check4"
+        }
+      ]
+    },
+    "result2": {
+      "title": "应急照明回路",
+      "text": "你把湿衣服拧干，借着应急灯辨认出下一处安全标记。",
+      "place": "midplace4",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "借亮起的灯查看下一段楼梯",
+          "to": "check4"
+        },
+        {
+          "text": "趁灯还亮时去出口门厅",
+          "to": "finale"
+        }
+      ]
+    },
+    "result3": {
+      "title": "配电柜误接线",
+      "text": "备用灯亮起的一瞬间，站台另一端的影子也跟着移动。",
+      "place": "midplace1",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "找到备用开关后再试一次",
+          "to": "check5"
+        },
+        {
+          "text": "把故障位置告诉周启",
+          "to": "check1"
+        }
+      ]
+    },
+    "result4": {
+      "title": "风机井回声",
+      "text": "你从风机平台退回时，听见广播里出现了自己的姓氏。",
+      "place": "midplace2",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "从风机平台绕到站厅交汇处",
+          "to": "check6"
+        },
+        {
+          "text": "去信号设备室确认声音来源",
+          "to": "finale"
+        }
+      ]
+    },
+    "result5": {
+      "title": "换乘夹层标记",
+      "text": "施工廊的旧门牌指向出口，但门牌背面多了一行新刻的数字。",
+      "place": "midplace3",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "按编号进入旧施工廊",
+          "to": "check1"
+        },
+        {
+          "text": "把新刻数字带去出口核对",
+          "to": "check2"
+        }
+      ]
+    },
+    "result6": {
+      "title": "出口门禁释放",
+      "text": "门锁短暂释放，门缝外透进来的风带着雨水和汽车尾气的味道。",
+      "place": "midplace4",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "推开门缝观察外面道路",
+          "to": "check3"
+        },
+        {
+          "text": "趁锁舌松动时准备撤离",
+          "to": "finale"
+        }
+      ]
+    },
+    "finale": {
+      "title": "最后现场",
+      "text": "最后一道闸门前，周启把线路图折成很小一块。何芸没有催你，只盯着闸机玻璃里映出的第三个人影。",
+      "place": "finalplace",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "choices": [
+        {
+          "text": "按已经确认的线索完成离开步骤",
+          "to": "ending1"
+        },
+        {
+          "text": "留下来确认最后一个疑点",
+          "to": "ending2"
+        }
+      ],
+      "lookup": [
+        "events:blackout-subway-evacuation-event2"
+      ]
+    },
+    "ending1": {
+      "title": "离开现场",
+      "text": "你带着能够互相印证的线索离开。天色恢复正常，身后的异常没有再追上来。",
+      "place": "finalplace",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "ending": "你成功离开了现场。"
+    },
+    "ending2": {
+      "title": "留下的代价",
+      "text": "你没有立即离开，而是把最后一处痕迹记了下来。现场暂时平静，但有些事情仍没有答案。",
+      "place": "finalplace",
+      "cast": [
+        "zhou-qi",
+        "he-yun"
+      ],
+      "ending": "你活了下来，却留下了未解的疑问。"
+    }
+  },
+  "start": "start"
+}
